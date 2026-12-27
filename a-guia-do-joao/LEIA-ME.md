@@ -1,4 +1,4 @@
-# A guia do João: vídeo inteiro (versão 1)
+# A guia do João: vídeo inteiro (versão 2, com os ajustes da revisão de design)
 
 História em 13 cenas, 100,5 s, vertical. Um boneco 3D feito por código recebe uma guia aberta e a história mostra por que ela chega assim. O personagem é inventado.
 

@@ -51,7 +51,7 @@ toque_tela(A(8)+.9,.8); poe('cristal-3',A(13)-.05,.6,1.1)
 for k in (15,16,17,18): conta(A(k)-.02,.6,.3*(k%2*2-1)); conta(A(k)+.10,.4,-.3*(k%2*2-1))
 poe('pingente-1',A(17)+.05,.55,1.05)
 for i,k in enumerate((20,21,22,23,24)): poe(f'cristal-{i%3+1}',A(k)-.04,.6,[1,1.06,.94,1.12,.9][i]); [conta(A(k)+.06+j*.07,.34,.4*(j%2*2-1)) for j in range(4)]
-poe('pingente-1',A(22),.6,1.); poe('firma-1',A(23),.8,1.05); poe('guia-pronta',A(25)-.05,.5); grave(A(25)-.03,.3)
+poe('pingente-1',A(22),.6,1.); poe('firma-1',A(23)+.5,.8,1.05); poe('guia-pronta',A(25)-.05,.5); grave(A(25)-.03,.3)
 CAIXA=S[9]+3.5; poe('cristal-2',S[9]+.65,.4,1.1); sopro(CAIXA,.55,1.); sopro(CAIXA+.5,.4,.7); TAMPA=A(27)+1.2; sopro(TAMPA,1.6,.9,300,2200); grave(TAMPA+1.62,.45)
 nota(S[10],S[11]-.5,1.,55.); nota(S[10]+1.0,S[11]-.5,.6,82.5); poe('cristal-1',S[10]+1.0,.5)
 # cena 11: trilha calma baixa, aura, selo na união (o golpe cai 0,03 s depois do começo do arquivo), trilha forte depois

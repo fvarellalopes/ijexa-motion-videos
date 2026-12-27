@@ -8,7 +8,7 @@ T=[0,5.2,11.6,15.4,22.6,28.6,34.8,43.0,59.0,66.5,73.1,87.5,93.5,100.5]
 # quando cada frase começa
 INI=[.40,3.10, 5.60,7.10, 12.10, 15.90,18.20,20.30, 23.00,25.00,26.00,27.30, 29.00,31.90, 35.20,37.00,38.30,39.80,41.10,
      43.40,46.50,48.00,49.50,51.00,52.80,54.40, 59.40,62.90, 67.10,68.80, 73.60,81.60, 87.90,89.80, 93.90,95.80]
-LEG=[["A guia","do João","chegou aberta."],["E era pra","chegar assim."],["Esse é","o João."],["Ele é médium,","e descobriu","que seu Exu","é o Veludo."],
+LEG=[["A guia","do João","chegou","aberta."],["E era","pra chegar","assim."],["Esse é","o João."],["Ele é médium,","e descobriu","que seu Exu","é o Veludo."],
  ["Quis uma guia","pra fortalecer","essa conexão."],["Foi numa loja","de macumba."],["Muita guia","bonita."],["Nenhuma","com a cara","dos dois."],
  ["Procurou","na internet."],["Procurou."],["Procurou."],["E nada."],["Até que achou","um lugar","que perguntou:"],[],
  ["E o João","contou."],["As cores."],["Os materiais."],["Os símbolos."],["A relação","dos dois."],
