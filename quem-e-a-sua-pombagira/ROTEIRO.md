@@ -1,0 +1,41 @@
+# Vídeo "Quem é a sua Pombagira?" (guias de Pombagira) — entrega do Motion Ijexá, 27/12/2026
+
+Para aprovar, não publicar. 78 s, vertical 1080×1920, 120 bpm, duas versões (TikTok Shop e WhatsApp/redes). Mesmo formato do vídeo dos Exus (`../video-guardiao-exus-2712/`), já revisado pelo Design Critic.
+
+## Como ficou, por tempo
+| Tempo | Imagem | Texto na tela | Voz |
+|---|---|---|---|
+| 0 a 5 s | Guia Premium Maria Padilha (modelo real) | "Quem é a sua Pombagira?" desde o primeiro quadro · "Vê se ela está aqui" | Quem é a sua Pombagira? Vê se ela está aqui. |
+| 5 a 25 s | 10 guias, uma a cada 2 s, com faixa de luz na troca | nome · "peça da nossa loja" ou "N firmas · N entremeios" · rodapé "as cores variam de casa para casa" | o nome de cada uma |
+| 25 a 40 s | Peças trocando na guia, de perto, fundo vinho | Todas as cores · Tipo do cristal · Entremeios (2, 4, 6, 8 ou mais) · Firmas (1, 3, 5, 7 ou mais) · Pingentes · Fios (quantos você quiser; exemplo: Brajá de Pombagira com 3 Fios) | Você escolhe as cores, o cristal. Os entremeios, a firma. Os pingentes. E quantos fios quiser. |
+| 40 a 60 s | outras 10 guias | igual | o nome de cada uma |
+| 60 a 68 s | 5 guias passando depressa (Praia, Menina, Figueira, Rosa Negra, Navalha), depois a Maria Padilha inteira | "E muitas outras" · "Personalize a sua, com a orientação da sua casa" · "Enviada sem cruzamento ou consagração." | E muitas outras. Personalize a sua, com a orientação da sua casa. |
+| 68 a 73 s | 3 fotos reais: Maria Padilha, Maria Mulambo, Maria Navalha | "Essas guias existem" · nome da peça · "A medida também pode mudar. Mudanças podem alterar valor e prazo." | Essas guias existem, feitas à mão. |
+| 73 a 78 s | Maria Padilha inteira | "Quem é a sua Pombagira?" · "Comenta aqui" · botão | Quem é a sua Pombagira? Comenta aqui. |
+
+## As 20 guias
+Ordem: Maria Padilha, Maria Mulambo, Pombagira da Praia, Rosa Caveira, Pombagira Menina, Sete Saias, Dama da Noite, Maria Navalha, Pombagira Cigana, Pombagira das Almas · (intervalo) · Padilha das Almas, Rosa Negra, Maria Quitéria, Rosa Vermelha, Pombagira da Figueira, Padilha do Cabaré, Pombagira da Calunga, Maria Farrapo, Cigana Sete Saias, Sete Encruzilhadas.
+
+- **Peças reais da loja (9), modelo do montador sem mexer:** Maria Padilha, Maria Mulambo, Pombagira Menina, Sete Saias, Dama da Noite, Maria Navalha, Padilha das Almas, Padilha do Cabaré, Cigana Sete Saias (3 fios).
+- **Exemplos montados (11), com peças que existem em guias nossas:**
+  - Pombagira da Praia: azul e preto, búzios, âncora, tridente curvo. 3 firmas, 6 entremeios.
+  - Rosa Caveira: preto e vermelho, caveiras e rosas. 1 firma, 8 entremeios.
+  - Pombagira Cigana: vermelho, dourado e preto, moedas, leque, cartas. 3 firmas, 6 entremeios.
+  - Pombagira das Almas: branco e preto, caveiras, tridente prateado (fundo caramelo para o branco aparecer). 3 firmas, 6 entremeios.
+  - Rosa Negra: preto e dourado, rosas pretas, coroa. 1 firma, 6 entremeios.
+  - Maria Quitéria: roxo e preto, taças. 3 firmas, 4 entremeios.
+  - Rosa Vermelha: vermelho e dourado, rosas vermelhas. 1 firma, 6 entremeios.
+  - Pombagira da Figueira: roxo, verde e preto, árvore e folha. 1 firma, 4 entremeios.
+  - Pombagira da Calunga: 7 pretas e 7 vermelhas, cruz com rosa preta. 7 firmas, 4 entremeios.
+  - Maria Farrapo: preto com lilás, rosas roxas. 5 firmas, 5 entremeios.
+  - Sete Encruzilhadas: 7 vermelhas e 7 pretas com dourado, leque. 3 firmas, 4 entremeios.
+
+## Regras seguidas
+Sem promessa espiritual · "as cores variam de casa para casa" em todas · exemplos ditos como exemplos · tridente curvo (o reto é de Exu) · sem menção a diabo · nenhum preço · versão TikTok sem número, site ou @.
+
+## De onde vieram as cores
+Não há tabela oficial. Pesquisa em lojas e casas (ateliedasmarias4, oyaaxe00, universodeyabas, ritasdoaxe, boutiquedasdo, manacafios, fiosdearuanda2, saravando, mochoroxo, bijudosorixas, tucc.com.br). Base vermelho e preto com dourado; variações por nome como na lista acima. Ficaram de fora, por fonte fraca: Rainha, Sete Rosas, Cruzeiro, Sete Catacumbas.
+
+## Arquivos
+- Projeto editável: pasta do Motion Ijexá, `troca-3d-2612/projeto-v7/` (lista das guias em `src/pombagiras.json`; falas em `audio/falas.json`; tempos em `linha.py`).
+- `legenda-do-post.md`, `legendas/` (SRT e VTT), `previa.jpg`, `para-critica/`.
