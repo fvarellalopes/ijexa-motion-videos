@@ -129,7 +129,7 @@ const ESCURO = [[19, 31]], esc = t => ESCURO.some(([a, z]) => t >= a && t < z) ?
 function eventos() {
   const e = { dur: DUR, bra: 33.0, fioT: [[31.5, 1, 2], [32.0, 2, 3], [32.5, 3, 3]] };
   e.P1 = { ondas: [...COR.map((id, k) => ({ t: 18.95 + k * .5, d: .4, f: verm(id) })), { t: 20.95, d: .5, f: verm('x-leite') }, { t: 21.6, d: .5, f: verm(T_) }, { t: 22.25, d: .5, f: verm('x-iris') }, { t: 22.97, d: .03, f: SEQF }],
-    te: [[23.4, 'con-rosa-vermelha-gr'], [24.0, 'con-bola-strass'], [24.5, 'con-coroa-dourada', RAP], [24.65, 'con-pedra-vermelha-aro', RAP], [24.8, 'con-rosa-preta', RAP], [24.95, 'con-rosa-vermelha', RAP]],
+    te: [[23.4, 'con-rosa-vermelha'], [24.0, 'con-bola-strass'], [24.5, 'con-coroa-dourada', RAP], [24.65, 'con-pedra-vermelha-aro', RAP], [24.8, 'con-rosa-preta', RAP], [24.95, 'con-rosa-vermelha-peq', RAP]],
     tf: [[-99, 'fir-preta'], [25.4, 'fir-vermelha-tridente'], [26.0, 'fir-rendada-ouro'], [26.5, 'fir-murano-vermelha', RAP], [26.65, 'fir-roxa-leitosa', RAP], [26.8, 'fir-vermelha-strass', RAP], [26.95, 'fir-vermelha-rajada-pr', RAP]],
     tp: [[27.5, 'pin-rosa-garfo'], [28.2, 'pin-tridente-curvo-prata'], [28.9, 'pin-leque-padilha'], [29.6, 'pin-tacas-rosa', RAP], [29.8, 'pin-lua-rosa', RAP], [30.0, 'pin-coroa-dourada', RAP], [30.2, 'pin-tridente-rosa-dour']], tcad: 30.5, td: 30.8 };
   e.P3 = { ondas: [{ t: -99, d: .1, f: SEQF }], te: [[-99, 'con-rosa-vermelha']], tf: [[-99, 'fir-vermelha-rajada-pr']], tp: [[-99, 'pin-tridente-rosa-dour']], tcad: -99, td: -99 }; E = e;
@@ -161,7 +161,7 @@ function fotoInteira(zo, oy = 0, alfa = 1) { const k = K * W / WT * zo, im = IMG
 function fotoBusto(im, u) { const w = 930 * (1 + .035 * u), h = w * im.height / im.width; x2.save(); x2.globalCompositeOperation = 'multiply'; x2.imageSmoothingQuality = 'high'; x2.drawImage(im, (W - w) / 2, 398 - (h - 1162) / 2, w, h); x2.restore(); }
 // ---------- as oito guias de orixás e entidades: modelos do montador, montados em duas cenas que se revezam ----------
 const MC = [];
-function novaCena() { const cb = document.createElement('canvas'), cx = document.createElement('div'); cx.style.cssText = `width:${W}px;height:${H}px;position:absolute;left:0;top:0;visibility:hidden`; cx.append(cb); document.body.append(cx); const c = new Cena(cb, true, () => {}); c.leve = false; c.acorda = () => {}; c.quadro = () => {}; c.r.setPixelRatio(1); c.r.setSize(W * SS, H * SS, false); c.W = W; c.H = H; c.atual = -1; return c; }
+function novaCena() { const cb = document.createElement('canvas'), cx = document.createElement('div'); cx.style.cssText = `width:${W}px;height:${H}px;position:absolute;left:0;top:0;visibility:hidden`; cx.append(cb); document.body.append(cx); const c = new Cena(cb, true, () => {}); c.leve = false; c.acorda = () => {}; c.quadro = () => {}; c.r.setPixelRatio(1); c.r.setSize(W * SS, H * SS, false); c.W = W; c.H = H; c.atual = -1; cb.addEventListener('webglcontextlost', () => manda('/log', 'erro: a placa de vídeo largou uma das cenas 3D (contexto perdido)')); return c; }
 // cada exemplo de guia de Exu sai de src/exus.json: pad = contas que se repetem [id, mm, quantas]; ents = entremeios [posição de 0 (nuca) a 1 (centro), id, mm, conta de cada lado];
 // centro = peça do meio; firma + nf = quantas firmas iguais; ping = pingentes por lugar (c centro, e/d ao lado, a/b mais acima, x/y no alto). A metade é espelhada.
 function fazExu(x) {
@@ -173,7 +173,7 @@ function fazExu(x) {
 }
 function doCatalogo(fonte) { const mo = CATALOGO.entidades.flatMap(x => x.modelos).find(m => m.fonte === fonte), d = vazio(); d.L = mo.L || 120; d.seq = seqDe(mo); d.rep = !mo.esp && !mo.volta; d.esp = !!mo.esp; d.firma = mo.firma; d.fios = mo.fios || 1; d.jeito = mo.jeito || 't'; d.nf = mo.nf || 1; d.corda = mo.corda || null; Object.assign(d.ping, mo.ping); return d; }
 async function poeModelo(c, k) {
-  if (c.atual === k) return; c.monta(EXUS[k].real ? doCatalogo(EXUS[k].real) : fazExu(EXUS[k]), { seco: true });
+  if (c.atual === k || EXUS[k].foto) return; c.monta(EXUS[k].real ? doCatalogo(EXUS[k].real) : fazExu(EXUS[k]), { seco: true });
   for (let i = 0; i < 600 && !c.B.length; i++) await new Promise(r => setTimeout(r, 25)); // espera a peça carregar, mesmo com o PC ocupado
   for (let i = 0; i < 70; i++) { c.passo(16, true); await new Promise(r => setTimeout(r, 25)); }
   // enquadra a peça inteira, com os pingentes: tudo entre y=570 e y=1550 da tela (o rodapé fica em 1584) e entre x=70 e x=1010
@@ -181,13 +181,15 @@ async function poeModelo(c, k) {
   c.g.updateMatrixWorld(true); const cx = new THREE.Box3(); for (const q of Object.values(c.pings)) if (q?.g) { cx.setFromObject(q.g); if (isFinite(cx.min.x)) { a = Math.min(a, cx.min.x); b = Math.max(b, cx.max.x); e = Math.min(e, cx.min.y); f = Math.max(f, cx.max.y); } }
   const es = Math.min(980 / (f - e), (W - 140) / (b - a)); c.alvo = { x: (a + b) / 2, y: (e + f) / 2 - (H / 2 + 105 - 1060) / es, w: W / es }; if (!isFinite(c.alvo.w) || !c.B.length) manda('/log', `erro: modelo ${k} sem enquadramento`); manda('/log', `modelo ${k} ${EXUS[k].nome} caixa x ${a.toFixed(0)}..${b.toFixed(0)} y ${e.toFixed(0)}..${f.toFixed(0)} largura ${c.alvo.w.toFixed(0)} pecas ${c.B.length}`); c.atual = k;
 }
-async function prepara(t) { if (!MC.length) MC.push(novaCena(), novaCena()); if (herois(t)) { await poeModelo(MC[0], HEROI); return; } const j = extra(t); if (j >= 0) { await poeModelo(MC[j % 2], EXTRA[j]); return; } if (!noExu(t) && !(t >= TB - .1 && t < TB)) return; if (!MC.length) MC.push(novaCena(), novaCena()); const { k, u, prim } = onde(t); await poeModelo(MC[k % 2], k); if (!prim && u < .34) await poeModelo(MC[(k - 1) % 2], k - 1); }
+async function prepara(t) { if (!MC.length) MC.push(novaCena(), novaCena()); if (herois(t)) { if (t < TG) await poeModelo(MC[0], HEROI); return; } const j = extra(t); if (j >= 0) { await poeModelo(MC[j % 2], EXTRA[j]); return; } if (!noExu(t) && !(t >= TB - .1 && t < TB)) return; if (!MC.length) MC.push(novaCena(), novaCena()); const { k, u, prim } = onde(t); await poeModelo(MC[k % 2], k); if (!prim && u < .34) await poeModelo(MC[(k - 1) % 2], k - 1); }
 function tira(k, u, mergulho = 0) { const c = MC[k % 2], a = c.alvo, w = a.w * Math.exp(-mergulho * 3.2) * (1.03 - .03 * su(u / DM)); for (let i = 0; i < 2; i++) c.passo(16, true); camera({ x: a.x, y: a.y, z: 0, w, yaw: lerp(-.12, .10, cl(u / (DM + .3))), pit: .04, dy: 105 * (1 - mergulho) }); c.r.render(c.s, cam); return w; }
+// uma guia da lista: o modelo 3D ou, quando a peça tem foto nossa, a foto inteira
+function peca(k, u, m = 0) { const x = EXUS[k]; if (!x.foto) { sombra(MC[k % 2].canvas, tira(k, u, m), 0); return; } const im = IMG[x.foto], e = Math.min(940 / im.width, 980 / im.height) / (Math.exp(-m * 3.2) * (1.03 - .03 * su(u / DM))), w = im.width * e, h = im.height * e; x2.save(); x2.globalCompositeOperation = 'multiply'; x2.imageSmoothingQuality = 'high'; x2.drawImage(im, W / 2 - w / 2, 1060 - h / 2, w, h); x2.restore(); }
 function modelos(t) {
   const { k, u, prim, ult } = onde(t), cf = (q, v) => EXUS[q].fundo ? [EXUS[q].fundo, v] : 0, mel = cf(k, 1), tr = !prim && u < .30 ? su(u / .30) : 1;
-  if (tr < 1) { fundo(0, cf(k - 1, 1)); sombra(MC[(k - 1) % 2].canvas, tira(k - 1, DM + u), 0); const x = lerp(-420, W + 420, tr); x2.save(); x2.beginPath(); x2.moveTo(-10, -10); x2.lineTo(x + 260, -10); x2.lineTo(x - 260, H + 10); x2.lineTo(-10, H + 10); x2.closePath(); x2.clip(); fundo(0, mel); sombra(MC[k % 2].canvas, tira(k, u), 0); x2.restore();
+  if (tr < 1) { fundo(0, cf(k - 1, 1)); peca(k - 1, DM + u); const x = lerp(-420, W + 420, tr); x2.save(); x2.beginPath(); x2.moveTo(-10, -10); x2.lineTo(x + 260, -10); x2.lineTo(x - 260, H + 10); x2.lineTo(-10, H + 10); x2.closePath(); x2.clip(); fundo(0, mel); peca(k, u); x2.restore();
     x2.save(); x2.strokeStyle = 'rgba(242,193,78,.85)'; x2.lineWidth = 7; x2.shadowColor = 'rgba(255,217,160,.9)'; x2.shadowBlur = 30; x2.beginPath(); x2.moveTo(x + 260, -10); x2.lineTo(x - 260, H + 10); x2.stroke(); x2.restore(); }
-  else { fundo(0, mel); sombra(MC[k % 2].canvas, tira(k, u, ult ? su((t - TI1 + .5) / .5) : t < TA ? .018 * (1 - su(t / 3.2)) : 0), 0); }
+  else { fundo(0, mel); peca(k, u, ult ? su((t - TI1 + .5) / .5) : t < TA ? .018 * (1 - su(t / 3.2)) : 0); }
 }
 const CLAROES = [[19.0, '#a50f1c', .14, 1], [35.0, '#fffaf0', .133, 1, 1], [44.5, '#fffaf0', .133, .9, 1]]; // 19 s esconde a troca do mergulho; 35 e 44,5 s começam na batida
 const clarao = T => { for (const x of [TB, TZ]) { const u = (T - x) / .14; if (u >= 0 && u < 1) { x2.save(); x2.globalAlpha = (1 - u) ** 1.5; x2.fillStyle = '#fffaf0'; x2.fillRect(0, 0, W, H); x2.restore(); } } };
@@ -195,7 +197,8 @@ const herois = T => (T >= TZ + TX5 && T < TF) || T >= TG; // a guia real em dest
 function zonaTxt(T) { bate(T, TZ + TX5 + .1, 99, 'Personalize a sua', 232 + 124 * .76, 124, TI(0)); bate(T, TZ + TX5 + .6, 99, 'com a orientação da sua casa', 430, 56, TX(0), { f: 'n' }); bate(T, TZ + TX5 + 1.1, 99, 'Enviada sem cruzamento ou consagração.', 492, 44, '#6b4a1f', { f: 'n' }); const q = (T - TZ - TX5) / .14; if (q >= 0 && q < 1) { x2.save(); x2.globalAlpha = (1 - q) ** 1.5; x2.fillStyle = '#fffaf0'; x2.fillRect(0, 0, W, H); x2.restore(); } }
 function desenhaHeroi(T) {
   ESC_U.value = 0; s.environmentIntensity = 1; rimA.intensity = rimB.intensity = 0; const c = MC[0], a = c.alvo, fim = T >= TG, u = fim ? (T - TG) / (DUR - TG) : (T - TZ - TX5) / (TF - TZ - TX5), w = a.w / (fim ? .95 : 1) * (1.035 - .035 * su(u));
-  for (let i = 0; i < 2; i++) c.passo(16, true); fundo(0, 0); camera({ x: a.x, y: a.y, z: 0, w, yaw: lerp(-.10, .08, u), pit: .04, dy: 105 }); c.r.render(c.s, cam); sombra(c.canvas, w, 0);
+  if (fim) { fundo(0, 0); const im = IMG['padilha-limpa'], h = 1080 * (1 + .03 * su(u)), wf = h * im.width / im.height; x2.save(); x2.globalCompositeOperation = 'multiply'; x2.imageSmoothingQuality = 'high'; x2.drawImage(im, W / 2 - wf / 2, 960 - h / 2, wf, h); x2.restore(); } // no final, a foto real da peça, grande
+  else { for (let i = 0; i < 2; i++) c.passo(16, true); fundo(0, 0); camera({ x: a.x, y: a.y, z: 0, w, yaw: lerp(-.10, .08, u), pit: .04, dy: 105 }); c.r.render(c.s, cam); sombra(c.canvas, w, 0); }
   if (fim) { textos(velho(T), 0); const q = (T - TG) / .14; if (q >= 0 && q < 1) { x2.save(); x2.globalAlpha = .9 * (1 - q) ** 1.5; x2.fillStyle = '#fffaf0'; x2.fillRect(0, 0, W, H); x2.restore(); } } else zonaTxt(T);
 }
 function desenha(T) {
@@ -207,7 +210,7 @@ function desenha(T) {
   if (noMod) { /* já desenhado */ }
   else if (noBra) sombra(bra.canvas, braja(t), 0);
   else if (t < 35) { const p = estado(t); guia(t, p); const c = t < 34 ? trilho(t, KS) : { x: 0, y: 0, w: WT * (1 - .03 * (t - 34)), yaw: 0, pit: 0, dy: DT }; camera(c); r.render(s, cam); sombra(gl, c.w, d, t >= 27 && t < 31 ? .75 : .50); }
-  else if (t < 40) { const k = t < 36.6 ? 0 : t < 38.2 ? 1 : 2, a = [35, 36.6, 38.2][k], z = [36.6, 38.2, 40][k]; fotoBusto([IMG.padilha, IMG.mulambo, IMG.navalha][k], (t - a) / (z - a)); }
+  else if (t < 40) { const k = t < 36.6 ? 0 : t < 38.2 ? 1 : 2, a = [35, 36.6, 38.2][k], z = [36.6, 38.2, 40][k]; fotoBusto([IMG['d-mulambo'], IMG['d-dama'], IMG['d-setesaias']][k], (t - a) / (z - a)); }
   else fotoInteira(.94, -203);
   if (t >= 19.25 && t < 34) { const a = su((t - 19.25) / .2), q = x2.createLinearGradient(0, 500, 0, 800), c = d ? '26,8,12' : '255,253,246'; q.addColorStop(0, `rgba(${c},${.96 * a})`); q.addColorStop(1, `rgba(${c},0)`); x2.fillStyle = `rgba(${c},${.96 * a})`; x2.fillRect(0, 0, W, 500); x2.fillStyle = q; x2.fillRect(0, 500, W, 300); }
   for (const [x, cor, dur, mx, so] of CLAROES) { const u = Math.abs(t - x) / dur; if (u < 1 && !(so && t < x)) { x2.save(); x2.globalAlpha = mx * (1 - u) ** 1.5; x2.fillStyle = cor; x2.fillRect(0, 0, W, H); x2.restore(); } }
@@ -238,7 +241,7 @@ function textos(t, d) {
   y = tit(t, 27, 31, 'Pingentes', d); nomes(t, [[29.55, 'e muitos outros'], [30.2, 'e cabe mais de um']], 31, y, d);
   y = tit(t, 31, 34, 'Fios', d); nomes(t, [[31, 'Quantos você quiser']], 34, y, d); bate(t, 33.3, 34, 'Exemplo: Brajá de Pombagira com 3 Fios', y + 74, 44, TX(d), { f: 'n' });
   pilula(t, 19.25, 34, 'alguns exemplos', 196, d);
-  if (t >= 35 && t < 40) { tit(t, 35, 40, 'Essas guias existem', 0, 118); const k = t < 36.6 ? 0 : t < 38.2 ? 1 : 2; bate(t, [35.15, 36.6, 38.2][k], [36.6, 38.2, 40][k], ['Guia Premium Maria Padilha', 'Guia Luxo Maria Mulambo', 'Guia Premium Maria Navalha'][k] + ', feita à mão', 384, 42, TX(0), { f: 'n' });
+  if (t >= 35 && t < 40) { tit(t, 35, 40, 'Essas guias existem', 0, 118); const k = t < 36.6 ? 0 : t < 38.2 ? 1 : 2; bate(t, [35.15, 36.6, 38.2][k], [36.6, 38.2, 40][k], ['Maria Mulambo', 'Dama da Noite', 'Pombagira Sete Saias'][k] + ', feita à mão', 384, 42, TX(0), { f: 'n' });
     bate(t, 35.3, 40, 'A medida também pode mudar.', 1600, 42, TX(0), { f: 'n', x: 500 }); bate(t, 35.3, 40, 'Mudanças podem alterar valor e prazo.', 1646, 42, TX(0), { f: 'n', x: 500 }); }
   bate(t, 44.5, 99, 'Quem é a sua\nPombagira?', 236, 104, TX(0));
   const a = 48.0; bate(t, 46.8, a, 'Comenta aqui', 1575, 96, TI(0), { x: 500 });
@@ -250,7 +253,7 @@ async function monta() {
   const q = new URLSearchParams(location.search); VER = q.get('v') || 'loja'; TT = await fetch(`/tempo-${VER}.json`).then(r => r.json());
   carrega(await fetch(BASE + 'catalogo.json').then(r => r.json())); for (const [id, acab, cor] of [['x-leite', 'leite', [205, 16, 22]], ['x-iris', 'iris', [176, 8, 20]], ['x-prata', 'metal', [150, 153, 162]], ['x-verde', 'brilho', [18, 122, 48]]]) porId.set(id, { id, acab, cor, tipo: 'cristal', forma: 'facetada' }); for (const [id, alt, metal, w, h, nome] of [['pin-punhal-prata', 44, 'prateado', 246, 404, 'Punhal prateado'], ['pin-dente', 34, 'dourado', 110, 262, 'Dente'], ['pin-morcego', 24, 'prateado', 300, 170, 'Morcego prateado']]) porId.set(id, { id, tipo: 'pingente', nome, curto: nome, plural: nome, alt, metal, ax: .5, lg: alt * w / h }); usaFormas(FORMAS);
   for (const [n, f] of [['Titulo', 'DMSerifDisplay-Regular.ttf'], ['Texto', 'NunitoSans-800.ttf']]) { const w = new FontFace(n, `url(/fontes/${f})`); await w.load(); document.fonts.add(w); }
-  IMG.inteira = await createImageBitmap(await fetch('/fotos/inteira.webp').then(r => r.blob())); for (const n of ['padilha', 'mulambo', 'navalha']) IMG[n] = await createImageBitmap(await fetch(`/fotos/${n}.webp`).then(r => r.blob()));
+  IMG.inteira = await createImageBitmap(await fetch('/fotos/inteira.webp').then(r => r.blob())); for (const n of ['padilha', 'padilha-limpa', 'mulambo', 'navalha', 'd-figueira', 'd-cigana', 'd-mulambo', 'd-dama', 'd-setesaias']) IMG[n] = await createImageBitmap(await fetch(`/fotos/${n}.webp`).then(r => r.blob()));
   cv = document.createElement('canvas'); cv.width = W; cv.height = H; document.body.append(cv); x2 = cv.getContext('2d', { willReadFrequently: false });
   gl = document.createElement('canvas'); r = new THREE.WebGLRenderer({ canvas: gl, antialias: true, alpha: true, preserveDrawingBuffer: true, powerPreference: 'high-performance' }); r.setPixelRatio(1); r.setSize(W * SS, H * SS, false); r.toneMapping = THREE.NeutralToneMapping; r.toneMappingExposure = 1.04; r.setClearColor(0xfffdf8, 0);
   s = new THREE.Scene(); s.environment = estudio(r); cam = new THREE.PerspectiveCamera(20, W / H, 5, 9000); luz = new THREE.DirectionalLight(0xfff4e0, 1.7); s.add(luz); rimA = new THREE.DirectionalLight(0xffd9a0, 0); rimA.position.set(-2, .2, .3); rimB = new THREE.DirectionalLight(0xffd9a0, 0); rimB.position.set(2, .2, .3); s.add(rimA, rimB); g = new THREE.Group(); s.add(g);

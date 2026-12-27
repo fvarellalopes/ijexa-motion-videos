@@ -1,459 +1,389 @@
 [
-{
-"nome": "Maria Padilha",
-"real": "guia-premium-maria-padilha",
-"leg": "peça da nossa loja",
-"heroi": 1
-},
-{
-"nome": "Maria Mulambo",
-"real": "guia-luxo-maria-mulambo",
-"leg": "peça da nossa loja"
-},
-{
-"nome": "Pombagira da Praia",
-"pad": [
-[
-"cri-azul-royal-tr",
-8,
-7
-],
-[
-"cri-preto",
-8,
-3
-]
-],
-"ents": [
-[
-0.433,
-"con-buzio"
-],
-[
-0.62,
-"con-buzio"
-],
-[
-0.807,
-"con-buzio"
-]
-],
-"firma": "fir-azul-craquelada",
-"nf": 3,
-"ping": {
-"c": "pin-tridente-curvo-prata",
-"e": "pin-ancora-prata"
-},
-"leg": "3 firmas · 6 entremeios",
-"extra": 1
-},
-{
-"nome": "Rosa Caveira",
-"pad": [
-[
-"cri-preto",
-8,
-7
-],
-[
-"cri-vermelho",
-8,
-7
-]
-],
-"ents": [
-[
-0.41,
-"con-caveira-branca"
-],
-[
-0.55,
-"con-rosa-vermelha-peq"
-],
-[
-0.69,
-"con-caveira-branca"
-],
-[
-0.83,
-"con-rosa-vermelha-peq"
-]
-],
-"firma": "fir-preta",
-"nf": 1,
-"ping": {
-"c": "pin-rosa-garfo"
-},
-"leg": "1 firma · 8 entremeios"
-},
-{
-"nome": "Pombagira Menina",
-"real": "guia-de-protecao-de-pombagira-menina",
-"leg": "peça da nossa loja",
-"extra": 2
-},
-{
-"nome": "Sete Saias",
-"real": "guia-de-protecao-de-pombagira-sete-saias",
-"leg": "peça da nossa loja"
-},
-{
-"nome": "Dama da Noite",
-"real": "guia-de-protecao-de-pombagira-dama-da-noite",
-"leg": "peça da nossa loja"
-},
-{
-"nome": "Maria Navalha",
-"real": "guia-premium-maria-navalha",
-"leg": "peça da nossa loja",
-"extra": 5
-},
-{
-"nome": "Pombagira Cigana",
-"pad": [
-[
-"cri-vermelho-tr",
-8,
-5
-],
-[
-"cri-dourado",
-8,
-2
-],
-[
-"cri-preto",
-8,
-3
-]
-],
-"ents": [
-[
-0.433,
-"con-moeda-pendurada"
-],
-[
-0.62,
-"con-moeda-pendurada"
-],
-[
-0.807,
-"con-moeda-pendurada"
-]
-],
-"firma": "fir-dourada-torcida",
-"nf": 3,
-"ping": {
-"c": "pin-tridente-rosa-dour",
-"e": "pin-leque-cigana",
-"d": "pin-rosa-cartas"
-},
-"leg": "3 firmas · 6 entremeios"
-},
-{
-"nome": "Pombagira das Almas",
-"pad": [
-[
-"cri-branco",
-8,
-7
-],
-[
-"cri-preto",
-8,
-3
-]
-],
-"ents": [
-[
-0.433,
-"con-caveira-clara"
-],
-[
-0.62,
-"con-caveira-clara"
-],
-[
-0.807,
-"con-caveira-clara"
-]
-],
-"firma": "fir-preta-branca-vidro",
-"nf": 3,
-"ping": {
-"c": "pin-tridente-rosa-prata"
-},
-"leg": "3 firmas · 6 entremeios",
-"fundo": "#A9794A"
-},
-{
-"nome": "Padilha das Almas",
-"real": "guia-de-cristais-maria-padilha-das-almas",
-"leg": "peça da nossa loja"
-},
-{
-"nome": "Rosa Negra",
-"pad": [
-[
-"cri-preto",
-8,
-7
-],
-[
-"cri-dourado",
-8,
-3
-]
-],
-"ents": [
-[
-0.433,
-"con-rosa-preta"
-],
-[
-0.62,
-"con-rosa-preta"
-],
-[
-0.807,
-"con-rosa-preta"
-]
-],
-"firma": "fir-preta-espiral",
-"nf": 1,
-"ping": {
-"c": "pin-tridente-curvo-dourado",
-"e": "pin-coroa-dourada"
-},
-"leg": "1 firma · 6 entremeios",
-"extra": 4
-},
-{
-"nome": "Maria Quitéria",
-"pad": [
-[
-"cri-roxo-tr",
-8,
-6
-],
-[
-"cri-preto",
-8,
-4
-]
-],
-"ents": [
-[
-0.48,
-"con-caveira-clara"
-],
-[
-0.76,
-"con-caveira-clara"
-]
-],
-"firma": "fir-roxa-marmorizada",
-"nf": 3,
-"ping": {
-"c": "pin-tridente-curvo-liso",
-"e": "pin-tacas-rosa"
-},
-"leg": "3 firmas · 4 entremeios"
-},
-{
-"nome": "Rosa Vermelha",
-"pad": [
-[
-"cri-vermelho",
-8,
-8
-],
-[
-"cri-dourado",
-8,
-2
-]
-],
-"ents": [
-[
-0.433,
-"con-rosa-vermelha-aberta"
-],
-[
-0.62,
-"con-rosa-vermelha-aberta"
-],
-[
-0.807,
-"con-rosa-vermelha-aberta"
-]
-],
-"firma": "fir-vermelha-strass",
-"nf": 1,
-"ping": {
-"c": "pin-rosa-coroa"
-},
-"leg": "1 firma · 6 entremeios"
-},
-{
-"nome": "Pombagira da Figueira",
-"pad": [
-[
-"cri-verde",
-8,
-4
-],
-[
-"cri-roxo-tr",
-8,
-4
-],
-[
-"cri-preto",
-8,
-3
-]
-],
-"ents": [
-[
-0.48,
-"con-frisada-verde"
-],
-[
-0.76,
-"con-frisada-verde"
-]
-],
-"firma": "fir-verde-garrafa",
-"nf": 1,
-"ping": {
-"c": "pin-arvore-vida",
-"e": "pin-folha-ossaim",
-"d": "pin-tridente-curvo-liso"
-},
-"leg": "1 firma · 4 entremeios",
-"extra": 3
-},
-{
-"nome": "Padilha do Cabaré",
-"real": "guia-de-protecao-de-maria-padilha-do-cabare",
-"leg": "peça da nossa loja"
-},
-{
-"nome": "Pombagira da Calunga",
-"pad": [
-[
-"cri-preto",
-8,
-7
-],
-[
-"cri-vermelho-tr",
-8,
-7
-]
-],
-"ents": [
-[
-0.48,
-"con-caixao-preto"
-],
-[
-0.76,
-"con-caveira-clara"
-]
-],
-"firma": "fir-preta-borda-vermelha",
-"nf": 7,
-"ping": {
-"c": "pin-cruz-rosa-preta"
-},
-"leg": "7 firmas · 4 entremeios"
-},
-{
-"nome": "Maria Farrapo",
-"pad": [
-[
-"cri-preto",
-8,
-7
-],
-[
-"cri-branco",
-8,
-1
-],
-[
-"cri-lilas",
-8,
-1
-],
-[
-"cri-branco",
-8,
-1
-]
-],
-"ents": [
-[
-0.48,
-"con-rosa-roxa-escura"
-],
-[
-0.76,
-"con-rosa-roxa-escura"
-]
-],
-"firma": "fir-roxa-leitosa",
-"nf": 5,
-"ping": {
-"c": "pin-tridente-rosa-roxa"
-},
-"leg": "5 firmas · 5 entremeios",
-"centro": [
-"con-rosa-preta"
-]
-},
-{
-"nome": "Cigana Sete Saias",
-"real": "guia-luxo-3-fios-pombagira-cigana-sete-saias",
-"leg": "peça da nossa loja"
-},
-{
-"nome": "Sete Encruzilhadas",
-"pad": [
-[
-"cri-vermelho",
-8,
-7
-],
-[
-"cri-preto",
-8,
-7
-],
-[
-"cri-dourado",
-8,
-3
-]
-],
-"ents": [
-[
-0.48,
-"con-coroa-dourada-verm"
-],
-[
-0.76,
-"con-coroa-dourada-verm"
-]
-],
-"firma": "fir-vermelha-rajada-pr",
-"nf": 3,
-"ping": {
-"c": "pin-tridente-curvo-setas",
-"e": "pin-leque-padilha"
-},
-"leg": "3 firmas · 4 entremeios"
-}
+ {
+  "nome": "Maria Padilha",
+  "real": "guia-premium-maria-padilha",
+  "leg": "peça da nossa loja",
+  "heroi": 1
+ },
+ {
+  "nome": "Maria Mulambo",
+  "real": "guia-luxo-maria-mulambo",
+  "leg": "peça da nossa loja"
+ },
+ {
+  "nome": "Pombagira da Praia",
+  "pad": [
+   [
+    "cri-azul-royal-tr",
+    8,
+    7
+   ],
+   [
+    "cri-preto",
+    8,
+    3
+   ]
+  ],
+  "ents": [
+   [
+    0.433,
+    "con-buzio"
+   ],
+   [
+    0.62,
+    "con-buzio"
+   ],
+   [
+    0.807,
+    "con-buzio"
+   ]
+  ],
+  "firma": "fir-azul-craquelada",
+  "nf": 3,
+  "ping": {
+   "c": "pin-tridente-curvo-prata",
+   "e": "pin-ancora-prata"
+  },
+  "leg": "3 firmas · 6 entremeios",
+  "extra": 1
+ },
+ {
+  "nome": "Rosa Caveira",
+  "pad": [
+   [
+    "cri-preto",
+    8,
+    7
+   ],
+   [
+    "cri-vermelho",
+    8,
+    7
+   ]
+  ],
+  "ents": [
+   [
+    0.41,
+    "con-caveira-branca"
+   ],
+   [
+    0.55,
+    "con-rosa-vermelha-peq"
+   ],
+   [
+    0.69,
+    "con-caveira-branca"
+   ],
+   [
+    0.83,
+    "con-rosa-vermelha-peq"
+   ]
+  ],
+  "firma": "fir-preta",
+  "nf": 1,
+  "ping": {
+   "c": "pin-rosa-garfo"
+  },
+  "leg": "1 firma · 8 entremeios",
+  "extra": 3
+ },
+ {
+  "nome": "Pombagira Menina",
+  "real": "guia-de-protecao-de-pombagira-menina",
+  "leg": "peça da nossa loja",
+  "extra": 2
+ },
+ {
+  "nome": "Sete Saias",
+  "real": "guia-de-protecao-de-pombagira-sete-saias",
+  "leg": "peça da nossa loja"
+ },
+ {
+  "nome": "Dama da Noite",
+  "real": "guia-de-protecao-de-pombagira-dama-da-noite",
+  "leg": "peça da nossa loja"
+ },
+ {
+  "nome": "Maria Navalha",
+  "real": "guia-premium-maria-navalha",
+  "leg": "peça da nossa loja",
+  "extra": 5
+ },
+ {
+  "nome": "Pombagira Cigana",
+  "foto": "d-cigana",
+  "leg": "foto real · feita à mão"
+ },
+ {
+  "nome": "Pombagira das Almas",
+  "pad": [
+   [
+    "cri-branco",
+    8,
+    7
+   ],
+   [
+    "cri-preto",
+    8,
+    3
+   ]
+  ],
+  "ents": [
+   [
+    0.433,
+    "con-caveira-clara"
+   ],
+   [
+    0.62,
+    "con-caveira-clara"
+   ],
+   [
+    0.807,
+    "con-caveira-clara"
+   ]
+  ],
+  "firma": "fir-preta-branca-vidro",
+  "nf": 3,
+  "ping": {
+   "c": "pin-tridente-rosa-prata"
+  },
+  "leg": "3 firmas · 6 entremeios",
+  "fundo": "#A9794A"
+ },
+ {
+  "nome": "Padilha das Almas",
+  "real": "guia-de-cristais-maria-padilha-das-almas",
+  "leg": "peça da nossa loja"
+ },
+ {
+  "nome": "Rosa Negra",
+  "pad": [
+   [
+    "cri-preto",
+    8,
+    7
+   ],
+   [
+    "cri-dourado",
+    8,
+    3
+   ]
+  ],
+  "ents": [
+   [
+    0.433,
+    "con-rosa-preta"
+   ],
+   [
+    0.62,
+    "con-rosa-preta"
+   ],
+   [
+    0.807,
+    "con-rosa-preta"
+   ]
+  ],
+  "firma": "fir-preta-espiral",
+  "nf": 1,
+  "ping": {
+   "c": "pin-tridente-curvo-dourado",
+   "e": "pin-coroa-dourada"
+  },
+  "leg": "1 firma · 6 entremeios",
+  "extra": 4
+ },
+ {
+  "nome": "Maria Quitéria",
+  "pad": [
+   [
+    "cri-roxo-tr",
+    8,
+    6
+   ],
+   [
+    "cri-preto",
+    8,
+    4
+   ]
+  ],
+  "ents": [
+   [
+    0.48,
+    "con-caveira-clara"
+   ],
+   [
+    0.76,
+    "con-caveira-clara"
+   ]
+  ],
+  "firma": "fir-roxa-marmorizada",
+  "nf": 3,
+  "ping": {
+   "c": "pin-tridente-curvo-liso",
+   "e": "pin-tacas-rosa"
+  },
+  "leg": "3 firmas · 4 entremeios"
+ },
+ {
+  "nome": "Rosa Vermelha",
+  "pad": [
+   [
+    "cri-vermelho",
+    8,
+    8
+   ],
+   [
+    "cri-dourado",
+    8,
+    2
+   ]
+  ],
+  "ents": [
+   [
+    0.433,
+    "con-rosa-vermelha-aberta"
+   ],
+   [
+    0.62,
+    "con-rosa-vermelha-aberta"
+   ],
+   [
+    0.807,
+    "con-rosa-vermelha-aberta"
+   ]
+  ],
+  "firma": "fir-vermelha-strass",
+  "nf": 1,
+  "ping": {
+   "c": "pin-rosa-coroa"
+  },
+  "leg": "1 firma · 6 entremeios"
+ },
+ {
+  "nome": "Pombagira da Figueira",
+  "foto": "d-figueira",
+  "leg": "foto real · feita à mão"
+ },
+ {
+  "nome": "Padilha do Cabaré",
+  "real": "guia-de-protecao-de-maria-padilha-do-cabare",
+  "leg": "peça da nossa loja"
+ },
+ {
+  "nome": "Pombagira da Calunga",
+  "pad": [
+   [
+    "cri-preto",
+    8,
+    7
+   ],
+   [
+    "cri-vermelho-tr",
+    8,
+    7
+   ]
+  ],
+  "ents": [
+   [
+    0.48,
+    "con-caixao-preto"
+   ],
+   [
+    0.76,
+    "con-caveira-clara"
+   ]
+  ],
+  "firma": "fir-preta-borda-vermelha",
+  "nf": 7,
+  "ping": {
+   "c": "pin-cruz-rosa-preta"
+  },
+  "leg": "7 firmas · 4 entremeios"
+ },
+ {
+  "nome": "Maria Farrapo",
+  "pad": [
+   [
+    "cri-preto",
+    8,
+    7
+   ],
+   [
+    "cri-branco",
+    8,
+    1
+   ],
+   [
+    "cri-lilas",
+    8,
+    1
+   ],
+   [
+    "cri-branco",
+    8,
+    1
+   ]
+  ],
+  "ents": [
+   [
+    0.48,
+    "con-rosa-roxa-escura"
+   ],
+   [
+    0.76,
+    "con-rosa-roxa-escura"
+   ]
+  ],
+  "firma": "fir-roxa-leitosa",
+  "nf": 5,
+  "ping": {
+   "c": "pin-tridente-rosa-roxa"
+  },
+  "leg": "5 firmas · 4 entremeios",
+  "centro": [
+   "con-rosa-preta"
+  ]
+ },
+ {
+  "nome": "Cigana Sete Saias",
+  "real": "guia-luxo-3-fios-pombagira-cigana-sete-saias",
+  "leg": "peça da nossa loja"
+ },
+ {
+  "nome": "Sete Encruzilhadas",
+  "pad": [
+   [
+    "cri-vermelho",
+    8,
+    7
+   ],
+   [
+    "cri-preto",
+    8,
+    7
+   ],
+   [
+    "cri-dourado",
+    8,
+    3
+   ]
+  ],
+  "ents": [
+   [
+    0.48,
+    "con-coroa-dourada-verm"
+   ],
+   [
+    0.76,
+    "con-coroa-dourada-verm"
+   ]
+  ],
+  "firma": "fir-vermelha-rajada-pr",
+  "nf": 3,
+  "ping": {
+   "c": "pin-tridente-curvo-setas",
+   "e": "pin-leque-padilha"
+  },
+  "leg": "3 firmas · 4 entremeios"
+ }
 ]
