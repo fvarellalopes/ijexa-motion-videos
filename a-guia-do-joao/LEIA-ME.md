@@ -16,3 +16,7 @@ Usa o motor do montador e o servidor de gravação da pasta `quem-e-a-sua-pombag
 
 ## Limites conhecidos
 O boneco não dobra as pernas, os fios soltos não balançam e vestir a guia é um corte. Na cena 11, a silhueta do Veludo com brilho vermelho é desenho em duas dimensões.
+
+## A guia da Ana (segunda história, mesmo filme)
+O mesmo `src/historia.js` roda as duas histórias: `p=ana` na linha de comando troca a personagem (`src/boneca.js`), os códigos da guia, a silhueta, os textos e a foto do final. Arquivos próprios: `linha-ana.py`, `som-ana.py`, `grava-ana.sh`, `junta-ana.sh`, `audio/falas-ana.json`, `site/tempo-ana.json`, `legenda-do-post-ana.md`.
+`node servidor.mjs ha p=ana pg=historia.html q=10,40,80` para imagens paradas ou `bash grava-ana.sh` para gravar.
