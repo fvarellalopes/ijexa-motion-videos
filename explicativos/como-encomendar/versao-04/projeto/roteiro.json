@@ -1,0 +1,92 @@
+[
+  {
+    "chamada": "Sua peça sob medida",
+    "falas": [
+      [
+        "Já imaginou uma guia",
+        "ou um brajá do seu jeito?"
+      ]
+    ],
+    "direcao": "[curious] Já imaginou uma guia [emphasis] ou um brajá do seu jeito?"
+  },
+  {
+    "chamada": "Escolha o modelo",
+    "falas": [
+      [
+        "Veja os modelos da loja."
+      ],
+      [
+        "Prefere criar a sua?"
+      ],
+      [
+        "Mande sua referência."
+      ]
+    ],
+    "direcao": "[friendly] Veja os modelos da loja. [break] [curious] Prefere criar a sua? [warm] Mande sua referência."
+  },
+  {
+    "chamada": "Combine os detalhes",
+    "falas": [
+      [
+        "Combine a medida e as cores,"
+      ],
+      [
+        "os materiais e o acabamento."
+      ],
+      [
+        "Você aprova valor e prazo",
+        "antes da produção."
+      ]
+    ],
+    "direcao": "[warm] Combine a medida e as cores, os materiais e o acabamento. [break] Você aprova [emphasis] valor e prazo antes da produção."
+  },
+  {
+    "chamada": "Faça o pedido",
+    "falas": [
+      [
+        "Você pode pedir pelo site",
+        "ou pelo WhatsApp."
+      ]
+    ],
+    "direcao": "[friendly] Você pode pedir pelo site ou pelo WhatsApp."
+  },
+  {
+    "chamada": "Pix ou cartão",
+    "falas": [
+      [
+        "Pagou por Pix ou cartão?"
+      ],
+      [
+        "Sua peça entra na fila."
+      ]
+    ],
+    "direcao": "[upbeat] Pagou por Pix ou cartão? [break] Sua peça entra na fila."
+  },
+  {
+    "chamada": "Acompanhe o envio",
+    "falas": [
+      [
+        "A peça é feita à mão",
+        "em Francisco Beltrão."
+      ],
+      [
+        "Depois do envio, você recebe",
+        "o código de rastreio."
+      ]
+    ],
+    "direcao": "[proud] A peça é feita [emphasis] à mão em Francisco Beltrão. [break] Depois do envio, você recebe o código de rastreio."
+  },
+  {
+    "chamada": "Encomende pelo WhatsApp",
+    "falas": [
+      [
+        "Vamos criar a sua?"
+      ],
+      [
+        "Chame a Contas de Ijexá",
+        "no WhatsApp."
+      ]
+    ],
+    "direcao": "[warm smile] Vamos criar a sua? [break] [inviting] Chame a Contas de Ijexá no WhatsApp."
+  }
+]

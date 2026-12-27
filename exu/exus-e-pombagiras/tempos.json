@@ -1,0 +1,91 @@
+{
+  "scenes": [
+    {
+      "start": 0.0,
+      "duration": 4.9
+    },
+    {
+      "start": 4.9,
+      "duration": 4.6
+    },
+    {
+      "start": 9.5,
+      "duration": 4.5
+    },
+    {
+      "start": 14.0,
+      "duration": 4.366666666666666
+    },
+    {
+      "start": 18.366666666666667,
+      "duration": 3.566666666666667
+    },
+    {
+      "start": 21.933333333333334,
+      "duration": 4.866666666666666
+    }
+  ],
+  "captions": [
+    {
+      "start": 0.0,
+      "end": 1.96,
+      "text": "Exus e Pombagiras."
+    },
+    {
+      "start": 2.16,
+      "end": 4.8,
+      "text": "Repara nos detalhes de cada brajá."
+    },
+    {
+      "start": 4.9,
+      "end": 6.74,
+      "text": "No Brajá Premium de Exu,"
+    },
+    {
+      "start": 6.82,
+      "end": 9.38,
+      "text": "os cristais acompanham os três fios."
+    },
+    {
+      "start": 9.5,
+      "end": 10.94,
+      "text": "De perto, dá pra ver"
+    },
+    {
+      "start": 11.02,
+      "end": 13.9,
+      "text": "os búzios de vidro e o metal prateado."
+    },
+    {
+      "start": 14.0,
+      "end": 16.08,
+      "text": "No Brajá Premium de Pombagira,"
+    },
+    {
+      "start": 16.12,
+      "end": 18.240000000000002,
+      "text": "o vermelho ganha destaque."
+    },
+    {
+      "start": 18.366666666666667,
+      "end": 20.046666666666667,
+      "text": "Olha as rosas vermelhas"
+    },
+    {
+      "start": 20.12666666666667,
+      "end": 21.80666666666667,
+      "text": "e o tridente dourado."
+    },
+    {
+      "start": 21.933333333333334,
+      "end": 23.453333333333333,
+      "text": "Quer personalizar o seu?"
+    },
+    {
+      "start": 23.693333333333335,
+      "end": 25.373333333333335,
+      "text": "Fala com a gente pelo WhatsApp."
+    }
+  ],
+  "duration": 26.8
+}

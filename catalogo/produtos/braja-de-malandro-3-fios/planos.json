@@ -1,0 +1,44 @@
+[
+  {
+    "fala": "Malandro em três fios, com miçangas de 4 mm e cristais de 8 mm.",
+    "titulo": "Brajá de Malandro",
+    "arquivo": "catalogo-sem-foto.svg",
+    "foco": [
+      0.5,
+      0.5
+    ],
+    "zoom": 1.0,
+    "tema": "vinho",
+    "modo": "abertura inteira",
+    "foto_real": false,
+    "start": 0
+  },
+  {
+    "fala": "Brajá de Malandro   3 Fios. 3 fios com miçangas 4 mm e cristais 8 mm. 120 cm aberta / 60 cm fechada Peça artesanal sob encomenda, sem consagração.",
+    "titulo": "Detalhes da ficha",
+    "arquivo": "catalogo-sem-foto.svg",
+    "foco": [
+      0.5,
+      0.5
+    ],
+    "zoom": 1.0,
+    "tema": "papel",
+    "modo": "inteira",
+    "foto_real": false,
+    "start": 7.624625850340136
+  },
+  {
+    "fala": "Quer uma peça feita do seu jeito? Chama a gente no direct do Instagram ou no WhatsApp e conta como você quer a sua, seguindo a orientação da sua casa.",
+    "titulo": "Mande um direct\nou WhatsApp",
+    "arquivo": "catalogo-sem-foto.svg",
+    "foco": [
+      0.5,
+      0.5
+    ],
+    "zoom": 1.0,
+    "tema": "noite",
+    "modo": "final",
+    "foto_real": false,
+    "start": 25.366031746031744
+  }
+]

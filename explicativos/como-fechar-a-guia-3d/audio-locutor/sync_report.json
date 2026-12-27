@@ -1,0 +1,110 @@
+{
+  "voice_id": "ID_DA_VOZ",
+  "total_duration": 92.114,
+  "segments": [
+    {
+      "id": "open",
+      "slot": [
+        0.0,
+        8.172
+      ],
+      "slot_dur": 8.172,
+      "raw_dur": 6.942,
+      "atempo": 1.0,
+      "final_dur": 6.942,
+      "end_t": 7.242,
+      "overflow_s": 0.0
+    },
+    {
+      "id": "step1",
+      "slot": [
+        8.172,
+        20.457
+      ],
+      "slot_dur": 12.285,
+      "raw_dur": 10.699,
+      "atempo": 1.0,
+      "final_dur": 10.699,
+      "end_t": 19.021,
+      "overflow_s": 0.0
+    },
+    {
+      "id": "step2",
+      "slot": [
+        20.457,
+        31.434
+      ],
+      "slot_dur": 10.977,
+      "raw_dur": 9.348,
+      "atempo": 1.0,
+      "final_dur": 9.348,
+      "end_t": 29.955,
+      "overflow_s": 0.0
+    },
+    {
+      "id": "step3",
+      "slot": [
+        31.434,
+        41.313
+      ],
+      "slot_dur": 9.879,
+      "raw_dur": 7.955,
+      "atempo": 1.0,
+      "final_dur": 7.955,
+      "end_t": 39.539,
+      "overflow_s": 0.0
+    },
+    {
+      "id": "step4",
+      "slot": [
+        41.313,
+        55.541
+      ],
+      "slot_dur": 14.228,
+      "raw_dur": 12.177,
+      "atempo": 1.0,
+      "final_dur": 12.177,
+      "end_t": 53.64,
+      "overflow_s": 0.0
+    },
+    {
+      "id": "step5",
+      "slot": [
+        55.541,
+        72.555
+      ],
+      "slot_dur": 17.014,
+      "raw_dur": 14.541,
+      "atempo": 1.0,
+      "final_dur": 14.541,
+      "end_t": 70.232,
+      "overflow_s": 0.0
+    },
+    {
+      "id": "step6",
+      "slot": [
+        72.555,
+        84.165
+      ],
+      "slot_dur": 11.61,
+      "raw_dur": 9.897,
+      "atempo": 1.0,
+      "final_dur": 9.897,
+      "end_t": 82.602,
+      "overflow_s": 0.0
+    },
+    {
+      "id": "close",
+      "slot": [
+        84.165,
+        92.114
+      ],
+      "slot_dur": 7.949,
+      "raw_dur": 5.971,
+      "atempo": 1.0,
+      "final_dur": 5.971,
+      "end_t": 90.336,
+      "overflow_s": 0.0
+    }
+  ]
+}

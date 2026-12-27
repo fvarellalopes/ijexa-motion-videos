@@ -1,0 +1,134 @@
+[
+  {
+    "id": "gancho",
+    "titulo": "Dados e\nchapéu?",
+    "tema": "escuro",
+    "foto": "navalha-close.jpg",
+    "foco": [
+      353,
+      106
+    ],
+    "zoom": 2.35,
+    "falas": [
+      "O que os dados e o chapéu contam sobre Maria Navalha?"
+    ]
+  },
+  {
+    "id": "entidade",
+    "titulo": "Dona\nNavalha",
+    "tema": "vinho",
+    "foto": "navalha-close.jpg",
+    "foco": [
+      289,
+      300
+    ],
+    "zoom": 1.62,
+    "falas": [
+      "Na Umbanda, Dona Navalha é lembrada na linha das Malandras.",
+      "Muitas histórias sobre ela passam pela boemia."
+    ]
+  },
+  {
+    "id": "dados",
+    "titulo": "Os dados",
+    "tema": "creme",
+    "foto": "navalha-close.jpg",
+    "foco": [
+      365,
+      115
+    ],
+    "zoom": 3.05,
+    "falas": [
+      "Os dados e o baralho lembram os jogos de bar."
+    ]
+  },
+  {
+    "id": "baralho",
+    "titulo": "O baralho",
+    "tema": "escuro",
+    "foto": "navalha-close.jpg",
+    "foco": [
+      124,
+      160
+    ],
+    "zoom": 2.7,
+    "falas": [
+      "Em relatos sobre as Malandras, dados e cartas aparecem",
+      "até nas estampas das saias."
+    ]
+  },
+  {
+    "id": "chapeu",
+    "titulo": "O panamá",
+    "tema": "vinho",
+    "foto": "navalha-close.jpg",
+    "foco": [
+      225,
+      315
+    ],
+    "zoom": 2.55,
+    "falas": [
+      "No samba carioca, o malandro de terno alinhado",
+      "e chapéu panamá virou uma imagem conhecida.",
+      "Algumas Malandras usam o chapéu com fita, flores ou cartas."
+    ]
+  },
+  {
+    "id": "lamina",
+    "titulo": "A navalha",
+    "tema": "creme",
+    "foto": "navalha-close.jpg",
+    "foco": [
+      346,
+      163
+    ],
+    "zoom": 2.6,
+    "falas": [
+      "A navalha que dá nome à entidade",
+      "simboliza coragem e o corte do que faz mal."
+    ]
+  },
+  {
+    "id": "rosa",
+    "titulo": "A rosa",
+    "tema": "escuro",
+    "foto": "navalha-close.jpg",
+    "foco": [
+      225,
+      383
+    ],
+    "zoom": 2.7,
+    "falas": [
+      "Já a rosa vermelha aparece em oferendas à Dona Navalha."
+    ]
+  },
+  {
+    "id": "cores",
+    "titulo": "As cores",
+    "tema": "creme",
+    "foto": "navalha-close.jpg",
+    "foco": [
+      302,
+      208
+    ],
+    "zoom": 2.05,
+    "falas": [
+      "Vermelho e branco remetem à Malandragem.",
+      "Nesta peça, o dourado entra no acabamento."
+    ]
+  },
+  {
+    "id": "revelacao",
+    "titulo": "Maria\nNavalha",
+    "tema": "vinho",
+    "foto": "navalha-recorte.png",
+    "foco": [
+      240,
+      240
+    ],
+    "zoom": 1,
+    "falas": [
+      "Essa é a Guia Premium Maria Navalha, da Contas de Ijexá."
+    ]
+  }
+]

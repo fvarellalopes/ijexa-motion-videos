@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Oxum Imperial, fio por fio</title>
+<link rel="stylesheet" href="estilo.css">
+<script src="assets/gsap.min.js"></script>
+</head>
+<body>
+<main id="ijexa" data-composition-id="ijexa" data-start="0" data-duration="21.0" data-width="1080" data-height="1920" data-fps="30">
+<section class="clip shot" id="foto-01" data-start="0.000" data-duration="4.000" data-track-index="0">
+  <header class="title"><p class="line">Brajá Premium</p><h1 class="name">Oxum — Modelo Imperial</h1></header>
+  <div class="picture detail" style="--backdrop:#211a16">
+    <img src="assets/foto-01.jpg" alt="Brajá Premium de Oxum — Modelo Imperial">
+  </div>
+  <div class="lower"></div>
+</section>
+<section class="clip shot" id="foto-02" data-start="4.000" data-duration="4.600" data-track-index="0">
+  <header class="title"><p class="line">Brajá Premium</p><h1 class="name">Oxum — Modelo Imperial</h1></header>
+  <div class="picture detail" style="--backdrop:#fdfdfc">
+    <img src="assets/foto-02.jpg" alt="Brajá Premium de Oxum — Modelo Imperial">
+  </div>
+  <div class="lower"></div>
+</section>
+<section class="clip shot" id="foto-03" data-start="8.600" data-duration="3.800" data-track-index="0">
+  <header class="title"><p class="line">Brajá Premium</p><h1 class="name">Oxum — Modelo Imperial</h1></header>
+  <div class="picture detail" style="--backdrop:#fdfdfc">
+    <img src="assets/foto-03.jpg" alt="Brajá Premium de Oxum — Modelo Imperial">
+  </div>
+  <div class="lower"></div>
+</section>
+<section class="clip shot" id="foto-04" data-start="12.400" data-duration="4.400" data-track-index="0">
+  <header class="title"><p class="line">Brajá Premium</p><h1 class="name">Oxum — Modelo Imperial</h1></header>
+  <div class="picture whole" style="--backdrop:#fdfdfc">
+    <img src="assets/foto-04.jpg" alt="Brajá Premium de Oxum — Modelo Imperial">
+  </div>
+  <div class="lower"></div>
+</section>
+<section class="clip end" id="encerramento" data-start="16.800" data-duration="4.200" data-track-index="0">
+  <img class="seal" src="assets/logo.png" alt="Contas de Ijexá">
+  <div class="end-copy">
+    <h2 class="action">Personalize sua peça</h2>
+    <p class="destination">personalizar.contasdeijexa.com.br</p>
+  </div>
+  <div class="lower"></div>
+</section>
+<p class="clip caption" id="legenda-01" data-start="0.300" data-duration="2.282" data-track-index="2">Este é o Brajá Imperial de Oxum.</p>
+<p class="clip caption" id="legenda-02" data-start="4.240" data-duration="3.007" data-track-index="2">Cristais âmbar e pérolas douradas<br>no chicote.</p>
+<p class="clip caption" id="legenda-03" data-start="8.840" data-duration="2.901" data-track-index="2">Nove fios com detalhes em búzios<br>naturais.</p>
+<p class="clip caption" id="legenda-04" data-start="17.140" data-duration="2.453" data-track-index="2">Personalize sua peça pelo site.</p>
+<audio class="clip" id="locucao" data-start="0.000" data-duration="21.000" data-track-index="1" src="assets/locucao.wav" data-volume="1"></audio>
+</main>
+<script>
+window.__timelines = window.__timelines || {};
+const tl = gsap.timeline({paused:true});
+tl.fromTo("#foto-01 img", {scale:1.018}, {scale:1.064, duration:4.0, ease:"sine.out"}, 0.0);
+tl.fromTo("#foto-02 img", {scale:1.018}, {scale:1.064, duration:4.6, ease:"sine.out"}, 4.0);
+tl.fromTo("#foto-03 img", {scale:1.018}, {scale:1.064, duration:3.8, ease:"sine.out"}, 8.6);
+tl.fromTo("#foto-04 img", {scale:0.997}, {scale:1.012, duration:4.4, ease:"sine.out"}, 12.4);
+tl.to({}, {duration:4.2}, 16.8);
+window.__timelines.ijexa = tl;
+</script>
+</body>
+</html>

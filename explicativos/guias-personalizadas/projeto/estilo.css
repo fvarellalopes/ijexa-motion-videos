@@ -1,0 +1,74 @@
+@font-face {
+  font-family: Cormorant;
+  src: url(assets/cormorant.ttf);
+  font-weight: 300 700;
+}
+@font-face {
+  font-family: Manrope;
+  src: url(assets/manrope.ttf);
+  font-weight: 200 800;
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; width: 1080px; height: 1920px; overflow: hidden; }
+#palco { position: relative; width: 1080px; height: 1920px; background: #271710; }
+.scene, .scene #root { position: absolute; inset: 0; overflow: hidden; }
+.scene {
+  --paper: #fbf6ec;
+  --ink: #332219;
+  --accent: #7c4a22;
+  --rule: #aa7345;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: Manrope, sans-serif;
+}
+.scene.rose { --paper: #fbf2f1; --accent: #793e4e; --rule: #b17985; }
+.scene.dark { --paper: #271710; --ink: #fff2dc; --accent: #f0c88f; --rule: #c39461; }
+.scene.berry { --paper: #342027; --accent: #ffdbc1; --rule: #c48f83; }
+h1, p { margin: 0; }
+h1 { font: 650 108px/.9 Cormorant, Georgia, serif; letter-spacing: -.032em; }
+.titulo { position: absolute; top: 306px; left: 125px; right: 135px; z-index: 2; }
+.titulo::after { content: ""; display: block; width: 110px; height: 2px; margin-top: 24px; background: var(--rule); }
+.modelo { font: 750 37px/1.2 Manrope, sans-serif; color: var(--accent); margin-bottom: 14px; }
+.foto { position: absolute; overflow: hidden; }
+.foto img { width: 100%; height: 100%; display: block; object-position: center; }
+.foto.whole {
+  top: 504px;
+  left: 45px;
+  width: 944px;
+  height: 964px;
+  background: #fff;
+}
+.foto.whole img { object-fit: contain; }
+.foto.close { left: 0; top: 496px; width: 1080px; height: 959px; }
+.foto.close img { object-fit: cover; object-position: 50% 58%; }
+.hook .titulo { top: 317px; }
+.hook h1 { font-size: 133px; line-height: .83; }
+.hook .foto.close { top: 585px; height: 915px; }
+.berry .foto.close { top: 596px; height: 891px; }
+.berry .foto.close img { object-position: 50% 66%; }
+#medidas-cena .foto.whole { top: 596px; height: 862px; }
+.end {
+  background: radial-gradient(ellipse at 48% 38%, #533521 0%, #332017 45%, #24150f 82%);
+}
+.fecho {
+  position: absolute;
+  top: 260px;
+  left: 124px;
+  right: 177px;
+  text-align: center;
+}
+.logo { display: block; width: 292px; height: 292px; margin: 0 auto 50px; object-fit: contain; border-radius: 50%; }
+.fecho h1 { font-size: 87px; }
+.orientacao { margin: 24px 0 54px; font: 590 44px/1.24 Manrope, sans-serif; color: #ffe9c7; }
+.canais { width: 100%; text-align: left; }
+.canal {
+  display: grid;
+  grid-template-columns: 214px 1fr;
+  align-items: center;
+  gap: 14px;
+  min-height: 122px;
+  border-top: 2px solid #b98953;
+}
+.canal:last-child { border-bottom: 2px solid #b98953; }
+.canal span { font: 780 36px/1.15 Manrope, sans-serif; color: #f1c98d; }
+.canal strong { font: 760 51px/1.15 Manrope, sans-serif; color: #fff8e9; white-space: nowrap; }

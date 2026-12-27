@@ -1,0 +1,2 @@
+Tailwind CSS 3.4.16 (build servido em https://cdn.tailwindcss.com/3.4.16), apenas para abrir original.html offline. O motor local nao usa Tailwind.
+Licenca: MIT - https://tailwindcss.com

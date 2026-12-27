@@ -1,0 +1,143 @@
+{
+  "id": "02",
+  "titulo": "Brajás Premium em verde e azul",
+  "duracao": 21.0,
+  "fim_inicio": 16.8,
+  "cta": {
+    "tela": "Personalize sua peça",
+    "locucao": "Personalize sua peça pelo site.",
+    "link": "https://personalizar.contasdeijexa.com.br/v/braja-premium",
+    "rodape": "personalizar.contasdeijexa.com.br"
+  },
+  "planos": [
+    {
+      "fonte": "assets/braja-premium-de-oxossi/01.png",
+      "original": [
+        941,
+        1672
+      ],
+      "recorte_px": [
+        75,
+        294,
+        845,
+        1331
+      ],
+      "fundo": "#211a16",
+      "proporcao_tela": [
+        1080,
+        850
+      ],
+      "inicio": 0.0,
+      "fim": 4.45,
+      "produto": "Brajá Premium de Oxóssi",
+      "slug": "braja-premium-de-oxossi",
+      "url": "https://contasdeijexa.com.br/product/braja-premium-de-oxossi/",
+      "origem_imagem": "https://cdn.zyrosite.com/cdn-ecommerce/store_01M658G6K1N35NEMR7VWGT2291%2Fassets%2F97dba289-d3be-4871-b0ef-d1d017fca0d4.png",
+      "tipo": "whole",
+      "arquivo": "foto-01.jpg"
+    },
+    {
+      "fonte": "assets/braja-premium-de-oxossi/01.png",
+      "original": [
+        941,
+        1672
+      ],
+      "recorte_px": [
+        47,
+        346,
+        762,
+        909
+      ],
+      "fundo": "#211a16",
+      "proporcao_tela": [
+        1080,
+        850
+      ],
+      "inicio": 4.45,
+      "fim": 8.4,
+      "produto": "Brajá Premium de Oxóssi",
+      "slug": "braja-premium-de-oxossi",
+      "url": "https://contasdeijexa.com.br/product/braja-premium-de-oxossi/",
+      "origem_imagem": "https://cdn.zyrosite.com/cdn-ecommerce/store_01M658G6K1N35NEMR7VWGT2291%2Fassets%2F97dba289-d3be-4871-b0ef-d1d017fca0d4.png",
+      "tipo": "detail",
+      "arquivo": "foto-02.jpg"
+    },
+    {
+      "fonte": "assets/braja-premium-de-ogum/01.png",
+      "original": [
+        941,
+        1672
+      ],
+      "recorte_px": [
+        33,
+        456,
+        870,
+        1115
+      ],
+      "fundo": "#211a16",
+      "proporcao_tela": [
+        1080,
+        850
+      ],
+      "inicio": 8.4,
+      "fim": 12.26,
+      "produto": "Brajá Premium de Ogum",
+      "slug": "braja-premium-de-ogum",
+      "url": "https://contasdeijexa.com.br/product/braja-premium-de-ogum/",
+      "origem_imagem": "https://cdn.zyrosite.com/cdn-ecommerce/store_01M658G6K1N35NEMR7VWGT2291%2Fassets%2F9781bddb-d499-4e78-ae77-76f1925329f8.png",
+      "tipo": "detail",
+      "arquivo": "foto-03.jpg"
+    },
+    {
+      "fonte": "assets/braja-premium-de-ogum/01.png",
+      "original": [
+        941,
+        1672
+      ],
+      "recorte_px": [
+        67,
+        363,
+        857,
+        1324
+      ],
+      "fundo": "#211a16",
+      "proporcao_tela": [
+        1080,
+        850
+      ],
+      "inicio": 12.26,
+      "fim": 16.8,
+      "produto": "Brajá Premium de Ogum",
+      "slug": "braja-premium-de-ogum",
+      "url": "https://contasdeijexa.com.br/product/braja-premium-de-ogum/",
+      "origem_imagem": "https://cdn.zyrosite.com/cdn-ecommerce/store_01M658G6K1N35NEMR7VWGT2291%2Fassets%2F9781bddb-d499-4e78-ae77-76f1925329f8.png",
+      "tipo": "whole",
+      "arquivo": "foto-04.jpg"
+    }
+  ],
+  "legendas": [
+    [
+      0.28,
+      4.205,
+      [
+        "No Brajá Premium de Oxóssi, o",
+        "verde reúne cristais e madeira."
+      ]
+    ],
+    [
+      8.68,
+      11.517,
+      [
+        "No de Ogum, o azul encontra o",
+        "branco e o prata."
+      ]
+    ],
+    [
+      17.14,
+      19.593,
+      [
+        "Personalize sua peça pelo site."
+      ]
+    ]
+  ]
+}

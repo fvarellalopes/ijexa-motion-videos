@@ -1,0 +1,53 @@
+[
+  {
+    "text": "A Guia Luxo Oxum em amarelo e dourado traz uma rosa e contas facetadas.",
+    "file": "01.wav",
+    "duration": 4.565333333333333,
+    "cues": [
+      {
+        "at": 0,
+        "end": 2.489117370892022,
+        "lines": [
+          "A Guia Luxo Oxum em amarelo e",
+          "dourado"
+        ]
+      },
+      {
+        "at": 2.489117370892022,
+        "end": 4.565333333333333,
+        "lines": [
+          "traz uma rosa e contas facetadas."
+        ]
+      }
+    ]
+  },
+  {
+    "text": "Na versão dourada e rosa, olhe de perto a abelha e o coração.",
+    "file": "02.wav",
+    "duration": 3.6266666666666665,
+    "cues": [
+      {
+        "at": 0,
+        "end": 3.6266666666666665,
+        "lines": [
+          "Na versão dourada e rosa, olhe de",
+          "perto a abelha e o coração."
+        ]
+      }
+    ]
+  },
+  {
+    "text": "Personalize sua peça pelo site.",
+    "file": "03.wav",
+    "duration": 2.2826666666666666,
+    "cues": [
+      {
+        "at": 0,
+        "end": 2.2826666666666666,
+        "lines": [
+          "Personalize sua peça pelo site."
+        ]
+      }
+    ]
+  }
+]

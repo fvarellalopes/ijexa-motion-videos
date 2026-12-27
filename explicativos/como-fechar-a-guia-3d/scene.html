@@ -1,0 +1,1681 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8" />
+<title>Como amarrar e fechar sua guia — 3D Studio</title>
+<style>
+  @font-face {
+    font-family: 'DMSerifDisplay';
+    src: url('./fonts/DMSerifDisplay-Regular.ttf') format('truetype');
+    font-weight: 400;
+  }
+  @font-face {
+    font-family: 'NunitoSans';
+    src: url('./fonts/NunitoSans-700.ttf') format('truetype');
+    font-weight: 700;
+  }
+  @font-face {
+    font-family: 'NunitoSans';
+    src: url('./fonts/NunitoSans-800.ttf') format('truetype');
+    font-weight: 800;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body {
+    width: 1280px;
+    height: 720px;
+    overflow: hidden;
+    background: #F4EFE6;
+    font-family: 'NunitoSans', sans-serif;
+    font-weight: 700;
+    color: #1F1C18;
+    -webkit-font-smoothing: antialiased;
+  }
+  #gl {
+    position: absolute;
+    inset: 0;
+    width: 1280px;
+    height: 720px;
+    display: block;
+  }
+  /* Subtle warm studio edge vignette */
+  #vignette {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background: radial-gradient(ellipse at 50% 48%, rgba(255,252,246,0) 56%, rgba(168,144,116,0.22) 100%);
+  }
+
+  /* Minimal cinema/editorial HUD (no slide boxes!) — enlarged for mobile readability */
+  #hud-top {
+    position: absolute;
+    top: 26px;
+    left: 40px;
+    right: 40px;
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    pointer-events: none;
+    transition: none;
+  }
+  #step-block {
+    max-width: 820px;
+  }
+  #step-kicker {
+    font-family: 'NunitoSans', sans-serif;
+    font-size: 21px;
+    font-weight: 800;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: #9E462C;
+    text-shadow: 0 1px 10px rgba(250,247,242,0.96);
+    margin-bottom: 4px;
+  }
+  #step-title {
+    font-family: 'DMSerifDisplay', serif;
+    font-weight: 400;
+    font-size: 54px;
+    line-height: 1.06;
+    color: #1F1C18;
+    text-shadow: 0 2px 16px rgba(250,247,242,0.95), 0 0 5px rgba(250,247,242,0.90);
+  }
+  #legend {
+    display: flex;
+    gap: 20px;
+    align-items: center;
+    background: rgba(253, 250, 244, 0.90);
+    backdrop-filter: blur(8px);
+    padding: 10px 20px;
+    border-radius: 999px;
+    border: 1.5px solid rgba(181,164,142,0.48);
+    font-family: 'NunitoSans', sans-serif;
+    font-size: 19px;
+    font-weight: 800;
+    color: #2E2821;
+  }
+  .dot {
+    display: inline-block;
+    width: 13px;
+    height: 13px;
+    border-radius: 50%;
+    margin-right: 8px;
+    vertical-align: -1px;
+    box-shadow: inset 0 -1px 2px rgba(0,0,0,0.28);
+  }
+  .dot-gold { background: #9B6C24; }
+  .dot-terra { background: #9E462C; }
+
+  /* Center editorial title for opening & closing */
+  #hero-overlay {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 44px;
+    text-align: center;
+    pointer-events: none;
+    padding: 0 72px;
+  }
+  #hero-kicker {
+    font-family: 'NunitoSans', sans-serif;
+    font-size: 19px;
+    font-weight: 800;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: #9E462C;
+    margin-bottom: 10px;
+    text-shadow: 0 1px 12px rgba(250,247,242,0.95);
+  }
+  #hero-title {
+    font-family: 'DMSerifDisplay', serif;
+    font-weight: 400;
+    font-size: 64px;
+    line-height: 1.06;
+    color: #1F1C18;
+    text-shadow: 0 2px 20px rgba(250,247,242,0.96);
+  }
+  #hero-rule {
+    width: 104px;
+    height: 3px;
+    background: #C89B54;
+    margin: 14px auto;
+  }
+  #hero-sub {
+    font-family: 'NunitoSans', sans-serif;
+    font-size: 29px;
+    font-weight: 700;
+    color: #2E2821;
+    text-shadow: 0 1px 12px rgba(250,247,242,0.95);
+  }
+  #hero-brand {
+    margin-top: 12px;
+    font-family: 'DMSerifDisplay', serif;
+    font-size: 34px;
+    color: #1F1C18;
+    letter-spacing: 0.02em;
+  }
+  #hero-url {
+    font-family: 'NunitoSans', sans-serif;
+    font-size: 20px;
+    font-weight: 800;
+    letter-spacing: 0.08em;
+    color: #9E462C;
+    margin-top: 2px;
+  }
+
+  /* Bottom cinematic caption & contextual callout */
+  #hud-bottom {
+    position: absolute;
+    left: 32px;
+    right: 32px;
+    bottom: 20px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+    pointer-events: none;
+  }
+  #callout-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    align-items: center;
+    justify-content: center;
+  }
+  .pill {
+    padding: 8px 20px;
+    border-radius: 999px;
+    font-family: 'NunitoSans', sans-serif;
+    font-size: 20px;
+    font-weight: 800;
+    letter-spacing: 0.01em;
+    background: rgba(253, 250, 244, 0.94);
+    backdrop-filter: blur(8px);
+    border: 1.5px solid rgba(200, 155, 84, 0.80);
+    color: #1F1C18;
+    box-shadow: 0 4px 16px rgba(55, 38, 22, 0.11);
+  }
+  .pill.active {
+    background: #9E462C;
+    border-color: #9E462C;
+    color: #FAF7F2;
+  }
+  .pill.blue {
+    background: #1B5FC7;
+    border-color: #1B5FC7;
+    color: #FAF7F2;
+  }
+  .pill.accent {
+    border-color: #9E462C;
+    color: #8A3920;
+  }
+  #caption {
+    background: rgba(253, 250, 244, 0.95);
+    backdrop-filter: blur(10px);
+    padding: 14px 30px;
+    border-radius: 22px;
+    border: 1.5px solid rgba(181,164,142,0.48);
+    font-family: 'NunitoSans', sans-serif;
+    font-size: 29px;
+    font-weight: 700;
+    line-height: 1.24;
+    color: #1F1C18;
+    text-align: center;
+    box-shadow: 0 6px 24px rgba(55, 38, 22, 0.10);
+    max-width: 1200px;
+  }
+
+  /* 9:16 Vertical (1080x1920) responsive layout for Reels / Shorts / mobile */
+  body.vertical, html.vertical {
+    width: 1080px;
+    height: 1920px;
+  }
+  body.vertical #gl {
+    width: 1080px;
+    height: 1920px;
+  }
+  body.vertical #hud-top {
+    top: 110px;
+    left: 52px;
+    right: 52px;
+    flex-direction: column;
+    gap: 20px;
+  }
+  body.vertical #step-block {
+    max-width: 100%;
+  }
+  body.vertical #step-kicker {
+    font-size: 34px;
+    margin-bottom: 8px;
+  }
+  body.vertical #step-title {
+    font-size: 78px;
+    line-height: 1.08;
+  }
+  body.vertical #legend {
+    font-size: 30px;
+    padding: 13px 26px;
+    gap: 28px;
+  }
+  body.vertical .dot {
+    width: 20px;
+    height: 20px;
+    margin-right: 10px;
+  }
+  body.vertical #hud-bottom {
+    left: 44px;
+    right: 44px;
+    bottom: 145px;
+    gap: 18px;
+  }
+  body.vertical .pill {
+    font-size: 30px;
+    padding: 12px 26px;
+  }
+  body.vertical #caption {
+    font-size: 44px;
+    line-height: 1.28;
+    padding: 24px 36px;
+    border-radius: 30px;
+    max-width: 992px;
+  }
+  body.vertical #hero-overlay {
+    bottom: 220px;
+    padding: 0 52px;
+  }
+  body.vertical #hero-kicker { font-size: 28px; margin-bottom: 14px; }
+  body.vertical #hero-title { font-size: 86px; }
+  body.vertical #hero-rule { width: 140px; height: 3px; margin: 22px auto; }
+  body.vertical #hero-sub { font-size: 42px; line-height: 1.26; }
+  body.vertical #hero-brand { font-size: 48px; margin-top: 22px; }
+  body.vertical #hero-url { font-size: 30px; }
+  /* 720x1280 HD vertical mode (exact 2/3 scale of 1080x1920 HUD, native 720x1280 WebGL) */
+  body.vertical.hd, html.vertical.hd {
+    width: 720px;
+    height: 1280px;
+  }
+  body.vertical.hd #gl {
+    width: 720px;
+    height: 1280px;
+  }
+  body.vertical.hd #hud-top,
+  body.vertical.hd #hud-bottom,
+  body.vertical.hd #hero-overlay {
+    zoom: 0.666667;
+  }
+  /* Subtle screen fade on scene cuts */
+  #fade {
+    position: absolute;
+    inset: 0;
+    background: #F4EFE6;
+    opacity: 0;
+    pointer-events: none;
+  }
+</style>
+</head>
+<body>
+<canvas id="gl" width="1280" height="720"></canvas>
+<div id="vignette"></div>
+
+<div id="hud-top" style="opacity:0">
+  <div id="step-block">
+    <div id="step-kicker">PASSO 1/5</div>
+    <div id="step-title">Fazer uma laçada em cada ponta</div>
+  </div>
+  <div id="legend">
+    <span><i class="dot dot-gold"></i>Ponta esquerda</span>
+    <span><i class="dot dot-terra"></i>Ponta direita</span>
+  </div>
+</div>
+
+<div id="hero-overlay" style="opacity:0">
+  <div id="hero-kicker">GUIA PRÁTICO · CONTAS DE IJEXÁ</div>
+  <div id="hero-title">Como amarrar e fechar sua guia</div>
+  <div id="hero-rule"></div>
+  <div id="hero-sub">Fechamento seguro com nó escondido na firma</div>
+  <div id="hero-brand" style="display:none">Contas de Ijexá</div>
+  <div id="hero-url" style="display:none">contasdeijexa.com.br</div>
+</div>
+
+<div id="hud-bottom" style="opacity:0">
+  <div id="callout-row"></div>
+  <div id="caption"></div>
+</div>
+
+<div id="fade"></div>
+
+<script src="file:///caminho/compartilhado/motion-studio-ijexa/assets/three/three.min.js"></script>
+<script src="./briolette-geo.js"></script>
+<script>
+(function() {
+  const params = new URLSearchParams(window.location.search);
+  const IS_VERTICAL = params.get('aspect') === '9x16';
+  const IS_HD = params.get('hd') === '1';
+  const W = IS_VERTICAL ? (IS_HD ? 720 : 1080) : 1280;
+  const H = IS_VERTICAL ? (IS_HD ? 1280 : 1920) : 720;
+  if (IS_VERTICAL) {
+    document.documentElement.classList.add('vertical');
+    document.body.classList.add('vertical');
+    if (IS_HD) {
+      document.documentElement.classList.add('hd');
+      document.body.classList.add('hd');
+    }
+  }
+  const clamp = (v, a = 0, b = 1) => Math.max(a, Math.min(b, v));
+  const lerp = (a, b, t) => a + (b - a) * t;
+  const smooth = (t) => { const x = clamp(t); return x * x * (3 - 2 * x); };
+  const easeOut = (t) => 1 - Math.pow(1 - clamp(t), 3);
+  const easeIO = (t) => { const x = clamp(t); return x < 0.5 ? 4*x*x*x : 1 - Math.pow(-2*x+2,3)/2; };
+
+  // =========================================================================
+  // 1. RENDERER & STUDIO SCENE
+  // =========================================================================
+  const canvas = document.getElementById('gl');
+  canvas.width = W;
+  canvas.height = H;
+  const renderer = new THREE.WebGLRenderer({
+    canvas,
+    antialias: true,
+    alpha: false,
+    preserveDrawingBuffer: true,
+    powerPreference: 'high-performance'
+  });
+  renderer.setSize(W, H, false);
+  renderer.setPixelRatio(1);
+  renderer.toneMapping = THREE.ACESFilmicToneMapping;
+  renderer.toneMappingExposure = 0.88;
+  renderer.outputEncoding = THREE.sRGBEncoding;
+  renderer.shadowMap.enabled = true;
+  renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+  renderer.physicallyCorrectLights = true;
+
+  const scene = new THREE.Scene();
+  scene.background = new THREE.Color(0xE6DDD0);
+  scene.fog = new THREE.Fog(0xE6DDD0, 18, 42);
+
+  const camera = new THREE.PerspectiveCamera(IS_VERTICAL ? 40 : 28, W / H, 0.1, 100);
+  camera.position.set(0, 7.6, 10.6);
+  camera.lookAt(0, 0.15, 0);
+
+  // Adaptive camera helper: automatically scales distance for 9:16 vertical framing
+  function setCam(x, y, z, lx, ly, lz, vMult = 1.82) {
+    if (!IS_VERTICAL) {
+      camera.position.set(x, y, z);
+      camera.lookAt(lx, ly, lz);
+      return;
+    }
+    const dx = x - lx, dy = y - ly, dz = z - lz;
+    camera.position.set(lx + dx * vMult, ly + dy * vMult, lz + dz * vMult);
+    camera.lookAt(lx, ly, lz);
+  }
+
+  // =========================================================================
+  // 2. PROCEDURAL STUDIO HDRI ENVIRONMENT (CONTRASTED SOFTBOXES FOR REAL CRYSTAL!)
+  // =========================================================================
+  function createStudioEnvMap() {
+    const pmrem = new THREE.PMREMGenerator(renderer);
+    pmrem.compileEquirectangularShader();
+    const envScene = new THREE.Scene();
+    envScene.background = new THREE.Color(0x6D6256); // dark warm studio walls create crisp contrast on glass & pearls!
+
+    const addPanel = (w, h, color, pos, rot) => {
+      const m = new THREE.Mesh(
+        new THREE.PlaneGeometry(w, h),
+        new THREE.MeshBasicMaterial({ color, side: THREE.DoubleSide })
+      );
+      m.position.set(...pos);
+      m.rotation.set(...rot);
+      envScene.add(m);
+    };
+    // Key overhead softbox (crisp studio highlight)
+    addPanel(10, 7, new THREE.Color(3.2, 3.05, 2.85), [4, 9, 4], [Math.PI / 2, 0, 0]);
+    // Side rim strip-light (sculpts glossy reflections on beads & glass firma!)
+    addPanel(8, 3.5, new THREE.Color(2.6, 2.5, 2.35), [-10, 4.5, 2], [0, Math.PI / 2, 0]);
+    // Back rim strip-light (illuminates translucent glass rim!)
+    addPanel(12, 3, new THREE.Color(2.4, 2.25, 2.0), [0, 4.5, -9], [0, 0, 0]);
+    // Warm bounce floor
+    addPanel(24, 24, new THREE.Color(0.58, 0.52, 0.46), [0, -3, 0], [-Math.PI / 2, 0, 0]);
+
+    const rt = pmrem.fromScene(envScene, 0.04);
+    pmrem.dispose();
+    return rt.texture;
+  }
+  scene.environment = createStudioEnvMap();
+
+  // =========================================================================
+  // 3. STUDIO LIGHTING (SCULPTED KEY + SOFT SHADOWS + RIM)
+  // =========================================================================
+  const hemi = new THREE.HemisphereLight(0xFFF6E8, 0xA89580, 0.65);
+  scene.add(hemi);
+
+  const keyLight = new THREE.DirectionalLight(0xFFF5E4, 2.1);
+  keyLight.position.set(5.5, 7.8, 4.8);
+  keyLight.castShadow = true;
+  keyLight.shadow.mapSize.set(1024, 1024);
+  keyLight.shadow.camera.near = 1.5;
+  keyLight.shadow.camera.far = 26;
+  const sc = 7.5;
+  keyLight.shadow.camera.left = -sc;
+  keyLight.shadow.camera.right = sc;
+  keyLight.shadow.camera.top = sc;
+  keyLight.shadow.camera.bottom = -sc;
+  keyLight.shadow.bias = -0.0004;
+  keyLight.shadow.radius = 3.8;
+  scene.add(keyLight);
+
+  const rimLight = new THREE.DirectionalLight(0xFFF9F0, 1.15);
+  rimLight.position.set(-5.5, 5.0, -6.5);
+  scene.add(rimLight);
+
+  const fillLight = new THREE.DirectionalLight(0xE8D6BE, 0.42);
+  fillLight.position.set(-5.0, 3.5, 5.5);
+  scene.add(fillLight);
+
+  // Flame sealing point lights (only active in Step 5)
+  const flameLightL = new THREE.PointLight(0xFF7B1C, 0, 4.5, 2);
+  const flameLightR = new THREE.PointLight(0xFF7B1C, 0, 4.5, 2);
+  scene.add(flameLightL, flameLightR);
+
+  // =========================================================================
+  // 4. PROCEDURAL TEXTURES (WARM TRAVERTINE / RAW LINEN TABLE + BRAIDED CORD)
+  // =========================================================================
+  function createTableTextures() {
+    const size = 512;
+    const c = document.createElement('canvas');
+    c.width = c.height = size;
+    const ctx = c.getContext('2d');
+    ctx.fillStyle = '#E5DBCD';
+    ctx.fillRect(0, 0, size, size);
+
+    // Organic woven raw linen texture
+    for (let y = 0; y < size; y += 3) {
+      const a = 0.032 + Math.sin(y * 0.31) * 0.014;
+      ctx.fillStyle = `rgba(118, 98, 76, ${a})`;
+      ctx.fillRect(0, y, size, 1.5);
+    }
+    for (let x = 0; x < size; x += 3) {
+      const a = 0.028 + Math.cos(x * 0.29) * 0.012;
+      ctx.fillStyle = `rgba(128, 108, 86, ${a})`;
+      ctx.fillRect(x, 0, 1.5, size);
+    }
+    let seed = 42;
+    const rnd = () => { seed = (seed * 16807) % 2147483647; return (seed - 1) / 2147483646; };
+    for (let i = 0; i < 5200; i++) {
+      const x = rnd() * size, y = rnd() * size;
+      const r = 0.6 + rnd() * 1.5;
+      ctx.fillStyle = rnd() > 0.48 ? 'rgba(105,86,65,0.048)' : 'rgba(255,252,245,0.06)';
+      ctx.beginPath();
+      ctx.arc(x, y, r, 0, Math.PI * 2);
+      ctx.fill();
+    }
+    const tex = new THREE.CanvasTexture(c);
+    tex.wrapS = tex.wrapT = THREE.RepeatWrapping;
+    tex.repeat.set(7, 7);
+    tex.encoding = THREE.sRGBEncoding;
+    return tex;
+  }
+
+  function createCordBumpTexture() {
+    const c = document.createElement('canvas');
+    c.width = 256; c.height = 64;
+    const ctx = c.getContext('2d');
+    ctx.fillStyle = '#808080';
+    ctx.fillRect(0, 0, 256, 64);
+    // Diagonal braided twist pattern
+    ctx.strokeStyle = '#C8C8C8';
+    ctx.lineWidth = 5;
+    for (let x = -64; x < 320; x += 14) {
+      ctx.beginPath();
+      ctx.moveTo(x, 0);
+      ctx.lineTo(x + 26, 64);
+      ctx.stroke();
+    }
+    ctx.strokeStyle = '#484848';
+    ctx.lineWidth = 2;
+    for (let x = -64; x < 320; x += 14) {
+      ctx.beginPath();
+      ctx.moveTo(x + 7, 0);
+      ctx.lineTo(x + 33, 64);
+      ctx.stroke();
+    }
+    const tex = new THREE.CanvasTexture(c);
+    tex.wrapS = tex.wrapT = THREE.RepeatWrapping;
+    tex.repeat.set(22, 2);
+    return tex;
+  }
+
+  const tableTex = createTableTextures();
+  const tableMat = new THREE.MeshStandardMaterial({
+    map: tableTex,
+    bumpMap: tableTex,
+    bumpScale: 0.015,
+    roughness: 0.84,
+    metalness: 0.0,
+  });
+  const table = new THREE.Mesh(new THREE.PlaneGeometry(46, 46), tableMat);
+  table.rotation.x = -Math.PI / 2;
+  table.position.y = 0;
+  table.receiveShadow = true;
+  scene.add(table);
+
+  // =========================================================================
+  // 5. PBR MATERIALS (48-FACET BRIOLETTE CRYSTALS, GLASS FIRMA, BRAIDED CORDS)
+  // =========================================================================
+  const matPearlBead = new THREE.MeshPhysicalMaterial({
+    color: 0xF4F7FC,
+    roughness: 0.05,
+    metalness: 0.12,
+    clearcoat: 1.0,
+    clearcoatRoughness: 0.02,
+    reflectivity: 1.0,
+    envMapIntensity: 2.35,
+    flatShading: true,
+  });
+
+  const matGoldBead = new THREE.MeshPhysicalMaterial({
+    color: 0xD9A243,
+    roughness: 0.10,
+    metalness: 0.72,
+    clearcoat: 1.0,
+    clearcoatRoughness: 0.04,
+    envMapIntensity: 2.1,
+    flatShading: true,
+  });
+
+  const cordBump = createCordBumpTexture();
+  const matGoldCord = new THREE.MeshStandardMaterial({
+    color: 0x7A4F12,
+    roughness: 0.60,
+    metalness: 0.08,
+    bumpMap: cordBump,
+    bumpScale: 0.035,
+    envMapIntensity: 0.75,
+  });
+
+  const matTerraCord = new THREE.MeshStandardMaterial({
+    color: 0x872E19,
+    roughness: 0.60,
+    metalness: 0.05,
+    bumpMap: cordBump,
+    bumpScale: 0.035,
+    envMapIntensity: 0.75,
+  });
+
+  const matMainCord = new THREE.MeshStandardMaterial({
+    color: 0x8B7558,
+    roughness: 0.65,
+    metalness: 0.04,
+    bumpMap: cordBump,
+    bumpScale: 0.025,
+  });
+
+  const matSteel = new THREE.MeshStandardMaterial({
+    color: 0x7E7B76,
+    roughness: 0.24,
+    metalness: 0.92,
+    envMapIntensity: 1.5,
+  });
+
+  const matHandle = new THREE.MeshStandardMaterial({
+    color: 0x7A2A1A,
+    roughness: 0.42,
+    metalness: 0.08,
+  });
+
+  // =========================================================================
+  // 6. 3D TRANSLUCENT GLASS FIRMA (HOLLOW CYLINDRICAL CRYSTAL WITH BORE)
+  // =========================================================================
+  function createGlassFirma(length = 1.65, outerR = 0.42, innerR = 0.16) {
+    const group = new THREE.Group();
+
+    // Rounded cylindrical outer shell via LatheGeometry (axis Y, then rotated to X)
+    const pts = [];
+    const halfL = length / 2;
+    const bevel = 0.14;
+    pts.push(new THREE.Vector2(innerR, -halfL));
+    pts.push(new THREE.Vector2(outerR - bevel * 0.5, -halfL));
+    for (let i = 0; i <= 8; i++) {
+      const a = (i / 8) * (Math.PI / 2);
+      pts.push(new THREE.Vector2(
+        outerR - bevel + Math.sin(a) * bevel,
+        -halfL + bevel - Math.cos(a) * bevel
+      ));
+    }
+    for (let i = 0; i <= 8; i++) {
+      const a = (i / 8) * (Math.PI / 2);
+      pts.push(new THREE.Vector2(
+        outerR - bevel + Math.cos(a) * bevel,
+        halfL - bevel + Math.sin(a) * bevel
+      ));
+    }
+    pts.push(new THREE.Vector2(outerR - bevel * 0.5, halfL));
+    pts.push(new THREE.Vector2(innerR, halfL));
+
+    const outerGeo = new THREE.LatheGeometry(pts, 48);
+    outerGeo.rotateZ(Math.PI / 2);
+
+    // Translucent Murano/amber glass material — clearly visible against warm cream backdrop while keeping inner knots 100% legible!
+    const glassMat = new THREE.MeshPhysicalMaterial({
+      color: 0xC99A63,
+      roughness: 0.08,
+      metalness: 0.05,
+      clearcoat: 1.0,
+      clearcoatRoughness: 0.04,
+      transparent: true,
+      opacity: 0.42,
+      depthWrite: false,
+      envMapIntensity: 2.7,
+      side: THREE.FrontSide,
+    });
+    const outerMesh = new THREE.Mesh(outerGeo, glassMat);
+    outerMesh.renderOrder = 12;
+    group.add(outerMesh);
+
+    // Crisp Fresnel rim + specular highlight shell so the glass cylinder walls pop cleanly on cream background
+    // while its center stays crystal-clear to show the two cinched knots meeting inside!
+    const fresnelMat = new THREE.ShaderMaterial({
+      transparent: true,
+      depthWrite: false,
+      side: THREE.FrontSide,
+      uniforms: {
+        uRimColor: { value: new THREE.Color(0x7B4E24) },
+        uHiColor:  { value: new THREE.Color(0xFFF6E6) },
+      },
+      vertexShader: `
+        varying vec3 vN;
+        varying vec3 vV;
+        varying vec3 vW;
+        void main() {
+          vec4 wp = modelMatrix * vec4(position, 1.0);
+          vW = wp.xyz;
+          vN = normalize(normalMatrix * normal);
+          vec4 mv = modelViewMatrix * vec4(position, 1.0);
+          vV = normalize(-mv.xyz);
+          gl_Position = projectionMatrix * mv;
+        }
+      `,
+      fragmentShader: `
+        uniform vec3 uRimColor;
+        uniform vec3 uHiColor;
+        varying vec3 vN;
+        varying vec3 vV;
+        varying vec3 vW;
+        void main() {
+          float ndv = clamp(abs(dot(normalize(vN), normalize(vV))), 0.0, 1.0);
+          float rim = pow(1.0 - ndv, 1.75);
+          // Subtle glossy top specular strip along the cylinder
+          vec3 lightDir = normalize(vec3(0.25, 0.90, 0.35));
+          vec3 halfV = normalize(lightDir + normalize(vV));
+          float spec = pow(max(dot(normalize(vN), halfV), 0.0), 42.0);
+          vec3 col = mix(uRimColor, uHiColor, clamp(spec * 1.4, 0.0, 1.0));
+          float alpha = clamp(rim * 0.72 + spec * 0.65, 0.0, 0.85);
+          gl_FragColor = vec4(col, alpha);
+        }
+      `,
+    });
+    const fresnelMesh = new THREE.Mesh(outerGeo, fresnelMat);
+    fresnelMesh.renderOrder = 13;
+    group.add(fresnelMesh);
+
+    // Subtle frosted glass shadow-casting proxy
+    const shadowGeo = new THREE.CylinderGeometry(outerR * 0.92, outerR * 0.92, length * 0.94, 24);
+    shadowGeo.rotateZ(Math.PI / 2);
+    const shadowMat = new THREE.MeshStandardMaterial({
+      color: 0xA87C4C,
+      transparent: true,
+      opacity: 0.15,
+      depthWrite: false,
+    });
+    const shadowProxy = new THREE.Mesh(shadowGeo, shadowMat);
+    shadowProxy.castShadow = true;
+    shadowProxy.renderOrder = 11;
+    group.add(shadowProxy);
+
+    // Visible inner bore tunnel (subtle refractive glass inner wall)
+    const boreGeo = new THREE.CylinderGeometry(innerR, innerR, length * 0.99, 32, 1, true);
+    boreGeo.rotateZ(Math.PI / 2);
+    const boreMat = new THREE.MeshPhysicalMaterial({
+      color: 0x7A4F26,
+      roughness: 0.16,
+      transparent: true,
+      opacity: 0.22,
+      side: THREE.BackSide,
+      depthWrite: false,
+    });
+    const boreMesh = new THREE.Mesh(boreGeo, boreMat);
+    boreMesh.renderOrder = 9;
+    group.add(boreMesh);
+
+    // Crisp glass end rings (bore openings + outer bevel lip)
+    const ringGeo = new THREE.TorusGeometry(innerR + 0.02, 0.022, 12, 32);
+    ringGeo.rotateY(Math.PI / 2);
+    const ringMat = new THREE.MeshPhysicalMaterial({
+      color: 0x8C5E2F,
+      roughness: 0.14,
+      metalness: 0.30,
+      transparent: true,
+      opacity: 0.78,
+      depthWrite: false,
+    });
+    const ringL = new THREE.Mesh(ringGeo, ringMat);
+    ringL.position.x = -halfL + 0.01;
+    ringL.renderOrder = 14;
+    const ringR = new THREE.Mesh(ringGeo, ringMat);
+    ringR.position.x = halfL - 0.01;
+    ringR.renderOrder = 14;
+    group.add(ringL, ringR);
+
+    return group;
+  }
+
+  // =========================================================================
+  // 7. 3D SCISSORS & FLAME HELPERS
+  // =========================================================================
+  function createScissors3D() {
+    const g = new THREE.Group();
+    const blade1 = new THREE.Group();
+    const blade2 = new THREE.Group();
+
+    const makeBlade = (sign) => {
+      const grp = new THREE.Group();
+      const b = new THREE.Mesh(new THREE.BoxGeometry(1.15, 0.05, 0.11), matSteel);
+      b.position.set(0.55, sign * 0.025, 0);
+      b.castShadow = true;
+      grp.add(b);
+      const arm = new THREE.Mesh(new THREE.BoxGeometry(0.65, 0.06, 0.08), matSteel);
+      arm.position.set(-0.32, 0, sign * 0.07);
+      arm.castShadow = true;
+      grp.add(arm);
+      const ring = new THREE.Mesh(new THREE.TorusGeometry(0.24, 0.045, 12, 28), matHandle);
+      ring.rotation.x = Math.PI / 2;
+      ring.position.set(-0.80, 0, sign * 0.24);
+      ring.castShadow = true;
+      grp.add(ring);
+      return grp;
+    };
+
+    const b1 = makeBlade(1);
+    const b2 = makeBlade(-1);
+    blade1.add(b1);
+    blade2.add(b2);
+    const pivot = new THREE.Mesh(new THREE.CylinderGeometry(0.05, 0.05, 0.12, 16), matGoldBead);
+    g.add(blade1, blade2, pivot);
+    g.userData = { blade1, blade2 };
+    return g;
+  }
+
+  // Realistic 3D lighter flame: compact metallic nozzle + vivid BLUE base transitioning smoothly to YELLOW/ORANGE top!
+  function createFlame3D() {
+    const g = new THREE.Group();
+
+    const makeTeardrop = (rx, h, yStart = 0, yEnd = 1) => {
+      const pts = [];
+      const steps = 20;
+      for (let i = 0; i <= steps; i++) {
+        const u = lerp(yStart, yEnd, i / steps);
+        const r = rx * Math.sin(u * Math.PI) * Math.pow(Math.max(0.0001, 1 - u), 0.36);
+        pts.push(new THREE.Vector2(Math.max(0.001, r), u * h));
+      }
+      return new THREE.LatheGeometry(pts, 28);
+    };
+
+    // Subtle metallic lighter windguard / nozzle below the flame (y < 0)
+    const nozzle = new THREE.Mesh(
+      new THREE.CylinderGeometry(0.085, 0.095, 0.20, 20),
+      new THREE.MeshStandardMaterial({ color: 0x8E8B86, roughness: 0.25, metalness: 0.90 })
+    );
+    nozzle.position.y = -0.10;
+    const collar = new THREE.Mesh(
+      new THREE.CylinderGeometry(0.115, 0.12, 0.16, 20),
+      new THREE.MeshStandardMaterial({ color: 0x2B2927, roughness: 0.55, metalness: 0.12 })
+    );
+    collar.position.y = -0.27;
+    g.add(nozzle, collar);
+
+    // Outer lighter flame with vertex-color gradient: vivid BLUE at bottom -> cyan-white -> bright YELLOW -> warm ORANGE tip!
+    const outerGeo = makeTeardrop(0.175, 0.78, 0.0, 1.0);
+    const pos = outerGeo.attributes.position;
+    const colors = new Float32Array(pos.count * 3);
+    const cBlueDeep = new THREE.Color(0x0B5CFF);
+    const cBlueBright = new THREE.Color(0x38B6FF);
+    const cWhiteCyan = new THREE.Color(0xE8F7FF);
+    const cYellow = new THREE.Color(0xFFD633);
+    const cOrange = new THREE.Color(0xFF6B14);
+    const tmpC = new THREE.Color();
+    for (let i = 0; i < pos.count; i++) {
+      const t = clamp(pos.getY(i) / 0.78);
+      if (t < 0.24) {
+        tmpC.copy(cBlueDeep).lerp(cBlueBright, t / 0.24);
+      } else if (t < 0.42) {
+        tmpC.copy(cBlueBright).lerp(cWhiteCyan, (t - 0.24) / 0.18);
+      } else if (t < 0.74) {
+        tmpC.copy(cWhiteCyan).lerp(cYellow, (t - 0.42) / 0.32);
+      } else {
+        tmpC.copy(cYellow).lerp(cOrange, (t - 0.74) / 0.26);
+      }
+      colors[i * 3] = tmpC.r;
+      colors[i * 3 + 1] = tmpC.g;
+      colors[i * 3 + 2] = tmpC.b;
+    }
+    outerGeo.setAttribute('color', new THREE.BufferAttribute(colors, 3));
+    const outerMesh = new THREE.Mesh(
+      outerGeo,
+      new THREE.MeshBasicMaterial({ vertexColors: true, transparent: true, opacity: 0.90, depthWrite: false })
+    );
+    outerMesh.renderOrder = 20;
+
+    // Distinct bright blue lower core (the heat zone used to melt the cord tip!)
+    const blueCore = new THREE.Mesh(
+      makeTeardrop(0.115, 0.30, 0.0, 1.0),
+      new THREE.MeshBasicMaterial({ color: 0x1E88FF, transparent: true, opacity: 0.92, depthWrite: false })
+    );
+    blueCore.position.y = 0.01;
+    blueCore.renderOrder = 21;
+
+    // Warm yellow inner upper glow
+    const yellowCore = new THREE.Mesh(
+      makeTeardrop(0.088, 0.46, 0.0, 1.0),
+      new THREE.MeshBasicMaterial({ color: 0xFFF099, transparent: true, opacity: 0.85, depthWrite: false })
+    );
+    yellowCore.position.y = 0.22;
+    yellowCore.renderOrder = 21;
+
+    g.add(outerMesh, blueCore, yellowCore);
+    return g;
+  }
+
+  // Dynamic group cleared and rebuilt cleanly per frame (guarantees 100% deterministic frame rendering!)
+  const dynamicGroup = new THREE.Group();
+  scene.add(dynamicGroup);
+
+  // Exact 48-facet Briolette Rondelle 8mm crystal geometry loaded from briolette_rondelle_48_faces.3ds!
+  const beadGeo = new THREE.BufferGeometry();
+  beadGeo.setAttribute('position', new THREE.BufferAttribute(window.BRIOLETTE_POSITIONS, 3));
+  beadGeo.computeVertexNormals();
+  const BEAD_HALF_LEN = window.BRIOLETTE_HALF_LEN || 0.6519;
+  const tipSphereGeo = new THREE.SphereGeometry(0.05, 16, 12);
+
+  const sharedFirma = createGlassFirma(1.88, 0.46, 0.23);
+  const heroFirma = createGlassFirma(1.02, 0.25, 0.11);
+  const scisL = createScissors3D();
+  const scisR = createScissors3D();
+  const flameL = createFlame3D();
+  const flameR = createFlame3D();
+
+  const tempGeos = [];
+  function clearDynamic() {
+    while (dynamicGroup.children.length) dynamicGroup.remove(dynamicGroup.children[0]);
+    while (tempGeos.length) tempGeos.pop().dispose();
+    flameLightL.intensity = 0;
+    flameLightR.intensity = 0;
+  }
+
+  const _xAxis = new THREE.Vector3(1, 0, 0);
+  function addBead(x, y, z, r = 0.25, isGold = false, tangentVec = null) {
+    const m = new THREE.Mesh(beadGeo, isGold ? matGoldBead : matPearlBead);
+    m.position.set(x, y, z);
+    m.scale.setScalar(r);
+    if (tangentVec) {
+      m.quaternion.setFromUnitVectors(_xAxis, tangentVec.clone().normalize());
+    }
+    m.castShadow = true;
+    m.receiveShadow = true;
+    dynamicGroup.add(m);
+  }
+
+  function addCordTube(points3, mat, radius = 0.022, segments = 48, frac = 1) {
+    if (points3.length < 2 || frac <= 0.005) return;
+    let pts = points3.map(p => new THREE.Vector3(p[0], p[1], p[2]));
+    const fullCurve = new THREE.CatmullRomCurve3(pts, false, 'centripetal', 0.4);
+    if (frac < 0.999) {
+      const n = Math.max(4, Math.round(segments * frac));
+      const sliced = [];
+      for (let i = 0; i <= n; i++) sliced.push(fullCurve.getPoint((i / n) * frac));
+      pts = sliced;
+    }
+    const curve = new THREE.CatmullRomCurve3(pts, false, 'centripetal', 0.4);
+    const geo = new THREE.TubeGeometry(curve, Math.max(12, Math.round(segments * frac)), radius, 12, false);
+    tempGeos.push(geo);
+    const mesh = new THREE.Mesh(geo, mat);
+    mesh.castShadow = true;
+    mesh.receiveShadow = true;
+    mesh.renderOrder = 2;
+    dynamicGroup.add(mesh);
+  }
+
+  function addBeadStrand(xStart, xEnd, y, z, count, cordMat, beadR = 0.25) {
+    addCordTube([[xStart, y, z], [xEnd, y, z]], cordMat, 0.019, 12);
+    const dir = xEnd > xStart ? 1 : -1;
+    const halfThick = beadR * BEAD_HALF_LEN;
+    const pitch = halfThick * 2.02;
+    const totalLen = Math.abs(xEnd - xStart);
+    const nBeads = Math.max(count, Math.floor((totalLen - halfThick * 0.2) / pitch));
+    // Place beads tightly snug starting from the working end (xEnd) outward toward xStart!
+    for (let i = 0; i < nBeads; i++) {
+      const bx = xEnd - dir * (halfThick + i * pitch);
+      if ((dir > 0 && bx < xStart - halfThick) || (dir < 0 && bx > xStart + halfThick)) break;
+      addBead(bx, y, z, beadR, i % 7 === 0);
+    }
+  }
+
+  // True 3D Slip Knot ("Nó Corrediço") matching IMG_0525.jpg topology exactly!
+  // 5 genuine over/under crossings in Y (no self-intersection):
+  //   C1: standing end UNDER left collar descending
+  //   C2: standing end OVER bottom-right collar ascending
+  //   C5: right collar OVER working end exiting
+  //   C4: top collar UNDER upper bight leg
+  //   C3: left collar UNDER lower bight leg
+  // Returns { bightCenter: [x,y,z], tailEnd: [x,y,z], collarCenter: [x,y,z] }
+  function addSlipKnot3D(anchorX, yBase, zBase, side, cordMat, opts = {}) {
+    const dir = side === 'left' ? 1 : -1;
+    const scale = opts.scale ?? 0.62;
+    const formP = opts.formP ?? 1.0;          // 0..1 formation animation
+    const bightScale = opts.bightScale ?? 1.0; // 1.0 = open bight, 0.22 = cinched tight
+    const bightLift = opts.bightLift ?? 0.14;
+    const collarScale = opts.collarScale ?? 1.0;
+    const drawFracOverride = opts.drawFrac ?? null;
+    const extraTail = opts.extraTail ?? null;
+    const cordR = opts.radius ?? 0.022;
+    const yScale = opts.yScale ?? 0.48;
+
+    const pt = (u, v, dy) => [
+      anchorX + dir * (u + 0.52) * scale,
+      yBase + dy * yScale,
+      zBase - v * scale
+    ];
+
+    if (formP <= 0.02 && drawFracOverride === null) {
+      addCordTube([[anchorX, yBase, zBase], pt(1.5, 0, 0)], cordMat, cordR, 16);
+      return {
+        bightCenter: pt(-0.48, 0.56, 0.08),
+        tailEnd: pt(1.5, 0, 0),
+        collarCenter: pt(0.24, 0.05, 0.06),
+      };
+    }
+
+    const collarP = easeIO(clamp(formP / 0.45));
+    const bightP = easeIO(clamp((formP - 0.25) / 0.65));
+    const bs = lerp(0.28, 1.0, bightP) * bightScale;
+    const cs = lerp(0.72, 1.0, collarP) * lerp(0.55, 1.0, bightScale) * collarScale;
+
+    const V = (vr) => vr + 0.34;
+    const raw = [
+      // 0. Standing end coming straight from last bead
+      [-0.52, V(-0.34),  0.00],
+      [-0.24, V(-0.34), -0.04],
+      // C1 (UNDER left collar): u = -0.05
+      [-0.05, V(-0.34), -0.09],
+      // C2 (OVER bottom-right collar): u = +0.26
+      [ 0.26, V(-0.33),  0.09],
+      // Right arc of collar going UP and OVER working end (C5)
+      [ 0.54, V(-0.20),  0.11],
+      [ 0.64 * cs, V(-0.04),  0.12], // C5 OVER
+      [ 0.56 * cs, V( 0.22 * cs),  0.04],
+      [ 0.38 * cs, V( 0.40 * cs), -0.04],
+      // C4 (UNDER upper bight leg): top of collar
+      [ 0.18 * cs, V( 0.41 * cs), -0.08],
+      [-0.02 * cs, V( 0.28 * cs), -0.09],
+      // C3 (UNDER lower bight leg): left side of collar descending
+      [-0.08 * cs, V( 0.06 * cs), -0.09],
+      // C1 (OVER standing end): left side of collar crossing down
+      [-0.05 * cs, V(-0.34),  0.10],
+      // Bottom lobe of collar
+      [ 0.08 * cs, V(-0.56 * cs - 0.04), -0.02],
+      // C2 (UNDER standing end): ascending inside collar
+      [ 0.26 * cs, V(-0.35), -0.10],
+      [ 0.28 * cs, V(-0.10 * cs),  0.00],
+      // Lower bight leg emerging from collar, passing OVER left collar at C3
+      [ 0.10 * cs, V( 0.03 * cs),  0.08],
+      [-0.08 * cs, V( 0.07 * cs),  0.11], // C3 OVER
+      // Open sliding bight (alça corrediça / "bolinha") looping up-left (mirrored on right)
+      [-0.08 * cs - 0.42 * bs, V( 0.07 * cs + 0.10 * bs),  0.06 + bightLift * 0.45 * bs],
+      [-0.08 * cs - 0.88 * bs, V( 0.07 * cs + 0.32 * bs),  0.04 + bightLift * 0.90 * bs],
+      [-0.08 * cs - 0.96 * bs, V( 0.07 * cs + 0.64 * bs),  0.04 + bightLift * 1.00 * bs],
+      [-0.08 * cs - 0.70 * bs, V( 0.07 * cs + 0.94 * bs),  0.06 + bightLift * 0.92 * bs],
+      [-0.08 * cs - 0.26 * bs, V( 0.07 * cs + 0.96 * bs),  0.08 + bightLift * 0.72 * bs],
+      [-0.08 * cs + 0.08 * bs, V( 0.07 * cs + 0.72 * bs),  0.10 + bightLift * 0.40 * bs],
+      // Upper bight leg returning DOWN-RIGHT, passing OVER top of collar at C4
+      [ 0.18 * cs, V( 0.42 * cs),  0.11], // C4 OVER
+      // Diagonally across inside of collar toward C5
+      [ 0.40 * cs, V( 0.16 * cs),  0.02],
+      // C5 (UNDER right collar): exiting as working end
+      [ 0.62 * cs, V(-0.07), -0.09],
+      // Free working end (ponta livre) sweeping gracefully toward center
+      [ 0.92, V(-0.26), -0.02],
+      [ 1.24, V(-0.34),  0.00],
+    ];
+
+    const worldPts = raw.map(([u, v, dy]) => pt(u, v, dy));
+    if (opts.leadInX !== undefined) {
+      worldPts.unshift([opts.leadInX, yBase, zBase]);
+    }
+    if (extraTail && extraTail.length) {
+      for (const ep of extraTail) worldPts.push(ep);
+    }
+
+    const drawFrac = drawFracOverride !== null
+      ? drawFracOverride
+      : (formP < 0.30 ? lerp(0.35, 1.0, formP / 0.30) : 1.0);
+    addCordTube(worldPts, cordMat, cordR, extraTail ? 116 : 92, drawFrac);
+
+    const bcU = -0.08 * cs - 0.54 * bs;
+    const bcV = V(0.07 * cs + 0.56 * bs);
+    const bightCenter = pt(bcU, bcV, 0.04 + bightLift * 0.65 * bs);
+    const tailEnd = pt(1.24, V(-0.34), 0.00);
+    const collarCenter = pt(0.24 * cs, V(0.05 * cs), 0.04);
+
+    return { bightCenter, tailEnd, collarCenter };
+  }
+
+  // Helper: draws both cinched slip knots meeting face-to-face right at the center inside the translucent glass firma!
+  function addTwoKnotsInFirma(yCenter, zCenter) {
+    addSlipKnot3D(-0.24, yCenter, zCenter, 'left', matGoldCord, {
+      scale: 0.25,
+      formP: 1.0,
+      bightScale: 0.42,
+      bightLift: 0.03,
+      collarScale: 0.90,
+      radius: 0.018,
+      leadInX: -0.94,
+      extraTail: [[0.94, yCenter + 0.015, zCenter - 0.02]],
+    });
+    addSlipKnot3D(0.24, yCenter, zCenter, 'right', matTerraCord, {
+      scale: 0.25,
+      formP: 1.0,
+      bightScale: 0.42,
+      bightLift: 0.03,
+      collarScale: 0.90,
+      radius: 0.018,
+      leadInX: 0.94,
+      extraTail: [[-0.94, yCenter - 0.015, zCenter + 0.02]],
+    });
+  }
+
+  // Natural, continuous 3D alternating half-hitches (meio-nó real abraçando o fio principal!)
+  // Compact, tight, and slightly overlapping inside the short realistic gap between firma mouth and first crystal!
+  function addNaturalHalfHitches3D(startX, yBase, zBase, dir, cordMat, countFloat, totalKnots = 3, withFreeTail = true) {
+    const pts = [];
+    pts.push([startX, yBase + 0.015, zBase + 0.018]);
+    pts.push([startX + dir * 0.035, yBase + 0.012, zBase + 0.042]);
+
+    const spacing = 0.064;
+    let lastX = startX + dir * 0.035;
+    let lastY = yBase + 0.012;
+    let lastZ = zBase + 0.042;
+
+    for (let i = 0; i < totalKnots; i++) {
+      const prog = clamp(countFloat - i, 0, 1);
+      if (prog <= 0.02) break;
+
+      const isFrente = i % 2 === 0;
+      const sideSign = isFrente ? 1 : -1; // +Z = frente, -Z = trás
+      const kx = startX + dir * (0.065 + i * spacing);
+
+      const openP = easeOut(clamp(prog / 0.55));
+      const cinchP = easeIO(clamp((prog - 0.52) / 0.48));
+      const R = lerp(0.20, 0.052, cinchP) * lerp(0.45, 1.0, openP);
+      const bightOut = lerp(0.32, 0.066, cinchP) * openP;
+      const wX = lerp(0.068, 0.025, cinchP);
+
+      pts.push([kx - dir * wX * 0.55, yBase + 0.03 * sideSign, zBase + sideSign * bightOut * 0.72]);
+      pts.push([kx, yBase + R * 0.88, zBase + sideSign * bightOut]);
+      pts.push([kx + dir * wX * 0.35, yBase + R * 0.96, zBase + sideSign * R * 0.22]);
+      pts.push([kx + dir * wX * 0.55, yBase + 0.012, zBase - sideSign * R * 0.98]);
+      pts.push([kx + dir * wX * 0.20, yBase - R * 0.96, zBase - sideSign * R * 0.16]);
+      pts.push([kx - dir * wX * 0.12, yBase - R * 0.50, zBase + sideSign * R * 0.92]);
+      pts.push([kx + dir * wX * 0.50, yBase + 0.012, zBase + sideSign * (R * 1.06 + 0.012)]);
+      lastX = kx + dir * (wX * 0.85 + 0.015);
+      lastY = yBase - 0.012;
+      lastZ = zBase + sideSign * 0.052;
+      pts.push([lastX, lastY, lastZ]);
+    }
+
+    if (withFreeTail) {
+      pts.push([lastX + dir * 0.12, yBase - 0.10, zBase + 0.36]);
+      pts.push([lastX + dir * 0.30, 0.08, zBase + 0.82]);
+    }
+
+    addCordTube(pts, cordMat, 0.018, Math.max(32, pts.length * 7));
+    return { x: lastX, y: lastY, z: lastZ };
+  }
+
+  // Realistic LONG continuous 3D Guia hero (128+ 8mm 48-facet Briolette crystals, NOT a short bracelet!)
+  // Laid in an elegant long S-draped / elongated U-loop across the warm studio table with the glass firma at the crown!
+  function buildClosedGuiaHero(yOffset = 0) {
+    const y = 0.16 + yOffset;
+    // Closed organic long necklace path (perimeter ~ 25.4 units => 130+ faceted 8mm crystals of radius 0.145!)
+    const ctrl = [
+      [ 0.00, y, -2.55], // Crown (where firma sits!)
+      [ 1.35, y, -2.42],
+      [ 2.65, y, -1.85],
+      [ 3.60, y, -0.95],
+      [ 4.15, y,  0.10],
+      [ 3.95, y,  1.15],
+      [ 3.05, y,  1.88],
+      [ 1.85, y,  1.65],
+      [ 1.15, y,  0.88],
+      [ 0.55, y,  0.42],
+      [ 0.00, y,  0.34], // Gentle graceful drape in the center
+      [-0.55, y,  0.42],
+      [-1.15, y,  0.88],
+      [-1.85, y,  1.65],
+      [-3.05, y,  1.88],
+      [-3.95, y,  1.15],
+      [-4.15, y,  0.10],
+      [-3.60, y, -0.95],
+      [-2.65, y, -1.85],
+      [-1.35, y, -2.42],
+    ].map(p => new THREE.Vector3(p[0], p[1], p[2]));
+
+    const curve = new THREE.CatmullRomCurve3(ctrl, true, 'centripetal', 0.5);
+    const totalLen = curve.getLength();
+    const beadR = 0.142;
+    const pitch = beadR * BEAD_HALF_LEN * 2.04; // ~0.189 units per 8mm rondelle crystal
+    const nTotal = Math.max(128, Math.round(totalLen / pitch));
+
+    // Thin realistic cord running inside the entire long guia
+    const cordPts = [];
+    for (let i = 0; i <= 160; i++) {
+      const p = curve.getPointAt(i / 160);
+      cordPts.push([p.x, p.y, p.z]);
+    }
+    addCordTube(cordPts, matMainCord, 0.016, 160);
+
+    // Place 128+ 48-facet 8mm briolette crystals along the entire loop, leaving space right at the crown (u=0 / u=1) for the firma!
+    const firmaHalfArc = 0.56 / totalLen;
+    for (let i = 0; i < nTotal; i++) {
+      const u = i / nTotal;
+      if (u < firmaHalfArc || u > 1 - firmaHalfArc) continue;
+      const p = curve.getPointAt(u);
+      const tan = curve.getTangentAt(u);
+      // Subtle gold crystal accent every 14 crystals (traditional rhythm, 100% faceted briolette)
+      addBead(p.x, p.y, p.z, beadR, i % 14 === 0, tan);
+    }
+
+    // Translucent glass firma at the crown of the long guia
+    const crownPt = curve.getPointAt(0);
+    const crownTan = curve.getTangentAt(0).normalize();
+    heroFirma.position.set(crownPt.x, crownPt.y + 0.03, crownPt.z);
+    heroFirma.quaternion.setFromUnitVectors(_xAxis, crownTan);
+    dynamicGroup.add(heroFirma);
+  }
+
+  // =========================================================================
+  // 8. HUD CONTROL
+  // =========================================================================
+  const elTop = document.getElementById('hud-top');
+  const elKicker = document.getElementById('step-kicker');
+  const elTitle = document.getElementById('step-title');
+  const elHero = document.getElementById('hero-overlay');
+  const elHeroKicker = document.getElementById('hero-kicker');
+  const elHeroTitle = document.getElementById('hero-title');
+  const elHeroSub = document.getElementById('hero-sub');
+  const elHeroBrand = document.getElementById('hero-brand');
+  const elHeroUrl = document.getElementById('hero-url');
+  const elLegend = document.getElementById('legend');
+  const elBot = document.getElementById('hud-bottom');
+  const elCallout = document.getElementById('callout-row');
+  const elCaption = document.getElementById('caption');
+  const elFade = document.getElementById('fade');
+
+  function setStepHud(stepNum, title, caption, pillsHtml = '', showLegend = true) {
+    elHero.style.opacity = '0';
+    elTop.style.opacity = '1';
+    elBot.style.opacity = '1';
+    elLegend.style.display = showLegend ? 'flex' : 'none';
+    elKicker.textContent = `PASSO ${stepNum}/6`;
+    elTitle.textContent = title;
+    elCaption.textContent = caption;
+    elCallout.innerHTML = pillsHtml;
+  }
+
+  // =========================================================================
+  // 9. TIMELINE & SCENE RENDERING (92.832s total — sincronizado com narração v7 voz do locutor)
+  // =========================================================================
+  const SCENES = [
+    { id: 'open',  t0: 0.000,  t1: 11.169 }, // Abertura (fala 10.319s + respiros)
+    { id: 'step1', t0: 11.169, t1: 22.568 }, // Passo 1/6 — Como fazer o nó corrediço
+    { id: 'step2', t0: 22.568, t1: 32.616 }, // Passo 2/6 — Aperte o nó bem perto da última conta
+    { id: 'step3', t0: 32.616, t1: 41.271 }, // Passo 3/6 — Cruzar na firma em sentidos opostos
+    { id: 'step4', t0: 41.271, t1: 54.147 }, // Passo 4/6 — Laçar no lado oposto e puxar
+    { id: 'step5', t0: 54.147, t1: 69.388 }, // Passo 5/6 — Mínimo 3 nós alternados
+    { id: 'step6', t0: 69.388, t1: 85.811 }, // Passo 6/6 — Cortar e selar com parte azul da chama
+    { id: 'close', t0: 85.811, t1: 92.832 }, // Encerramento
+  ];
+
+  window.renderAt = function(t) {
+    clearDynamic();
+    let sc = SCENES[SCENES.length - 1];
+    for (const s of SCENES) {
+      if (t < s.t1) { sc = s; break; }
+    }
+    const p = clamp((t - sc.t0) / (sc.t1 - sc.t0));
+
+    if (sc.id === 'open') {
+      buildClosedGuiaHero(0);
+      const ang = lerp(-0.14, 0.14, easeIO(p));
+      setCam(Math.sin(ang) * 11.2, lerp(8.2, 7.6, p), Math.cos(ang) * 10.8 + 0.6, 0, 0.12, 0.45, 1.55);
+
+      elTop.style.opacity = '0';
+      elBot.style.opacity = '0';
+      elHero.style.opacity = String(smooth(p / 0.18));
+      elHeroKicker.style.display = 'block';
+      elHeroKicker.textContent = 'GUIA PRÁTICO · CONTAS DE IJEXÁ';
+      elHeroTitle.textContent = 'Como amarrar e fechar sua guia';
+      elHeroSub.textContent = 'Fechamento seguro com nó escondido na firma';
+      elHeroBrand.style.display = 'none';
+      elHeroUrl.style.display = 'none';
+    }
+
+    else if (sc.id === 'step1') {
+      const y = 0.26, z = 0.36;
+      const anchorX = -0.82;
+      const scale = 1.08;
+
+      addBeadStrand(-4.8, -1.65, y, z, 9, matGoldCord, 0.25);
+
+      const drawP = p < 0.36
+        ? lerp(0.16, 0.49, easeIO(p / 0.36))
+        : lerp(0.49, 1.00, easeIO(clamp((p - 0.36) / 0.38)));
+      const snugP = easeIO(clamp((p - 0.74) / 0.22));
+      const collarScale = lerp(1.06, 0.96, snugP);
+
+      addSlipKnot3D(anchorX, y, z, 'left', matGoldCord, {
+        scale,
+        formP: 1.0,
+        bightScale: 1.0,
+        bightLift: 0.12,
+        collarScale,
+        drawFrac: drawP,
+        radius: 0.025,
+        leadInX: -1.65,
+        extraTail: [[anchorX + 2.38, y + 0.02, z - 0.14]],
+      });
+
+      setCam(lerp(-0.10, 0.12, p), lerp(3.6, 3.3, p), lerp(3.4, 3.15, p), 0.05, 0.24, -0.02, 1.70);
+
+      const active = p < 0.36 ? 0 : (p < 0.74 ? 1 : 2);
+      const pills = [
+        '1. Faça a argola base',
+        '2. Passe a alça dobrada por dentro',
+        '3. Colarinho + alça aberta e ponta livre',
+      ].map((lbl, i) => `<span class="pill ${i === active ? 'active' : ''}">${lbl}</span>`).join('');
+      setStepHud(
+        1,
+        'Como fazer o nó corrediço',
+        'Faça uma argola no fio e passe uma alça dobrada por dentro dela.',
+        pills,
+        false
+      );
+    }
+
+    else if (sc.id === 'step2') {
+      const y = 0.24, z = 0.32;
+      const beadEnd = 2.25;
+      const slideP = easeIO(clamp((p - 0.22) / 0.56));
+      const knotX = lerp(1.58, 2.22, slideP);
+      const collarScale = lerp(1.08, 0.94, slideP);
+
+      addBeadStrand(-5.7, -beadEnd, y, z, 10, matGoldCord, 0.25);
+      addBeadStrand( 5.7,  beadEnd, y, z, 10, matTerraCord, 0.25);
+
+      addSlipKnot3D(-knotX, y, z, 'left', matGoldCord, {
+        scale: 0.70,
+        formP: 1.0,
+        bightScale: 1.0,
+        bightLift: 0.11,
+        collarScale,
+        radius: 0.022,
+        leadInX: -beadEnd,
+        extraTail: [[-knotX + 1.50, y + 0.01, z - 0.08]],
+      });
+      addSlipKnot3D(knotX, y, z, 'right', matTerraCord, {
+        scale: 0.70,
+        formP: 1.0,
+        bightScale: 1.0,
+        bightLift: 0.11,
+        collarScale,
+        radius: 0.022,
+        leadInX: beadEnd,
+        extraTail: [[ knotX - 1.50, y + 0.01, z - 0.08]],
+      });
+
+      setCam(lerp(-0.10, 0.10, p), lerp(5.1, 4.7, p), lerp(5.0, 4.6, p), 0, 0.22, 0.02, 1.82);
+
+      const pills = p < 0.32
+        ? `<span class="pill">Nó corrediço nos dois lados</span><span class="pill accent">Tire a folga até a última conta</span>`
+        : `<span class="pill active">Colarinho bem encostado na última conta</span><span class="pill">Contas firmes · Alça aberta</span>`;
+      setStepHud(
+        2,
+        'Aperte o nó bem perto da conta',
+        'Repita nos dois lados e aperte bem o nó encostado na última conta.',
+        pills,
+        true
+      );
+    }
+
+    else if (sc.id === 'step3') {
+      const y = 0.26, z = 0.30;
+      const firmaIn = easeOut(clamp(p / 0.24));
+      const passP = easeIO(clamp((p - 0.24) / 0.62));
+
+      addBeadStrand(-5.9, -2.55, y, z, 10, matGoldCord, 0.25);
+      addBeadStrand(5.9, 2.55, y, z, 10, matTerraCord, 0.25);
+
+      const kL = addSlipKnot3D(-2.55, y, z, 'left', matGoldCord, {
+        scale: 0.64,
+        formP: 1.0,
+        bightScale: 1.0,
+        bightLift: 0.12,
+        radius: 0.022,
+      });
+      const kR = addSlipKnot3D(2.55, y, z, 'right', matTerraCord, {
+        scale: 0.64,
+        formP: 1.0,
+        bightScale: 1.0,
+        bightLift: 0.12,
+        radius: 0.022,
+      });
+
+      sharedFirma.position.set(0, lerp(1.6, 0.42, firmaIn), z);
+      sharedFirma.rotation.set(0, 0, 0);
+      dynamicGroup.add(sharedFirma);
+
+      if (passP > 0.01) {
+        addCordTube([
+          kL.tailEnd,
+          [-1.08, 0.38, z - 0.04],
+          [-0.82, 0.45, z - 0.05],
+          [ 0.00, 0.46, z - 0.05],
+          [ 0.82, 0.45, z - 0.05],
+          [ 1.38, 0.36, z - 0.09],
+        ], matGoldCord, 0.022, 48, passP);
+
+        addCordTube([
+          kR.tailEnd,
+          [ 1.08, 0.35, z + 0.04],
+          [ 0.82, 0.38, z + 0.05],
+          [ 0.00, 0.38, z + 0.05],
+          [-0.82, 0.38, z + 0.05],
+          [-1.38, 0.34, z + 0.09],
+        ], matTerraCord, 0.022, 48, passP);
+      }
+
+      setCam(lerp(0.10, -0.10, p), lerp(5.0, 4.6, p), lerp(5.9, 5.4, p), 0, 0.28, 0.08, 1.82);
+
+      const pills = p > 0.32
+        ? `<span class="pill">Ponta esquerda → direita</span><span class="pill accent">← Ponta direita para esquerda</span>`
+        : '';
+      setStepHud(3, 'Cruzar na firma em sentidos opostos', 'Passe as duas pontas livres por dentro da firma em sentidos opostos.', pills, true);
+    }
+
+    else if (sc.id === 'step4') {
+      const yBase = 0.26, yBore = 0.42, z = 0.28;
+      const threadP = easeIO(clamp(p / 0.34));
+      const cinchP = easeIO(clamp((p - 0.34) / 0.30));
+      const slideInP = easeIO(clamp((p - 0.64) / 0.32));
+
+      const beadEndX = lerp(lerp(2.55, 1.58, cinchP), 1.26, slideInP);
+      const knotAnchorX = lerp(lerp(2.55, 1.48, cinchP), 0.24, slideInP);
+      const knotY = lerp(yBase, yBore, slideInP);
+      const knotScale = lerp(lerp(0.64, 0.40, cinchP), 0.25, slideInP);
+      const bightScale = lerp(lerp(1.0, 0.36, cinchP), 0.42, slideInP);
+      const cordR = lerp(0.022, 0.018, slideInP);
+
+      addBeadStrand(-beadEndX - 3.35, -beadEndX, lerp(yBase, 0.36, slideInP), z, 10, matGoldCord, 0.25);
+      addBeadStrand( beadEndX + 3.35,  beadEndX, lerp(yBase, 0.36, slideInP), z, 10, matTerraCord, 0.25);
+
+      sharedFirma.position.set(0, yBore, z);
+      sharedFirma.rotation.set(0, 0, 0);
+      dynamicGroup.add(sharedFirma);
+
+      const kL = addSlipKnot3D(-knotAnchorX, knotY, z, 'left', matGoldCord, {
+        scale: knotScale,
+        formP: 1.0,
+        bightScale,
+        bightLift: lerp(0.16, 0.03, Math.max(cinchP, slideInP)),
+        collarScale: lerp(1.0, 0.90, slideInP),
+        radius: cordR,
+        leadInX: -beadEndX,
+      });
+      const kR = addSlipKnot3D(knotAnchorX, knotY, z, 'right', matTerraCord, {
+        scale: knotScale,
+        formP: 1.0,
+        bightScale,
+        bightLift: lerp(0.16, 0.03, Math.max(cinchP, slideInP)),
+        collarScale: lerp(1.0, 0.90, slideInP),
+        radius: cordR,
+        leadInX: beadEndX,
+      });
+
+      if (slideInP < 0.85) {
+        addCordTube([kL.tailEnd, [lerp(-0.92, 0.20, slideInP), yBore + 0.02, z - 0.03], [0.94, yBore + 0.015, z - 0.03]], matGoldCord, cordR, 28);
+        addCordTube([kR.tailEnd, [lerp( 0.92,-0.20, slideInP), yBore - 0.02, z + 0.03], [-0.94, yBore - 0.015, z + 0.03]], matTerraCord, cordR, 28);
+      } else {
+        addCordTube([kL.tailEnd, [0.94, yBore + 0.015, z - 0.02]], matGoldCord, cordR, 14);
+        addCordTube([kR.tailEnd, [-0.94, yBore - 0.015, z + 0.02]], matTerraCord, cordR, 14);
+      }
+
+      const rB = kR.bightCenter;
+      const lB = kL.bightCenter;
+      const exitSpread = lerp(0.82, 1.35, slideInP);
+      if (slideInP < 0.55) {
+        addCordTube([
+          [0.94, yBore + 0.015, z - 0.03],
+          [lerp(1.22, rB[0] - 0.36, 0.55), 0.46, lerp(z - 0.08, rB[2] + 0.20, 0.6)],
+          [rB[0] - 0.16, rB[1] + 0.18 * (1 - slideInP), rB[2] + 0.14 * (1 - slideInP)],
+          [rB[0] + 0.02, rB[1] - 0.02, rB[2] - 0.02],
+          [rB[0] + 0.42, 0.18, rB[2] - 0.30],
+          [rB[0] + exitSpread, 0.16, rB[2] - 0.48],
+        ], matGoldCord, cordR, 44, threadP);
+
+        addCordTube([
+          [-0.94, yBore - 0.015, z + 0.03],
+          [lerp(-1.22, lB[0] + 0.36, 0.55), 0.44, lerp(z + 0.06, lB[2] + 0.20, 0.6)],
+          [lB[0] + 0.16, lB[1] + 0.18 * (1 - slideInP), lB[2] + 0.14 * (1 - slideInP)],
+          [lB[0] - 0.02, lB[1] - 0.02, lB[2] - 0.02],
+          [lB[0] - 0.42, 0.18, lB[2] - 0.30],
+          [lB[0] - exitSpread, 0.16, lB[2] - 0.48],
+        ], matTerraCord, cordR, 44, threadP);
+      } else {
+        addCordTube([[0.94, yBore + 0.015, z - 0.02], [1.32, 0.34, z - 0.42], [2.15, 0.18, z - 0.66]], matGoldCord, 0.020, 20);
+        addCordTube([[-0.94, yBore - 0.015, z + 0.02], [-1.32, 0.34, z - 0.42], [-2.15, 0.18, z - 0.66]], matTerraCord, 0.020, 20);
+      }
+
+      const zoomP = Math.max(cinchP * 0.45, slideInP);
+      setCam(0, lerp(4.8, 2.85, zoomP), lerp(5.7, 3.65, zoomP), 0, lerp(0.28, 0.38, slideInP), lerp(0.06, 0.24, slideInP), lerp(1.80, 1.54, slideInP));
+
+      const pills = p < 0.36
+        ? `<span class="pill accent">Cada ponta entra na alça do nó corrediço oposto</span>`
+        : (p < 0.68
+          ? `<span class="pill">Puxe para fora · Os nós deslizam para dentro da firma</span>`
+          : `<span class="pill active">Os dois nós se encontram juntos no meio da firma</span>`);
+      setStepHud(
+        4,
+        'Laçar no lado oposto e puxar',
+        'Passe cada ponta na alça oposta e puxe até os dois nós se encontrarem no meio da firma.',
+        pills,
+        true
+      );
+    }
+
+    else if (sc.id === 'step5') {
+      const y = 0.36, z = 0.16;
+      const rightCount = clamp((p - 0.03) / 0.47) * 3;
+      const leftCount = clamp((p - 0.54) / 0.42) * 3;
+      const gap = 0.32;
+
+      addCordTube([[-5.0, y, z], [5.0, y, z]], matMainCord, 0.019, 24);
+      addBeadStrand(-5.0, -0.94 - gap, y, z, 11, matGoldCord, 0.25);
+      addBeadStrand( 5.0,  0.94 + gap, y, z, 11, matTerraCord, 0.25);
+
+      sharedFirma.position.set(0, 0.42, z);
+      sharedFirma.rotation.set(0, 0, 0);
+      dynamicGroup.add(sharedFirma);
+      addTwoKnotsInFirma(0.42, z);
+
+      addNaturalHalfHitches3D(0.94, y, z, 1, matGoldCord, rightCount, 3, true);
+      addNaturalHalfHitches3D(-0.94, y, z, -1, matTerraCord, leftCount, 3, true);
+
+      const panP = easeIO(clamp((p - 0.46) / 0.18));
+      const focusX = lerp(0.78, -0.78, panP);
+      setCam(focusX * 0.85, 2.35, 3.35, focusX * 0.68, 0.35, 0.16, 1.50);
+
+      const rightActive = p < 0.54;
+      const activeIdx = rightActive ? Math.min(2, Math.floor(rightCount)) : Math.min(2, Math.floor(leftCount));
+      const labels = ['1 frente', '2 trás', '3 frente'];
+      const sideLabel = rightActive ? 'Lado direito' : 'Lado esquerdo';
+      const pills = `<span class="pill accent">${sideLabel}</span>` + labels.map((l, i) =>
+        `<span class="pill ${i === activeIdx ? 'active' : ''}">${l}</span>`
+      ).join('') + `<span class="pill">Mín. 3 · algumas casas: 7 nós</span>`;
+      setStepHud(
+        5,
+        'Nós laterais de arremate',
+        'Faça no mínimo 3 nós alternados (frente e trás) de cada lado. Em algumas casas de axé, o usual são 7 nós.',
+        pills,
+        true
+      );
+    }
+
+    else if (sc.id === 'step6') {
+      // PASSO 6/6: Corte deixando ~5 mm + chama REALISTA de isqueiro (base AZUL embaixo, topo AMARELO em cima)
+      // Aproximando a PARTE AZUL da chama (só o calor) da pontinha para derreter e não desfiar!
+      const y = 0.36, z = 0.08;
+      const gap = 0.32;
+      const scisIn = easeOut(clamp((p - 0.03) / 0.14));
+      const snipP = easeIO(clamp((p - 0.18) / 0.12));
+      const isCut = p >= 0.30;
+      const fallP = easeOut(clamp((p - 0.30) / 0.16));
+      const scisOut = 1 - smooth((p - 0.36) / 0.10);
+      const flameIn = easeOut(clamp((p - 0.46) / 0.16));
+      const sealedP = easeOut(clamp((p - 0.68) / 0.20));
+
+      addCordTube([[-5.0, y, z], [5.0, y, z]], matMainCord, 0.019, 24);
+      addBeadStrand(-5.0, -0.94 - gap, y, z, 11, matGoldCord, 0.25);
+      addBeadStrand( 5.0,  0.94 + gap, y, z, 11, matTerraCord, 0.25);
+
+      sharedFirma.position.set(0, 0.42, z);
+      sharedFirma.rotation.set(0, 0, 0);
+      dynamicGroup.add(sharedFirma);
+      addTwoKnotsInFirma(0.42, z);
+
+      const rEnd = addNaturalHalfHitches3D(0.94, y, z, 1, matGoldCord, 3, 3, false);
+      const lEnd = addNaturalHalfHitches3D(-0.94, y, z, -1, matTerraCord, 3, 3, false);
+
+      const rX = rEnd.x, lX = lEnd.x;
+      // Clock-hand diagonal stubs pointing UP-OUTWARD: ~1h-2h on right, mirrored ~10h-11h on left!
+      const tipRX = rX + 0.32, tipLX = lX - 0.32;
+      const tipY = 0.84;
+      const tipZ = z + 0.16;
+
+      // Kept ~5 mm thin stubs angled upward at ~1h30 (right) and ~10h30 (left), clear above the crystals
+      addCordTube([[rX, rEnd.y, rEnd.z], [tipRX, tipY, tipZ]], matGoldCord, 0.018, 12);
+      addCordTube([[lX, lEnd.y, lEnd.z], [tipLX, tipY, tipZ]], matTerraCord, 0.018, 12);
+
+      // Melted tiny rounded tip after heat from blue flame zone
+      if (sealedP > 0.02) {
+        const sR = lerp(0.018, 0.042, sealedP);
+        const tipL = new THREE.Mesh(tipSphereGeo, new THREE.MeshStandardMaterial({ color: 0x5E2212, roughness: 0.22 }));
+        tipL.position.set(tipLX, tipY, tipZ);
+        tipL.scale.setScalar(sR / 0.05);
+        const tipR = new THREE.Mesh(tipSphereGeo, new THREE.MeshStandardMaterial({ color: 0x5E3E0E, roughness: 0.22 }));
+        tipR.position.set(tipRX, tipY, tipZ);
+        tipR.scale.setScalar(sR / 0.05);
+        dynamicGroup.add(tipL, tipR);
+      }
+
+      // Cut excess thin pieces continuing along 1h-2h / 10h-11h before snip, then falling cleanly onto tabletop
+      if (!isCut || fallP < 0.98) {
+        const dyFall = isCut ? fallP * 0.78 : 0;
+        const dxFall = isCut ? fallP * 0.28 : 0;
+        addCordTube(
+          [[tipRX + dxFall, tipY - dyFall, tipZ], [tipRX + 0.38 + dxFall, Math.max(0.06, tipY + 0.52 - dyFall * 1.35), tipZ + 0.08]],
+          matGoldCord, 0.018, 10
+        );
+        addCordTube(
+          [[tipLX - dxFall, tipY - dyFall, tipZ], [tipLX - 0.38 - dxFall, Math.max(0.06, tipY + 0.52 - dyFall * 1.35), tipZ + 0.08]],
+          matTerraCord, 0.018, 10
+        );
+      }
+
+      // 3D Scissors snipping cleanly at the 1h-2h / 10h-11h ~5 mm mark
+      const scisVis = scisIn * scisOut;
+      if (scisVis > 0.02) {
+        const openAng = lerp(0.32, 0.03, p < 0.18 ? 0 : snipP);
+        scisL.position.set(lerp(tipLX - 1.35, tipLX - 0.52, scisIn), lerp(tipY + 0.45, tipY, scisVis), tipZ);
+        scisL.rotation.set(0, 0.06, 0);
+        scisL.userData.blade1.rotation.y = openAng;
+        scisL.userData.blade2.rotation.y = -openAng;
+        dynamicGroup.add(scisL);
+
+        scisR.position.set(lerp(tipRX + 1.35, tipRX + 0.52, scisIn), lerp(tipY + 0.45, tipY, scisVis), tipZ);
+        scisR.rotation.set(0, Math.PI - 0.06, 0);
+        scisR.userData.blade1.rotation.y = openAng;
+        scisR.userData.blade2.rotation.y = -openAng;
+        dynamicGroup.add(scisR);
+      }
+
+      // Realistic vertical lighter flame positioned right at the "1h-2h" / "10h-11h" clock dial spot:
+      // BLUE LOWER BASE sits right beside the diagonal ~5 mm tip, while the yellow top rises completely free above!
+      if (flameIn > 0.02) {
+        const scF = 0.72 + Math.sin(p * 32) * 0.022;
+        const fy = tipY - 0.07; // aligns vivid blue core (local y ~0.07-0.14) right beside tipY
+        const fxR = lerp(tipRX + 0.90, tipRX + 0.08, flameIn);
+        const fxL = lerp(tipLX - 0.90, tipLX - 0.08, flameIn);
+        const fz = tipZ + 0.08; // right beside the ~5 mm tip, metallic nozzle clears crystals cleanly
+        flameL.position.set(fxL, fy, fz);
+        flameL.scale.setScalar(scF * flameIn);
+        flameR.position.set(fxR, fy, fz);
+        flameR.scale.setScalar(scF * flameIn);
+        dynamicGroup.add(flameL, flameR);
+
+        flameLightL.color.setHex(0x4AA3FF);
+        flameLightR.color.setHex(0x4AA3FF);
+        flameLightL.position.set(fxL, tipY + 0.08, fz);
+        flameLightR.position.set(fxR, tipY + 0.08, fz);
+        flameLightL.intensity = 2.4 * flameIn;
+        flameLightR.intensity = 2.4 * flameIn;
+      }
+
+      // Slightly lower front-angled camera so the 1h-2h / 10h-11h upward stubs & vertical blue-base flames read clearly!
+      setCam(0, lerp(2.35, 1.95, p), lerp(4.85, 4.45, p), 0, 0.56, 0.12, 1.66);
+
+      const pills = p < 0.44
+        ? `<span class="pill">Corte deixando ~5 mm de sobra</span>`
+        : `<span class="pill">~5 mm</span><span class="pill blue">Aproxime a parte azul da chama (só o calor)</span>`;
+      setStepHud(
+        6,
+        'Cortar e selar a ponta com isqueiro',
+        'Deixe ~5 mm e use a parte azul da chama do isqueiro (só o calor) para derreter a pontinha e não desfiar.',
+        pills,
+        true
+      );
+    }
+
+    else if (sc.id === 'close') {
+      buildClosedGuiaHero(0);
+      const ang = lerp(-0.12, 0.12, easeIO(p));
+      setCam(Math.sin(ang) * 11.2, lerp(7.6, 8.2, p), Math.cos(ang) * 10.8 + 0.6, 0, 0.12, 0.45, 1.55);
+
+      elTop.style.opacity = '0';
+      elBot.style.opacity = '0';
+      elHero.style.opacity = String(smooth(p / 0.24));
+      elHeroKicker.style.display = 'none';
+      elHeroTitle.textContent = 'Pronto.';
+      elHeroSub.textContent = 'Nó travado e escondido na firma. Siga sempre a orientação do seu terreiro.';
+      elHeroBrand.style.display = 'block';
+      elHeroUrl.style.display = 'block';
+    }
+
+    // Subtle cross-fade dip at scene boundaries
+    const edgeIn = clamp((t - sc.t0) / 0.16);
+    const edgeOut = sc.id === 'close' ? 1 : clamp((sc.t1 - t) / 0.16);
+    const fadeAmt = 1 - Math.min(edgeIn, edgeOut);
+    elFade.style.opacity = String(fadeAmt * 0.85);
+
+    renderer.render(scene, camera);
+  };
+
+  window.renderAt(1.6);
+})();
+</script>
+</body>
+</html>

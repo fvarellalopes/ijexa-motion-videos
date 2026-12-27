@@ -1,0 +1,106 @@
+[
+  {
+    "chamada": "Sua peça sob medida",
+    "falas": [
+      [
+        "Já imaginou uma guia",
+        "ou um brajá do seu jeito?"
+      ]
+    ],
+    "direcao": "[curious] Já imaginou uma guia [emphasis] ou um brajá do seu jeito?",
+    "inicio": 0.0,
+    "fim": 3.267
+  },
+  {
+    "chamada": "Escolha o modelo",
+    "falas": [
+      [
+        "Veja os modelos da loja."
+      ],
+      [
+        "Prefere criar a sua?"
+      ],
+      [
+        "Mande sua referência."
+      ]
+    ],
+    "direcao": "[friendly] Veja os modelos da loja. [break] [curious] Prefere criar a sua? [warm] Mande sua referência.",
+    "inicio": 3.267,
+    "fim": 9.267
+  },
+  {
+    "chamada": "Combine os detalhes",
+    "falas": [
+      [
+        "Combine a medida e as cores,"
+      ],
+      [
+        "os materiais e o acabamento."
+      ],
+      [
+        "Você aprova valor e prazo",
+        "antes da produção."
+      ]
+    ],
+    "direcao": "[warm] Combine a medida e as cores, os materiais e o acabamento. [break] Você aprova [emphasis] valor e prazo antes da produção.",
+    "inicio": 9.267,
+    "fim": 17.3
+  },
+  {
+    "chamada": "Faça o pedido",
+    "falas": [
+      [
+        "Você pode pedir pelo site",
+        "ou pelo WhatsApp."
+      ]
+    ],
+    "direcao": "[friendly] Você pode pedir pelo site ou pelo WhatsApp.",
+    "inicio": 17.3,
+    "fim": 20.467
+  },
+  {
+    "chamada": "Pix ou cartão",
+    "falas": [
+      [
+        "Pagou por Pix ou cartão?"
+      ],
+      [
+        "Sua peça entra na fila."
+      ]
+    ],
+    "direcao": "[upbeat] Pagou por Pix ou cartão? [break] Sua peça entra na fila.",
+    "inicio": 20.467,
+    "fim": 24.6
+  },
+  {
+    "chamada": "Acompanhe o envio",
+    "falas": [
+      [
+        "A peça é feita à mão",
+        "em Francisco Beltrão."
+      ],
+      [
+        "Depois do envio, você recebe",
+        "o código de rastreio."
+      ]
+    ],
+    "direcao": "[proud] A peça é feita [emphasis] à mão em Francisco Beltrão. [break] Depois do envio, você recebe o código de rastreio.",
+    "inicio": 24.6,
+    "fim": 31.933
+  },
+  {
+    "chamada": "Encomende pelo WhatsApp",
+    "falas": [
+      [
+        "Vamos criar a sua?"
+      ],
+      [
+        "Chame a Contas de Ijexá",
+        "no WhatsApp."
+      ]
+    ],
+    "direcao": "[warm smile] Vamos criar a sua? [break] [inviting] Chame a Contas de Ijexá no WhatsApp.",
+    "inicio": 31.933,
+    "fim": 39
+  }
+]

@@ -1,0 +1,18 @@
+<template>
+  <div id="root" data-composition-id="abertura" data-width="1080" data-height="1920" data-duration="2.5">
+    <div class="foto close" data-layout-allow-overflow>
+      <img class="imagem" src="assets/oxum-macro.webp" alt="Detalhe da Guia Luxo Oxum">
+    </div>
+    <header class="titulo">
+      
+      <h1>Uma guia<br>sob medida</h1>
+    </header>
+  </div>
+  <script>(() => {
+    const root = document.querySelector("[data-composition-id=abertura]");
+    const tl = gsap.timeline({paused: true});
+    tl.fromTo(root.querySelector(".imagem"), {scale: 1}, {scale: 1.055, duration: 2.5, ease: "none"}, 0);
+    tl.fromTo(root.querySelector(".titulo"), {y: 16}, {y: 0, duration: 0.48, ease: "power3.out"}, 0);
+    window.__timelines["abertura"] = tl;
+  })();</script>
+</template>

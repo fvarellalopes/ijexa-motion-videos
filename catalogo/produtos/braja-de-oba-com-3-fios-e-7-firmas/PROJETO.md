@@ -1,0 +1,9 @@
+# Brajá de Obá com 3 Fios e 7 firmas
+
+Projeto vertical 9:16 com 2 fotografia(s) real(is) da galeria pública. O percurso alterna enquadramentos abertos e closes feitos sobre essas mesmas fotos; a peça inteira volta ao quadro antes da chamada final. Os cortes não redistribuem nem alteram contas ou pingentes.
+
+A chamada final usa fotos reais de outras peças do catálogo acima de R$ 149. Quando não há foto na ficha, o vídeo usa somente cartela tipográfica.
+
+Fonte do produto: https://contasdeijexa.com.br/product/braja-de-oba-com-3-fios-e-7-firmas/
+
+Arquivos centrais: `index.html`, `visual.css`, `motion.js`, `planos.json`, `narracao.txt`, blocos de áudio em `audio/` e fotos em `assets/`. Render: `npx hyperframes render . --output video.mp4`.

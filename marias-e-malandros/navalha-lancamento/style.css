@@ -1,0 +1,50 @@
+@font-face {font-family:Condensada; src:url("assets/estreita.otf")}
+@font-face {font-family:Sans; src:url("assets/sans.otf")}
+@font-face {font-family:Roman; src:url("assets/italico.otf");font-style:italic}
+:root{--ink:#20121a;--gold:#d7a963;--red:#8e102c;--paper:#f8e6ca}
+*{box-sizing:border-box}
+body{margin:0;background:var(--ink);color:var(--paper);font-family:Sans,sans-serif}
+main,.scene,.shot,.paper,.close-red,.red-stage{position:absolute;inset:0;overflow:hidden}
+main{width:1080px;height:1920px}
+img{display:block}
+i{font-family:Roman,serif;font-weight:400}
+.shot img{position:absolute;width:2360px;height:2360px;left:-568px;top:-1016px;mask-image:linear-gradient(180deg,#000 89%,transparent 99%)}
+.shot{background:#161013}
+.dark-edges{position:absolute;inset:0;background:linear-gradient(180deg,#12080bce 0%,#12080b00 37%,#12080b00 62%,#130a0dea 84%,#130a0d)}
+.opening-type{position:absolute;left:126px;top:260px;text-shadow:0 3px 32px #18070c}
+.type-cover{display:block;overflow:hidden;line-height:.92;padding:0 30px 14px 0}
+.type-cover b,.type-cover i{display:block}
+.type-cover b{font:182px/.86 Condensada,sans-serif;letter-spacing:-.05em}
+.type-cover i{font-size:108px;margin-left:8px}
+.flash-iris{position:absolute;inset:0;background:var(--paper);clip-path:circle(0px at 540px 840px)}
+.paper{background:radial-gradient(at 57% 21%,#fff3da,#edcda6);color:#790d29}
+.letter-dado{position:absolute;top:-278px;left:-68px;font:1040px/.91 Condensada,sans-serif;opacity:.09}
+.stroke{position:absolute;border:2px solid #a56c4669;border-radius:50%;width:1230px;height:700px;left:-85px;top:510px;rotate:-22deg}
+.detail-tile{position:absolute;overflow:hidden;box-shadow:0 30px 80px #4a1b1d55;background:#201317}
+.detail-tile img{position:absolute;max-width:none}
+.dice{left:275px;top:147px;width:698px;height:840px;transform-origin:50% 65%}
+.dice img{width:1640px;height:1640px;left:-887px;top:34px}
+.cards{left:101px;top:239px;width:698px;height:775px;transform-origin:50% 40%}
+.cards img{width:2040px;height:2040px;left:-216px;top:-280px}
+.small-heading{position:absolute;font:137px/.86 Condensada,sans-serif;letter-spacing:-.047em}
+.small-heading i{display:block;font-size:59px;letter-spacing:-.02em;margin-top:17px}
+.dice-heading{left:130px;top:1037px;color:#790d29}
+.cards-heading{left:127px;top:1060px;color:#790d29}
+.push-slice{position:absolute;inset:-15% -20%;background:var(--red);transform-origin:center;clip-path:polygon(0 0,100% 0,100% 100%,0 100%)}
+.close-red{background:radial-gradient(ellipse at 55% 39%,#bd2540,#740b25 49%,#2d0c1d 87%)}
+.ring{position:absolute;width:925px;height:925px;border:2px solid #f6cb8ec7;border-radius:50%;top:226px;left:77px}
+.round-shot{position:absolute;left:118px;top:266px;width:844px;height:844px;overflow:hidden;border-radius:50%;border:3px solid #efc277;box-shadow:0 35px 90px #2d0e20a8}
+.round-shot img{position:absolute;width:1670px;height:1670px;left:-398px;top:-793px}
+.center-label{position:absolute;text-align:center;left:70px;width:940px;top:1160px;font:115px/.9 Condensada,sans-serif;letter-spacing:-.04em}
+.red-stage{background:radial-gradient(ellipse at 52% 37%,#c32b46,#7d1230 53%,#310d21 89%)}
+.halo{position:absolute;top:255px;left:94px;width:892px;height:1065px;border:2px solid #f5cb9a67;border-radius:48%;box-shadow:0 0 0 24px #ecc08113,0 0 0 70px #f5cb9a0d}
+.hero-name{position:absolute;left:94px;top:234px;color:#fce4ba;width:892px;font:178px/.79 Condensada,sans-serif;letter-spacing:-.055em;text-align:center}
+.hero-name small{display:block;font:34px/1 Sans,sans-serif;letter-spacing:.23em;margin-bottom:24px}
+.hero-mask{overflow:hidden;padding:0 15px 15px}
+.hero-mask span{display:block}
+.hero-art{position:absolute;left:37px;top:608px;width:1006px;height:1006px;transform-origin:54% 41%}
+.hero-art img{width:100%;height:100%;object-fit:contain}
+.closing{position:absolute;left:126px;width:380px;top:753px;display:flex;flex-direction:column;align-items:center}
+.brand{width:212px;height:212px;border-radius:50%;overflow:hidden;display:grid;place-items:center;background:#f8e6ca;box-shadow:0 10px 30px #290b1b87}
+.brand img{width:213px;height:213px;object-fit:contain}
+.cta{margin-top:32px;border-top:2px solid #efbf798f;padding:15px 20px 0;font:40px/1.12 Sans,sans-serif;color:#fae5ca}

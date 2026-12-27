@@ -1,0 +1,18 @@
+<template>
+  <div id="root" data-composition-id="medidas" data-width="1080" data-height="1920" data-duration="3.3">
+    <div class="foto whole" data-layout-allow-overflow>
+      <img class="imagem" src="assets/navalha-inteira.webp" alt="Guia Premium Maria Navalha">
+    </div>
+    <header class="titulo">
+      <p class="modelo">Guia Premium Maria Navalha</p>
+      <h1>Medida e número<br>de fios</h1>
+    </header>
+  </div>
+  <script>(() => {
+    const root = document.querySelector("[data-composition-id=medidas]");
+    const tl = gsap.timeline({paused: true});
+    tl.fromTo(root.querySelector(".imagem"), {scale: 1}, {scale: 1.025, duration: 3.3, ease: "none"}, 0);
+    tl.fromTo(root.querySelector(".titulo"), {y: 16}, {y: 0, duration: 0.48, ease: "power3.out"}, 0);
+    window.__timelines["medidas"] = tl;
+  })();</script>
+</template>

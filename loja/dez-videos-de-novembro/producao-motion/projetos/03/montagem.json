@@ -1,0 +1,211 @@
+{
+  "id": "03",
+  "titulo": "Pombagira em três composições",
+  "duracao": 24.9,
+  "fim_inicio": 20.7,
+  "cta": {
+    "tela": "Fale no WhatsApp",
+    "locucao": "Fale com a Contas de Ijexá pelo WhatsApp.",
+    "link": "https://wa.me/5546920002084",
+    "rodape": "(46) 92000-2084"
+  },
+  "planos": [
+    {
+      "fonte": "assets/braja-premium-de-pombagira/01.png",
+      "original": [
+        941,
+        1672
+      ],
+      "recorte_px": [
+        80,
+        493,
+        908,
+        1145
+      ],
+      "fundo": "#211a16",
+      "proporcao_tela": [
+        1080,
+        850
+      ],
+      "inicio": 0.0,
+      "fim": 3.45,
+      "produto": "Brajá Premium de Pombagira",
+      "slug": "braja-premium-de-pombagira",
+      "url": "https://contasdeijexa.com.br/product/braja-premium-de-pombagira/",
+      "origem_imagem": "https://cdn.zyrosite.com/cdn-ecommerce/store_01M658G6K1N35NEMR7VWGT2291%2Fassets%2F675ab713-54e8-45bb-bce3-8fe928d0d0d4.png",
+      "tipo": "detail",
+      "arquivo": "foto-01.jpg"
+    },
+    {
+      "fonte": "assets/braja-premium-de-pombagira/01.png",
+      "original": [
+        941,
+        1672
+      ],
+      "recorte_px": [
+        80,
+        353,
+        864,
+        1520
+      ],
+      "fundo": "#211a16",
+      "proporcao_tela": [
+        1080,
+        850
+      ],
+      "inicio": 3.45,
+      "fim": 6.9,
+      "produto": "Brajá Premium de Pombagira",
+      "slug": "braja-premium-de-pombagira",
+      "url": "https://contasdeijexa.com.br/product/braja-premium-de-pombagira/",
+      "origem_imagem": "https://cdn.zyrosite.com/cdn-ecommerce/store_01M658G6K1N35NEMR7VWGT2291%2Fassets%2F675ab713-54e8-45bb-bce3-8fe928d0d0d4.png",
+      "tipo": "whole",
+      "arquivo": "foto-02.jpg"
+    },
+    {
+      "fonte": "assets/braja-luxo-de-pombagira/01.png",
+      "original": [
+        1122,
+        1402
+      ],
+      "recorte_px": [
+        50,
+        518,
+        1015,
+        1277
+      ],
+      "fundo": "#211a16",
+      "proporcao_tela": [
+        1080,
+        850
+      ],
+      "inicio": 6.9,
+      "fim": 10.21,
+      "produto": "Brajá Luxo de Pombagira",
+      "slug": "braja-luxo-de-pombagira",
+      "url": "https://contasdeijexa.com.br/product/braja-luxo-de-pombagira/",
+      "origem_imagem": "https://cdn.zyrosite.com/cdn-ecommerce/store_01M658G6K1N35NEMR7VWGT2291%2Fassets%2F0ecd980a-141f-442c-9bd7-5869febdfe92.png",
+      "tipo": "detail",
+      "arquivo": "foto-03.jpg"
+    },
+    {
+      "fonte": "assets/braja-luxo-de-pombagira/01.png",
+      "original": [
+        1122,
+        1402
+      ],
+      "recorte_px": [
+        123,
+        287,
+        999,
+        1368
+      ],
+      "fundo": "#211a16",
+      "proporcao_tela": [
+        1080,
+        850
+      ],
+      "inicio": 10.21,
+      "fim": 13.8,
+      "produto": "Brajá Luxo de Pombagira",
+      "slug": "braja-luxo-de-pombagira",
+      "url": "https://contasdeijexa.com.br/product/braja-luxo-de-pombagira/",
+      "origem_imagem": "https://cdn.zyrosite.com/cdn-ecommerce/store_01M658G6K1N35NEMR7VWGT2291%2Fassets%2F0ecd980a-141f-442c-9bd7-5869febdfe92.png",
+      "tipo": "whole",
+      "arquivo": "foto-04.jpg"
+    },
+    {
+      "fonte": "assets/guia-luxo-pombagira/08.webp",
+      "original": [
+        1030,
+        1287
+      ],
+      "recorte_px": [
+        0,
+        373,
+        1030,
+        1184
+      ],
+      "fundo": "#211a16",
+      "proporcao_tela": [
+        1080,
+        850
+      ],
+      "inicio": 13.8,
+      "fim": 17.25,
+      "produto": "Guia Luxo Pombagira",
+      "slug": "guia-luxo-pombagira",
+      "url": "https://contasdeijexa.com.br/product/guia-luxo-pombagira/",
+      "origem_imagem": "https://cdn.zyrosite.com/cdn-ecommerce/store_01M658G6K1N35NEMR7VWGT2291/assets/72f9b2c9-2ca3-4fe0-9c71-60c97cc65469.webp",
+      "tipo": "detail",
+      "arquivo": "foto-05.jpg"
+    },
+    {
+      "fonte": "assets/guia-luxo-pombagira/01.webp",
+      "original": [
+        1030,
+        1287
+      ],
+      "recorte_px": [
+        0,
+        0,
+        1030,
+        1287
+      ],
+      "fundo": "#fdfdfc",
+      "proporcao_tela": [
+        1080,
+        850
+      ],
+      "inicio": 17.25,
+      "fim": 20.7,
+      "produto": "Guia Luxo Pombagira",
+      "slug": "guia-luxo-pombagira",
+      "url": "https://contasdeijexa.com.br/product/guia-luxo-pombagira/",
+      "origem_imagem": "https://cdn.zyrosite.com/cdn-ecommerce/store_01M658G6K1N35NEMR7VWGT2291/assets/69b70eff-622e-4a70-b294-9dc331ddff8d.webp",
+      "tipo": "whole",
+      "arquivo": "foto-06.jpg"
+    }
+  ],
+  "legendas": [
+    [
+      0.28,
+      1.945,
+      [
+        "O Brajá Premium de Pombagira"
+      ]
+    ],
+    [
+      1.945,
+      4.354,
+      [
+        "combina vermelho, preto e",
+        "dourado."
+      ]
+    ],
+    [
+      7.18,
+      10.678,
+      [
+        "No Brajá Luxo, veja as rosas e o",
+        "metal trabalhado."
+      ]
+    ],
+    [
+      14.08,
+      17.151,
+      [
+        "Na Guia Luxo, repare nas coroas e",
+        "no tridente."
+      ]
+    ],
+    [
+      21.04,
+      23.813,
+      [
+        "Fale com a Contas de Ijexá pelo",
+        "WhatsApp."
+      ]
+    ]
+  ]
+}

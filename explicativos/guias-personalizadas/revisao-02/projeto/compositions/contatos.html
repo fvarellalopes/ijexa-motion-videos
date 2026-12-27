@@ -1,0 +1,20 @@
+<template>
+  <div id="root" data-composition-id="contatos" data-width="1080" data-height="1920" data-duration="4.9">
+    <div class="fecho" data-hold>
+      <img class="logo" src="assets/logo-ijexa.png" width="336" height="336" alt="Contas de Ijexá">
+      <h1>Chame no Instagram<br>ou no WhatsApp</h1>
+      <p class="orientacao">Envie as referências da sua casa.</p>
+      <div class="canais">
+        <div class="canal"><span>Instagram</span><strong>@contasdeijexa</strong></div>
+        <div class="canal"><span>WhatsApp</span><strong>(46) 92000-2084</strong></div>
+      </div>
+    </div>
+  </div>
+  <script>(() => {
+    const root = document.querySelector("[data-composition-id=contatos]");
+    const tl = gsap.timeline({paused: true});
+    tl.fromTo(root.querySelector(".fecho"), {y: 18}, {y: 0, duration: 0.55, ease: "power3.out"}, 0);
+    tl.fromTo(root.querySelector(".logo"), {scale: 0.96}, {scale: 1, duration: 0.65, ease: "power2.out"}, 0);
+    window.__timelines["contatos"] = tl;
+  })();</script>
+</template>

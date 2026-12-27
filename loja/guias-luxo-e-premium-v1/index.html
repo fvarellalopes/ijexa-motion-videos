@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="pt-BR"><head><meta charset="utf-8"><title>Guias Luxo e Premium | Contas de Ijexá</title>
+<script src="assets/gsap.min.js"></script><style>@font-face{font-family:Cormorant;src:url('assets/cormorant.ttf')}
+@font-face{font-family:Manrope;src:url('assets/manrope.ttf')}
+*{box-sizing:border-box}html,body{margin:0;width:1080px;height:1920px;overflow:hidden}
+#stage{position:relative;width:1080px;height:1920px;overflow:hidden;background:#f7f1e5}
+
+.scene-wipe{position:absolute;inset:0;z-index:5;pointer-events:none;overflow:hidden}
+.scene-wipe i{position:absolute;inset:0;background:#b58950;transform:translateX(-100%)}
+</style></head>
+<body><main id="stage" data-composition-id="guias" data-start="0" data-duration="15" data-width="1080" data-height="1920" data-fps="30">
+<div id="abertura-scene" class="clip" data-composition-id="abertura" data-composition-src="compositions/abertura.html" data-start="0.0" data-duration="2.4" data-track-index="0" data-width="1080" data-height="1920"></div>
+<div id="oxossi-scene" class="clip" data-composition-id="oxossi" data-composition-src="compositions/oxossi.html" data-start="2.4" data-duration="2.4" data-track-index="0" data-width="1080" data-height="1920"></div>
+<div id="oxum-scene" class="clip" data-composition-id="oxum" data-composition-src="compositions/oxum.html" data-start="4.8" data-duration="2.4" data-track-index="0" data-width="1080" data-height="1920"></div>
+<div id="iansa-scene" class="clip" data-composition-id="iansa" data-composition-src="compositions/iansa.html" data-start="7.2" data-duration="2.4" data-track-index="0" data-width="1080" data-height="1920"></div>
+<div id="nana-scene" class="clip" data-composition-id="nana" data-composition-src="compositions/nana.html" data-start="9.6" data-duration="2.4" data-track-index="0" data-width="1080" data-height="1920"></div>
+<div id="fecho-scene" class="clip" data-composition-id="fecho" data-composition-src="compositions/fecho.html" data-start="12.0" data-duration="3" data-track-index="0" data-width="1080" data-height="1920"></div>
+<div id="wipe-premium" class="clip scene-wipe" data-start="7.04" data-duration=".32" data-track-index="1" data-layout-ignore><i></i></div>
+<div id="wipe-fecho" class="clip scene-wipe" data-start="11.84" data-duration=".32" data-track-index="1" data-layout-ignore><i></i></div>
+<audio id="trilha" class="clip" src="assets/trilha.wav" data-start="0" data-duration="15" data-track-index="2" data-volume="1"></audio>
+</main><script>
+window.__timelines = window.__timelines || {};
+const timeline = gsap.timeline({paused: true});
+timeline.fromTo('#wipe-premium i', {xPercent: -100, x:0}, {xPercent: 100, duration: .32, ease: 'power1.inOut'}, 7.04);
+timeline.fromTo('#wipe-fecho i', {xPercent: -100, x:0}, {xPercent: 100, duration: .32, ease: 'power1.inOut'}, 11.84);
+window.__timelines.guias = timeline;
+</script></body></html>

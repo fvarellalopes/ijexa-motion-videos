@@ -1,0 +1,71 @@
+1
+00:00:00,300 --> 00:00:01,650
+Qual Maria é a sua?
+
+2
+00:00:01,670 --> 00:00:02,800
+Maria Mulambo?
+
+3
+00:00:03,020 --> 00:00:03,900
+Padilha?
+
+4
+00:00:04,070 --> 00:00:04,970
+Navalha?
+
+5
+00:00:05,120 --> 00:00:05,970
+Quitéria?
+
+6
+00:00:06,170 --> 00:00:07,370
+Maria Farrapo?
+
+7
+00:00:07,370 --> 00:00:08,540
+Maria Caveira?
+
+8
+00:00:08,570 --> 00:00:09,660
+Ou Maria Rosa?
+
+9
+00:00:10,100 --> 00:00:12,176
+Roxo e preto, vermelho e preto,
+
+10
+00:00:12,176 --> 00:00:13,550
+ou vermelho e branco.
+
+11
+00:00:13,550 --> 00:00:15,170
+Cada casa tem o seu jeito.
+
+12
+00:00:15,170 --> 00:00:17,592
+E dá pra personalizar: cores,
+
+13
+00:00:17,592 --> 00:00:19,930
+pingentes, firmas e medida.
+
+14
+00:00:20,100 --> 00:00:21,850
+Comenta o número da sua Maria.
+
+15
+00:00:21,920 --> 00:00:24,140
+Faltou a sua? Escreve o nome aqui.
+
+16
+00:00:24,600 --> 00:00:26,680
+Salve as Marias! Laroyê!
+
+17
+00:00:26,800 --> 00:00:27,764
+Quer a sua guia?
+
+18
+00:00:27,764 --> 00:00:29,390
+Toca no link aqui embaixo.

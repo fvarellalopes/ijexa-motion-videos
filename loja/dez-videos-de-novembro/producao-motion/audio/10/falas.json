@@ -1,0 +1,60 @@
+[
+  {
+    "text": "Na Guia Luxo Oxóssi, veja as penas e o pingente de arco e flecha.",
+    "file": "01.wav",
+    "duration": 4.053333333333334,
+    "cues": [
+      {
+        "at": 0,
+        "end": 1.4321794871794846,
+        "lines": [
+          "Na Guia Luxo Oxóssi,"
+        ]
+      },
+      {
+        "at": 1.4321794871794846,
+        "end": 4.053333333333334,
+        "lines": [
+          "veja as penas e o pingente de arco",
+          "e flecha."
+        ]
+      }
+    ]
+  },
+  {
+    "text": "Na Guia Luxo Zé Pilintra, procure os dados, os chapéus e o número sete.",
+    "file": "02.wav",
+    "duration": 4.1386666666666665,
+    "cues": [
+      {
+        "at": 0,
+        "end": 1.672276995305161,
+        "lines": [
+          "Na Guia Luxo Zé Pilintra,"
+        ]
+      },
+      {
+        "at": 1.672276995305161,
+        "end": 4.1386666666666665,
+        "lines": [
+          "procure os dados, os chapéus e o",
+          "número sete."
+        ]
+      }
+    ]
+  },
+  {
+    "text": "Personalize sua peça pelo site.",
+    "file": "03.wav",
+    "duration": 2.2826666666666666,
+    "cues": [
+      {
+        "at": 0,
+        "end": 2.2826666666666666,
+        "lines": [
+          "Personalize sua peça pelo site."
+        ]
+      }
+    ]
+  }
+]

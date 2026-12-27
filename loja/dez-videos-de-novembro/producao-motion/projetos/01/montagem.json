@@ -1,0 +1,150 @@
+{
+  "id": "01",
+  "titulo": "Oxum Imperial, fio por fio",
+  "duracao": 21.0,
+  "fim_inicio": 16.8,
+  "cta": {
+    "tela": "Personalize sua peça",
+    "locucao": "Personalize sua peça pelo site.",
+    "link": "https://personalizar.contasdeijexa.com.br/v/braja-premium",
+    "rodape": "personalizar.contasdeijexa.com.br"
+  },
+  "planos": [
+    {
+      "fonte": "assets/braja-premium-de-oxum-modelo-imperial/05.jpg",
+      "original": [
+        1122,
+        1402
+      ],
+      "recorte_px": [
+        191,
+        194,
+        1122,
+        927
+      ],
+      "fundo": "#211a16",
+      "proporcao_tela": [
+        1080,
+        850
+      ],
+      "inicio": 0.0,
+      "fim": 4.0,
+      "produto": "Brajá Premium de Oxum — Modelo Imperial",
+      "slug": "braja-premium-de-oxum-modelo-imperial",
+      "url": "https://contasdeijexa.com.br/product/braja-premium-de-oxum-modelo-imperial/",
+      "origem_imagem": "https://cdn.zyrosite.com/cdn-ecommerce/store_01M658G6K1N35NEMR7VWGT2291/assets/9a60d25d-c5fa-4c77-8591-b8726d0f9f55.jpg",
+      "tipo": "detail",
+      "arquivo": "foto-01.jpg"
+    },
+    {
+      "fonte": "assets/braja-premium-de-oxum-modelo-imperial/08.jpg",
+      "original": [
+        1122,
+        1402
+      ],
+      "recorte_px": [
+        157,
+        4,
+        965,
+        640
+      ],
+      "fundo": "#fdfdfc",
+      "proporcao_tela": [
+        1080,
+        850
+      ],
+      "inicio": 4.0,
+      "fim": 8.6,
+      "produto": "Brajá Premium de Oxum — Modelo Imperial",
+      "slug": "braja-premium-de-oxum-modelo-imperial",
+      "url": "https://contasdeijexa.com.br/product/braja-premium-de-oxum-modelo-imperial/",
+      "origem_imagem": "https://cdn.zyrosite.com/cdn-ecommerce/store_01M658G6K1N35NEMR7VWGT2291/assets/72b4fc33-52c7-4fef-b357-caff7ee4a802.jpg",
+      "tipo": "detail",
+      "arquivo": "foto-02.jpg"
+    },
+    {
+      "fonte": "assets/braja-premium-de-oxum-modelo-imperial/03.jpg",
+      "original": [
+        1122,
+        1402
+      ],
+      "recorte_px": [
+        0,
+        316,
+        1122,
+        1199
+      ],
+      "fundo": "#fdfdfc",
+      "proporcao_tela": [
+        1080,
+        850
+      ],
+      "inicio": 8.6,
+      "fim": 12.4,
+      "produto": "Brajá Premium de Oxum — Modelo Imperial",
+      "slug": "braja-premium-de-oxum-modelo-imperial",
+      "url": "https://contasdeijexa.com.br/product/braja-premium-de-oxum-modelo-imperial/",
+      "origem_imagem": "https://cdn.zyrosite.com/cdn-ecommerce/store_01M658G6K1N35NEMR7VWGT2291/assets/f8b94dc9-8aeb-4db8-8b18-4994ab6f0175.jpg",
+      "tipo": "detail",
+      "arquivo": "foto-03.jpg"
+    },
+    {
+      "fonte": "assets/braja-premium-de-oxum-modelo-imperial/06.jpg",
+      "original": [
+        1122,
+        1402
+      ],
+      "recorte_px": [
+        17,
+        21,
+        1105,
+        1318
+      ],
+      "fundo": "#fdfdfc",
+      "proporcao_tela": [
+        1080,
+        850
+      ],
+      "inicio": 12.4,
+      "fim": 16.8,
+      "produto": "Brajá Premium de Oxum — Modelo Imperial",
+      "slug": "braja-premium-de-oxum-modelo-imperial",
+      "url": "https://contasdeijexa.com.br/product/braja-premium-de-oxum-modelo-imperial/",
+      "origem_imagem": "https://cdn.zyrosite.com/cdn-ecommerce/store_01M658G6K1N35NEMR7VWGT2291/assets/014c6951-b56e-465a-a42a-cc92570f5fda.jpg",
+      "tipo": "whole",
+      "arquivo": "foto-04.jpg"
+    }
+  ],
+  "legendas": [
+    [
+      0.3,
+      2.582,
+      [
+        "Este é o Brajá Imperial de Oxum."
+      ]
+    ],
+    [
+      4.24,
+      7.247,
+      [
+        "Cristais âmbar e pérolas douradas",
+        "no chicote."
+      ]
+    ],
+    [
+      8.84,
+      11.741,
+      [
+        "Nove fios com detalhes em búzios",
+        "naturais."
+      ]
+    ],
+    [
+      17.14,
+      19.593,
+      [
+        "Personalize sua peça pelo site."
+      ]
+    ]
+  ]
+}

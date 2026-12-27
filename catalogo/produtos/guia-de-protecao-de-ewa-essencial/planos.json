@@ -1,0 +1,44 @@
+[
+  {
+    "fala": "Ewá Essencial: miçangas de 4 mm; este modelo não tem pingente.",
+    "titulo": "Guia de Proteção de\nEwá",
+    "arquivo": "catalogo-sem-foto.svg",
+    "foco": [
+      0.5,
+      0.5
+    ],
+    "zoom": 1.0,
+    "tema": "vinho",
+    "modo": "abertura inteira",
+    "foto_real": false,
+    "start": 0
+  },
+  {
+    "fala": "Guia de Proteção de Ewá   Essencial. Miçangas 4 mm, sem pingente. 120 cm aberta / 60 cm fechada Peça artesanal sob encomenda, sem consagração.",
+    "titulo": "Detalhes da ficha",
+    "arquivo": "catalogo-sem-foto.svg",
+    "foco": [
+      0.5,
+      0.5
+    ],
+    "zoom": 1.0,
+    "tema": "papel",
+    "modo": "inteira",
+    "foto_real": false,
+    "start": 7.06734693877551
+  },
+  {
+    "fala": "Quer uma peça feita do seu jeito? Chama a gente no direct do Instagram ou no WhatsApp e conta como você quer a sua, seguindo a orientação da sua casa.",
+    "titulo": "Mande um direct\nou WhatsApp",
+    "arquivo": "catalogo-sem-foto.svg",
+    "foco": [
+      0.5,
+      0.5
+    ],
+    "zoom": 1.0,
+    "tema": "noite",
+    "modo": "final",
+    "foto_real": false,
+    "start": 23.46199546485261
+  }
+]

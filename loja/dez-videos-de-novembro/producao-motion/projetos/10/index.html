@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Detalhes de Oxóssi e Zé Pilintra</title>
+<link rel="stylesheet" href="estilo.css">
+<script src="assets/gsap.min.js"></script>
+</head>
+<body>
+<main id="ijexa" data-composition-id="ijexa" data-start="0" data-duration="21.0" data-width="1080" data-height="1920" data-fps="30">
+<section class="clip shot" id="foto-01" data-start="0.000" data-duration="4.450" data-track-index="0">
+  <header class="title"><p class="line">Guia Luxo</p><h1 class="name">Oxóssi</h1></header>
+  <div class="picture detail" style="--backdrop:#211a16">
+    <img src="assets/foto-01.jpg" alt="Guia Luxo Oxóssi">
+  </div>
+  <div class="lower"></div>
+</section>
+<section class="clip shot" id="foto-02" data-start="4.450" data-duration="3.950" data-track-index="0">
+  <header class="title"><p class="line">Guia Luxo</p><h1 class="name">Oxóssi</h1></header>
+  <div class="picture whole" style="--backdrop:#fdfdfc">
+    <img src="assets/foto-02.jpg" alt="Guia Luxo Oxóssi">
+  </div>
+  <div class="lower"></div>
+</section>
+<section class="clip shot" id="foto-03" data-start="8.400" data-duration="4.120" data-track-index="0">
+  <header class="title"><p class="line">Guia Luxo</p><h1 class="name">Zé Pilintra</h1></header>
+  <div class="picture whole" style="--backdrop:#fdfdfc">
+    <img src="assets/foto-03.jpg" alt="Guia Luxo Zé Pilintra">
+  </div>
+  <div class="lower"></div>
+</section>
+<section class="clip shot" id="foto-04" data-start="12.520" data-duration="4.280" data-track-index="0">
+  <header class="title"><p class="line">Guia Luxo</p><h1 class="name">Zé Pilintra</h1></header>
+  <div class="picture detail" style="--backdrop:#211a16">
+    <img src="assets/foto-04.jpg" alt="Guia Luxo Zé Pilintra">
+  </div>
+  <div class="lower"></div>
+</section>
+<section class="clip end" id="encerramento" data-start="16.800" data-duration="4.200" data-track-index="0">
+  <img class="seal" src="assets/logo.png" alt="Contas de Ijexá">
+  <div class="end-copy">
+    <h2 class="action">Personalize sua peça</h2>
+    <p class="destination">personalizar.contasdeijexa.com.br</p>
+  </div>
+  <div class="lower"></div>
+</section>
+<p class="clip caption" id="legenda-01" data-start="0.280" data-duration="1.432" data-track-index="2">Na Guia Luxo Oxóssi,</p>
+<p class="clip caption" id="legenda-02" data-start="1.712" data-duration="2.791" data-track-index="2">veja as penas e o pingente de arco<br>e flecha.</p>
+<p class="clip caption" id="legenda-03" data-start="8.680" data-duration="1.672" data-track-index="2">Na Guia Luxo Zé Pilintra,</p>
+<p class="clip caption" id="legenda-04" data-start="10.352" data-duration="2.637" data-track-index="2">procure os dados, os chapéus e o<br>número sete.</p>
+<p class="clip caption" id="legenda-05" data-start="17.140" data-duration="2.453" data-track-index="2">Personalize sua peça pelo site.</p>
+<audio class="clip" id="locucao" data-start="0.000" data-duration="21.000" data-track-index="1" src="assets/locucao.wav" data-volume="1"></audio>
+</main>
+<script>
+window.__timelines = window.__timelines || {};
+const tl = gsap.timeline({paused:true});
+tl.fromTo("#foto-01 img", {scale:1.018}, {scale:1.064, duration:4.45, ease:"sine.out"}, 0.0);
+tl.fromTo("#foto-02 img", {scale:0.997}, {scale:1.012, duration:3.95, ease:"sine.out"}, 4.45);
+tl.fromTo("#foto-03 img", {scale:0.997}, {scale:1.012, duration:4.12, ease:"sine.out"}, 8.4);
+tl.fromTo("#foto-04 img", {scale:1.018}, {scale:1.064, duration:4.28, ease:"sine.out"}, 12.52);
+tl.to({}, {duration:4.2}, 16.8);
+window.__timelines.ijexa = tl;
+</script>
+</body>
+</html>

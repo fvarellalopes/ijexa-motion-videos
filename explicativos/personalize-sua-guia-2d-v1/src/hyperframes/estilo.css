@@ -1,0 +1,85 @@
+@font-face { font-family: Bodoni; src: url(assets/imported/ijexa/BodoniModa.ttf); font-weight: 400 900; }
+@font-face { font-family: Bodoni; src: url(assets/imported/ijexa/BodoniModa-Italic.ttf); font-style: italic; font-weight: 400 900; }
+@font-face { font-family: Manrope; src: url(assets/imported/ijexa/manrope.ttf); font-weight: 200 800; }
+
+* { box-sizing: border-box; }
+html, body { margin: 0; width: 1080px; height: 1920px; overflow: hidden; }
+#reel, .cena { width: 1080px; height: 1920px; overflow: hidden; }
+#reel { position: relative; background: #25140e; }
+.cena { position: absolute; inset: 0; }
+.escura { background: #25140e; color: #fff4df; }
+.clara { background: radial-gradient(ellipse at 44% 42%, #fff9ed, #edddc6 76%, #e6d0b4); color: #351e16; }
+h1, h2, p, figure { margin: 0; }
+h1, h2 { font-family: Bodoni, Georgia, serif; font-weight: 650; letter-spacing: -.049em; }
+em { font-weight: inherit; color: #f9cf89; }
+
+.imagem { position: absolute; overflow: hidden; }
+.imagem img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.ampla { inset: 0 0 auto; height: 1520px; }
+.ampla img { object-position: 50% 45%; transform-origin: 49% 52%; }
+.navalha img { object-position: 48% 45%; }
+.sombra {
+  position: absolute;
+  inset: 735px 0 0;
+  background: linear-gradient(180deg, transparent, #21110de8 30%, #25140e 67%);
+}
+.gancho {
+  position: absolute;
+  left: 112px;
+  right: 145px;
+  top: 987px;
+  font-size: 91px;
+  line-height: .99;
+}
+.gancho em { font-size: 1.25em; }
+#entidade .gancho { font-size: 83px; }
+
+.chamada {
+  position: absolute;
+  top: 315px;
+  left: 112px;
+  right: 145px;
+  font-size: 78px;
+  line-height: 1.02;
+}
+.chamada em { color: #774725; }
+.pares {
+  position: absolute;
+  left: 42px;
+  right: 111px;
+  top: 575px;
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 15px;
+}
+.pares figure { background: #fff; border: 1px solid #c5a175; overflow: hidden; }
+.pares img { display: block; width: 100%; height: 596px; object-fit: contain; }
+.pares figcaption {
+  background: #3c2518;
+  color: #fff2dc;
+  font: 700 34px/1.24 Manrope, sans-serif;
+  text-align: center;
+  padding: 20px 14px;
+}
+
+.fundo { inset: 0; opacity: .24; }
+.fundo img { object-position: 52% 47%; }
+#final::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(ellipse at 45% 52%, #23130de6 12%, #21110da0 70%, #21110dc9);
+}
+.marca { position: absolute; z-index: 1; top: 394px; left: 86px; right: 151px; text-align: center; }
+.logo { display: block; width: 220px; height: 220px; object-fit: contain; border-radius: 50%; margin: 0 auto 43px; }
+.marca h2 { font-size: 118px; line-height: .93; }
+.endereco {
+  width: max-content;
+  max-width: 100%;
+  margin: 60px auto 0;
+  padding: 20px 34px;
+  border: 1px solid #f0bf75;
+  border-radius: 55px;
+  color: #fff5e4;
+  font: 740 35px/1.23 Manrope, sans-serif;
+}

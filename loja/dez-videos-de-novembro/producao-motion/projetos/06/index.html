@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Duas guias de Exu</title>
+<link rel="stylesheet" href="estilo.css">
+<script src="assets/gsap.min.js"></script>
+</head>
+<body>
+<main id="ijexa" data-composition-id="ijexa" data-start="0" data-duration="21.0" data-width="1080" data-height="1920" data-fps="30">
+<section class="clip shot" id="foto-01" data-start="0.000" data-duration="2.940" data-track-index="0">
+  <header class="title"><p class="line">Guia Premium</p><h1 class="name">Exu em porcelana</h1></header>
+  <div class="picture detail" style="--backdrop:#fdfdfc">
+    <img src="assets/foto-01.jpg" alt="Guia Premium Exu (Em Porcelana)">
+  </div>
+  <div class="lower"></div>
+</section>
+<section class="clip shot" id="foto-02" data-start="2.940" data-duration="2.600" data-track-index="0">
+  <header class="title"><p class="line">Guia Premium</p><h1 class="name">Exu em porcelana</h1></header>
+  <div class="picture detail" style="--backdrop:#211a16">
+    <img src="assets/foto-02.jpg" alt="Guia Premium Exu (Em Porcelana)">
+  </div>
+  <div class="lower"></div>
+</section>
+<section class="clip shot" id="foto-03" data-start="5.540" data-duration="2.860" data-track-index="0">
+  <header class="title"><p class="line">Guia Premium</p><h1 class="name">Exu em porcelana</h1></header>
+  <div class="picture whole" style="--backdrop:#fdfdfc">
+    <img src="assets/foto-03.jpg" alt="Guia Premium Exu (Em Porcelana)">
+  </div>
+  <div class="lower"></div>
+</section>
+<section class="clip shot" id="foto-04" data-start="8.400" data-duration="4.200" data-track-index="0">
+  <header class="title"><p class="line">Guia Luxo</p><h1 class="name">Exu</h1></header>
+  <div class="picture whole" style="--backdrop:#fdfdfc">
+    <img src="assets/foto-04.jpg" alt="Guia Luxo Exu">
+  </div>
+  <div class="lower"></div>
+</section>
+<section class="clip shot" id="foto-05" data-start="12.600" data-duration="4.200" data-track-index="0">
+  <header class="title"><p class="line">Guia Luxo</p><h1 class="name">Exu</h1></header>
+  <div class="picture detail" style="--backdrop:#fdfdfc">
+    <img src="assets/foto-05.jpg" alt="Guia Luxo Exu">
+  </div>
+  <div class="lower"></div>
+</section>
+<section class="clip end" id="encerramento" data-start="16.800" data-duration="4.200" data-track-index="0">
+  <img class="seal" src="assets/logo.png" alt="Contas de Ijexá">
+  <div class="end-copy">
+    <h2 class="action">Fale no WhatsApp</h2>
+    <p class="destination">(46) 92000-2084</p>
+  </div>
+  <div class="lower"></div>
+</section>
+<p class="clip caption" id="legenda-01" data-start="0.280" data-duration="2.551" data-track-index="2">Na Guia Premium de Exu, veja a<br>porcelana</p>
+<p class="clip caption" id="legenda-02" data-start="2.831" data-duration="2.120" data-track-index="2">preta e os pingentes prateados.</p>
+<p class="clip caption" id="legenda-03" data-start="8.680" data-duration="1.395" data-track-index="2">Na Guia Luxo de Exu,</p>
+<p class="clip caption" id="legenda-04" data-start="10.075" data-duration="3.255" data-track-index="2">o vermelho e o preto acompanham<br>os pingentes dourados.</p>
+<p class="clip caption" id="legenda-05" data-start="17.140" data-duration="2.773" data-track-index="2">Fale com a Contas de Ijexá pelo<br>WhatsApp.</p>
+<audio class="clip" id="locucao" data-start="0.000" data-duration="21.000" data-track-index="1" src="assets/locucao.wav" data-volume="1"></audio>
+</main>
+<script>
+window.__timelines = window.__timelines || {};
+const tl = gsap.timeline({paused:true});
+tl.fromTo("#foto-01 img", {scale:1.018}, {scale:1.064, duration:2.94, ease:"sine.out"}, 0.0);
+tl.fromTo("#foto-02 img", {scale:1.018}, {scale:1.064, duration:2.6, ease:"sine.out"}, 2.94);
+tl.fromTo("#foto-03 img", {scale:0.997}, {scale:1.012, duration:2.86, ease:"sine.out"}, 5.54);
+tl.fromTo("#foto-04 img", {scale:0.997}, {scale:1.012, duration:4.2, ease:"sine.out"}, 8.4);
+tl.fromTo("#foto-05 img", {scale:1.018}, {scale:1.064, duration:4.2, ease:"sine.out"}, 12.6);
+tl.to({}, {duration:4.2}, 16.8);
+window.__timelines.ijexa = tl;
+</script>
+</body>
+</html>

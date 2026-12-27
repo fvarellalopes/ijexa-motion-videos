@@ -1,0 +1,15 @@
+{
+  "kind": "pure-vector-components",
+  "source_photos": "local mannequin photos used as visual reference only",
+  "guides": {
+    "navalha": {
+      "svg": "maria-navalha-vetorial.svg",
+      "standalone_pieces": 8
+    },
+    "mulambo": {
+      "svg": "maria-mulambo-vetorial.svg",
+      "standalone_pieces": 8
+    }
+  },
+  "note": "No <image> elements and no base64 data are used in these SVGs."
+}

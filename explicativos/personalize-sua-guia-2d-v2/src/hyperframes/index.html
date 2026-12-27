@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <title>Personalize sua guia | Contas de Ijexá</title>
+  <link rel="stylesheet" href="estilo.css">
+  <script src="vendor/gsap.min.js"></script>
+</head>
+<body>
+  <main id="reel" data-composition-id="personalize-sua-guia" data-width="1080"
+    data-height="1920" data-fps="30" data-start="0" data-duration="19">
+    <section id="pergunta" class="clip cena escura" data-start="0" data-duration="3.2"
+      data-track-index="0" data-track-kind="graphics">
+      <div class="imagem ampla" data-layout-allow-overflow>
+        <img src="assets/imported/ijexa/oxum-macro.webp" alt="Detalhe da Guia Luxo Oxum">
+      </div>
+      <div class="sombra" aria-hidden="true"></div>
+      <h1 class="gancho">Quer personalizar<br><em>uma guia?</em></h1>
+    </section>
+
+    <section id="entidade" class="clip cena escura" data-start="3.2" data-duration="3.3"
+      data-track-index="0" data-track-kind="graphics">
+      <div class="imagem ampla navalha" data-layout-allow-overflow>
+        <img src="assets/imported/ijexa/navalha-detalhe.webp" alt="Detalhe da Guia Premium Maria Navalha">
+      </div>
+      <div class="sombra" aria-hidden="true"></div>
+      <h2 class="gancho">Sua entidade precisa<br><em>de uma guia?</em></h2>
+    </section>
+
+    <section id="detalhes" class="clip cena clara" data-start="6.5" data-duration="4.5"
+      data-track-index="0" data-track-kind="graphics">
+      <div id="contas-oxum" class="recorte" style="--largura: 1480px; --x: 648px; --y: 540px">
+        <img src="assets/imported/ijexa/oxum-macro.webp" alt="Contas douradas da Guia Luxo Oxum">
+      </div>
+      <div id="contas-iemanja" class="recorte" style="--largura: 1450px; --x: 678px; --y: 490px">
+        <img src="assets/imported/ijexa/iemanja-macro.webp" alt="Contas azuis e brancas da guia de Iemanjá">
+      </div>
+      <div id="pingente-oxossi" class="recorte" style="--largura: 1500px; --x: 746px; --y: 1150px">
+        <img src="assets/imported/ijexa/oxossi.webp" alt="Pingentes da guia de Oxóssi">
+      </div>
+      <div id="pingente-navalha" class="recorte" style="--largura: 1250px; --x: 624px; --y: 942px">
+        <img src="assets/imported/ijexa/navalha-detalhe.webp" alt="Pingentes da Guia Premium Maria Navalha">
+      </div>
+      <div id="firma-tranca-ruas" class="recorte" style="--largura: 1760px; --x: 849px; --y: 900px">
+        <img src="assets/imported/ijexa/tranca-ruas.webp" alt="Firma central da Guia Premium Exu Tranca Ruas">
+      </div>
+      <div id="firmas-oba" class="recorte" style="--largura: 1640px; --x: 819px; --y: 1610px">
+        <img src="assets/imported/ijexa/oba-firmas.jpg" alt="Firmas fotografadas no Brajá de Obá de três fios">
+      </div>
+      <p class="serie">Detalhes do catálogo</p>
+      <h2 id="rotulo-contas" class="rotulo">Contas</h2>
+      <h2 id="rotulo-pingentes" class="rotulo">Pingentes</h2>
+      <h2 id="rotulo-firmas" class="rotulo">Firmas</h2>
+    </section>
+
+    <section id="modelos" class="clip cena clara" data-start="11" data-duration="3.7"
+      data-track-index="0" data-track-kind="graphics">
+      <h2 class="chamada">Escolha seu modelo.<br><em>Combine os detalhes.</em></h2>
+      <div class="pares">
+        <figure id="luxo">
+          <img src="assets/imported/ijexa/oxum.webp" alt="Guia Luxo Oxum inteira">
+          <figcaption>Guia Luxo</figcaption>
+        </figure>
+        <figure id="premium">
+          <img src="assets/imported/ijexa/navalha-inteira.webp" alt="Guia Premium Maria Navalha inteira">
+          <figcaption>Guia Premium</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section id="final" class="clip cena escura" data-start="14.7" data-duration="4.3"
+      data-track-index="0" data-track-kind="graphics">
+      <div class="imagem fundo" data-layout-allow-overflow>
+        <img src="assets/imported/ijexa/oxum-macro.webp" alt="">
+      </div>
+      <div class="marca">
+        <img class="logo" src="assets/imported/ijexa/logo-contas-de-ijexa.png" alt="Contas de Ijexá">
+        <h2>Personalize<br><em>a sua guia.</em></h2>
+        <p class="endereco">personalizar.contasdeijexa.com.br</p>
+      </div>
+    </section>
+
+    <audio id="trilha" class="clip" src="assets/generated/trilha.m4a" data-start="0"
+      data-duration="19" data-track-index="1" data-track-kind="audio"></audio>
+  </main>
+  <script>
+    const timeline = gsap.timeline({ paused: true });
+    timeline.to("#pergunta .imagem img", { scale: 1.075, duration: 3.2, ease: "none" }, 0);
+    timeline.fromTo("#entidade .imagem img", { scale: 1.085 }, {
+      scale: 1, duration: 3.3, ease: "power1.out",
+    }, 3.2);
+    timeline.fromTo("#entidade .gancho", { y: 19 }, { y: 0, duration: 0.31, ease: "power2.out" }, 3.2);
+    const detalhes = [
+      [6.5, "#contas-oxum", "#rotulo-contas"],
+      [7.2, "#contas-iemanja", "#rotulo-contas"],
+      [7.9, "#pingente-oxossi", "#rotulo-pingentes"],
+      [8.6, "#pingente-navalha", "#rotulo-pingentes"],
+      [9.3, "#firma-tranca-ruas", "#rotulo-firmas"],
+      [10, "#firmas-oba", "#rotulo-firmas"],
+    ];
+    for (const [tempo, imagem, rotulo] of detalhes) {
+      timeline.set("#detalhes .recorte, #detalhes .rotulo", { visibility: "hidden" }, tempo);
+      timeline.set([imagem, rotulo], { visibility: "visible" }, tempo);
+      timeline.set(imagem, { x: 9, y: 10 }, tempo);
+      timeline.set(imagem, { x: -4, y: -3 }, tempo + 0.067);
+      timeline.set(imagem, { x: 0, y: 0 }, tempo + 0.134);
+    }
+    timeline.fromTo("#modelos .chamada", { y: 20 }, { y: 0, duration: 0.34, ease: "power2.out" }, 11);
+    timeline.fromTo("#luxo", { y: 38 }, { y: 0, duration: 0.46, ease: "power3.out" }, 11);
+    timeline.fromTo("#premium", { y: 56 }, { y: 0, duration: 0.48, ease: "power3.out" }, 11.07);
+    timeline.to(".pares img", { scale: 1.022, duration: 3.15, ease: "sine.inOut" }, 11.52);
+    timeline.to("#final .imagem img", { scale: 1.065, duration: 4.3, ease: "none" }, 14.7);
+    timeline.fromTo("#final .marca", { y: 28 }, { y: 0, duration: 0.5, ease: "power3.out" }, 14.7);
+    window.__timelines = window.__timelines || {};
+    window.__timelines["personalize-sua-guia"] = timeline;
+  </script>
+</body>
+</html>

@@ -1,0 +1,82 @@
+{
+ "TUM": [
+  [
+   "tum-a.wav",
+   0
+  ],
+  [
+   "tum-b.wav",
+   0
+  ],
+  [
+   "tum-c.wav",
+   0
+  ]
+ ],
+ "TA": [
+  [
+   "ta-a.wav",
+   0
+  ],
+  [
+   "ta-b.wav",
+   0
+  ],
+  [
+   "ta-c.wav",
+   0
+  ]
+ ],
+ "AGUDO": [
+  [
+   "agogo-agudo.wav",
+   1
+  ],
+  [
+   "agogo-agudo.wav",
+   2
+  ],
+  [
+   "agogo-agudo.wav",
+   3
+  ]
+ ],
+ "GRAVE": [
+  [
+   "agogo-baixo.wav",
+   2.0
+  ],
+  [
+   "agogo-baixo.wav",
+   4.0
+  ]
+ ],
+ "CAXIXI": [
+  [
+   "caxixi.wav",
+   0.04
+  ],
+  [
+   "caxixi.wav",
+   2.02
+  ],
+  [
+   "caxixi.wav",
+   4.04
+  ]
+ ],
+ "PALMA": [
+  [
+   "palma.wav",
+   2.01
+  ],
+  [
+   "palma.wav",
+   3.01
+  ],
+  [
+   "palma.wav",
+   4.01
+  ]
+ ]
+}

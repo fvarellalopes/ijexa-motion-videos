@@ -1,0 +1,17 @@
+@font-face{font-family:Estreita;src:url("./public/estreita.otf")}
+@font-face{font-family:Sans;src:url("./public/sans.otf")}
+.film{background:#160e1c;color:#f8eafa;overflow:hidden}
+.photo{position:absolute;inset:0;overflow:hidden;background:#18101d}
+.photo img{mask-image:linear-gradient(180deg,transparent,#000 7%,#000 88%,transparent)}
+.photo:after{position:absolute;content:"";inset:0;background:linear-gradient(0deg,#160e1c 0%,#160e1c 16%,#160e1c00 52%,#160e1c00 69%,#160e1c70 100%)}
+.photo.tall:after{background:linear-gradient(0deg,#160e1c,#160e1c00 38%,#160e1c00 75%,#160e1c 100%)}
+.hero{position:absolute;top:980px;left:126px;margin:0;font:156px/.75 Estreita,"Arial Narrow",sans-serif;letter-spacing:-.045em;text-shadow:0 3px 24px #160e1c}
+.hero span{font:32px/1 Sans,sans-serif;letter-spacing:.29em;color:#f5caed}
+.portrait{overflow:hidden;background:radial-gradient(ellipse at 59% 41%,#8e5794 0%,#503155 36%,#201226 60%,#160e1c 85%)}
+.light{position:absolute;left:140px;top:150px;width:800px;height:1200px;background:linear-gradient(127deg,#ffc1ef31,#c180b100 47%);border-radius:50%}
+.halo{position:absolute;top:240px;left:195px;width:690px;height:960px;border:2px solid #eab6e158;border-radius:50%}
+.silhouette{position:absolute;width:1050px;height:1050px;object-fit:contain;left:16px;top:107px}
+.portrait .hero{top:1072px}
+.final .silhouette{width:935px;height:935px;left:72px;top:161px}
+.final .halo{top:225px;left:220px;width:640px;height:820px}
+.credit{position:absolute;top:1100px;width:100%;text-align:center;font:34px/1 Sans,sans-serif;letter-spacing:.3em}

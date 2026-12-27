@@ -1,0 +1,318 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Brajá Premium Exu — Contas de Ijexá</title>
+<style>
+  @font-face{font-family:Bodoni;src:url(assets/marca/BodoniModa.ttf);font-weight:400 900;}
+  @font-face{font-family:Bodoni;src:url(assets/marca/BodoniModa-Italic.ttf);font-weight:400 900;font-style:italic;}
+  @font-face{font-family:Manrope;src:url(assets/marca/manrope.ttf);font-weight:200 800;}
+  *{box-sizing:border-box;}
+  html,body{margin:0;width:1080px;height:1920px;overflow:hidden;background:#0d0809;}
+  #palco{position:relative;width:1080px;height:1920px;overflow:hidden;background:#0d0809;
+    --ouro:#d7b970;--ouro-claro:#f0d79b;--vinho:#7b1b22;--vinho-claro:#b42831;
+    --creme:#f7eee0;--escuro:#11090b;--texto:#f8efe2;}
+  h1,h2,p,figure{margin:0;}
+
+  /* ---------- estrutura ---------- */
+  .cena{position:absolute;inset:0;overflow:hidden;opacity:0;color:var(--texto);}
+  .cena.s1{opacity:1;}
+  .cena.clara{color:#261315;}
+  .fundo{position:absolute;inset:0;}
+  .escuro1{background:radial-gradient(ellipse 680px 840px at 50% 24%,#43171d 0%,#1a0c0f 54%,#0b0607 100%);}
+  .escuro2{background:radial-gradient(ellipse 720px 680px at 50% 28%,#3c161d 0%,#160b0e 56%,#0b0607 100%);}
+  .escuro3{background:radial-gradient(ellipse 740px 920px at 50% 14%,#44171e 0%,#160b0e 56%,#090506 100%);}
+  .clara1{background:radial-gradient(ellipse 780px 720px at 48% 22%,#fdf8ef 0%,#f4e8d6 58%,#e7d8c0 100%);}
+  .clara2{background:radial-gradient(ellipse 760px 760px at 52% 24%,#fdf8ee 0%,#f5e9d7 56%,#e6d6bc 100%);}
+
+  .topo{position:absolute;left:72px;right:72px;top:112px;display:flex;justify-content:space-between;align-items:baseline;z-index:8;}
+  .topo .marca{font:700 20px/1 Manrope,sans-serif;letter-spacing:.26em;text-transform:uppercase;opacity:.92;}
+  .topo .cap{font:600 18px/1 Manrope,sans-serif;letter-spacing:.26em;color:var(--ouro);text-transform:uppercase;}
+  .clara .topo .cap{color:#8c472e;}
+  .filete{position:absolute;left:72px;right:72px;top:156px;height:1px;background:linear-gradient(90deg,rgba(215,185,112,.76),rgba(215,185,112,.08));transform-origin:left;z-index:8;}
+  .clara .filete{background:linear-gradient(90deg,rgba(140,71,46,.62),rgba(140,71,46,.08));}
+
+  .olho{font:700 20px/1 Manrope,sans-serif;letter-spacing:.28em;text-transform:uppercase;color:var(--ouro);margin-bottom:14px;}
+  .clara .olho{color:#924a2f;}
+  .mask{display:block;overflow:hidden;padding-bottom:14px;margin-bottom:-14px;}
+  .mask > span{display:block;}
+
+  .painel{position:absolute;overflow:hidden;background:#ffffff;outline:1px solid rgba(215,185,112,.78);outline-offset:8px;box-shadow:0 28px 80px rgba(0,0,0,.44);}
+  .clara .painel{outline-color:rgba(154,108,54,.72);box-shadow:0 22px 58px rgba(56,26,18,.18);}
+  .painel img{display:block;width:100%;height:100%;object-fit:contain;background:#ffffff;}
+  .painel.cover img{object-fit:cover;}
+
+  .num-gigante{position:absolute;right:24px;top:160px;z-index:2;font:500 270px/.82 Bodoni,serif;color:transparent;-webkit-text-stroke:2px rgba(215,185,112,.16);letter-spacing:-.04em;pointer-events:none;}
+
+  /* ---------- S1 · Gancho ---------- */
+  .s1-texto{position:absolute;left:72px;top:178px;z-index:6;width:820px;}
+  .s1 h1{font:500 62px/1.04 Bodoni,serif;font-style:italic;color:var(--ouro-claro);}
+  .s1 h1 .grande{font:500 116px/.96 Bodoni,serif;font-style:normal;letter-spacing:.02em;color:var(--texto);margin-top:2px;}
+  .s1-meta{position:absolute;left:72px;top:410px;z-index:6;display:flex;align-items:center;gap:20px;}
+  .s1-meta .traco{width:84px;height:1px;background:var(--ouro);transform-origin:left;}
+  .s1-meta .tag{font:700 24px/1 Manrope,sans-serif;letter-spacing:.28em;color:var(--ouro-claro);text-transform:uppercase;}
+  .hero{left:176px;top:468px;width:728px;height:970px;z-index:5;}
+  .brilho{position:absolute;left:176px;top:468px;width:728px;height:970px;overflow:hidden;z-index:6;pointer-events:none;}
+  .brilho .luz{position:absolute;top:-35%;left:0;width:56%;height:175%;background:linear-gradient(100deg,transparent,rgba(255,246,222,.56),transparent);transform:rotate(14deg);filter:blur(6px);opacity:0;}
+
+  /* ---------- S2 · 7 Fios Trançados ---------- */
+  .s2-texto{position:absolute;left:72px;top:186px;z-index:6;width:936px;}
+  .s2 h2{font:500 78px/1.02 Bodoni,serif;letter-spacing:-.015em;color:#2b1416;}
+  .s2 h2 em{font-style:italic;color:#8e2a28;}
+  .s2-palco{position:absolute;left:220px;top:404px;width:640px;height:854px;z-index:5;}
+  .s2-palco .camada{position:absolute;inset:0;}
+  .s2-palco .camada img{display:block;width:100%;height:100%;object-fit:contain;background:#ffffff;}
+  .s2-palco .camada.macro img{object-fit:cover;object-position:48% 36%;}
+  .s2-bar{position:absolute;left:72px;right:72px;top:1294px;z-index:6;display:flex;flex-direction:column;align-items:center;gap:20px;}
+  .fios-7{display:flex;align-items:center;gap:14px;}
+  .fios-7 i{display:block;width:13px;height:13px;border-radius:50%;box-shadow:0 2px 8px rgba(40,18,14,.25);}
+  .fios-7 i:nth-child(3n+1){background:#161214;}
+  .fios-7 i:nth-child(3n+2){background:#a91f28;}
+  .fios-7 i:nth-child(3n){background:#c89535;}
+  .cores-row{display:flex;gap:18px;}
+  .cor-pill{display:flex;align-items:center;gap:12px;padding:12px 22px;border-radius:40px;background:rgba(43,20,22,.08);border:1px solid rgba(140,71,46,.32);}
+  .cor-pill b{display:block;width:16px;height:16px;border-radius:50%;border:1px solid rgba(0,0,0,.2);}
+  .cor-pill.p b{background:#121012;}
+  .cor-pill.v b{background:#b4222b;}
+  .cor-pill.d b{background:#cfa042;}
+  .cor-pill span{font:700 22px/1 Manrope,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:#33191b;}
+
+  /* ---------- S3 · Chicote, Howlita e Murano ---------- */
+  .s3-texto{position:absolute;left:72px;top:186px;z-index:6;width:936px;}
+  .s3 h2{font:500 76px/1.02 Bodoni,serif;letter-spacing:-.015em;color:var(--texto);}
+  .s3 h2 em{font-style:italic;color:var(--ouro-claro);}
+  .s3-foto{left:156px;top:404px;width:768px;height:768px;z-index:5;}
+  .s3-cards{position:absolute;left:72px;right:72px;top:1214px;z-index:6;display:grid;grid-template-columns:repeat(3,1fr);gap:18px;}
+  .mat-card{padding:20px 18px;border-radius:14px;background:rgba(28,14,17,.86);border:1px solid rgba(215,185,112,.45);text-align:center;}
+  .mat-card strong{display:block;font:800 23px/1.1 Manrope,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:var(--ouro-claro);}
+  .mat-card span{display:block;margin-top:8px;font:500 20px/1.25 Manrope,sans-serif;color:rgba(248,239,226,.82);}
+
+  /* ---------- S4 · Búzios, Caixão, Punhal e Tridente ---------- */
+  .s4-texto{position:absolute;left:72px;top:186px;z-index:6;width:936px;}
+  .s4 h2{font:500 78px/1.02 Bodoni,serif;letter-spacing:-.015em;color:#2b1416;}
+  .s4 h2 em{font-style:italic;color:#8e2a28;}
+  .s4-beat{position:absolute;left:72px;right:72px;top:418px;height:940px;z-index:5;opacity:0;}
+  .beat-label{text-align:center;font:800 23px/1 Manrope,sans-serif;letter-spacing:.24em;text-transform:uppercase;color:#8c3a25;margin-bottom:24px;}
+  .s4-single{position:relative;margin:0 auto;width:780px;height:760px;overflow:hidden;background:#ffffff;outline:1px solid rgba(154,108,54,.75);outline-offset:8px;box-shadow:0 24px 62px rgba(56,26,18,.2);}
+  .s4-single img{display:block;width:100%;height:100%;object-fit:cover;object-position:50% 50%;}
+  .s4-single.tridente{width:760px;height:740px;}
+  .s4-single.tridente img{object-position:50% 56%;}
+  .s4-dueto{display:grid;grid-template-columns:1fr 1fr;gap:36px;padding:0 12px;}
+  .dueto-col{display:flex;flex-direction:column;align-items:center;}
+  .dueto-box{width:100%;height:680px;overflow:hidden;background:#ffffff;outline:1px solid rgba(154,108,54,.75);outline-offset:6px;box-shadow:0 20px 50px rgba(56,26,18,.18);}
+  .dueto-box img{display:block;width:100%;height:100%;object-fit:cover;}
+  .dueto-col .tag-d{margin-top:24px;font:800 24px/1 Manrope,sans-serif;letter-spacing:.2em;text-transform:uppercase;color:#33191b;padding:10px 22px;border-radius:30px;background:rgba(140,71,46,.12);border:1px solid rgba(140,71,46,.35);}
+  .pontos{position:absolute;left:0;right:0;top:1394px;z-index:6;display:flex;justify-content:center;gap:14px;}
+  .pontos i{width:10px;height:10px;border-radius:50%;background:rgba(140,71,46,.28);}
+
+  /* ---------- S5 · 120 cm · Peça Inteira ---------- */
+  .s5-texto{position:absolute;left:72px;top:186px;z-index:6;width:820px;}
+  .s5 h2{font:500 84px/1.0 Bodoni,serif;letter-spacing:-.015em;color:var(--texto);}
+  .s5 h2 em{font-style:italic;color:var(--ouro-claro);}
+  .s5-stage{left:172px;top:416px;width:736px;height:982px;z-index:5;}
+  .s5-stage .ang{position:absolute;inset:0;}
+  .s5-stage .ang img{display:block;width:100%;height:100%;object-fit:contain;background:#ffffff;}
+  .poeira{position:absolute;inset:0;z-index:7;pointer-events:none;}
+  .particula{position:absolute;border-radius:50%;background:var(--ouro-claro);opacity:0;}
+
+  /* ---------- S6 · CTA TikTok Shop ---------- */
+  .aneis{position:absolute;left:422px;top:228px;width:236px;height:236px;border-radius:50%;border:1px solid rgba(215,185,112,.68);z-index:4;}
+  .marca-final{position:absolute;left:422px;top:228px;width:236px;height:236px;border-radius:50%;z-index:5;
+    box-shadow:0 0 0 2px rgba(215,185,112,.92),0 0 0 14px rgba(215,185,112,.15),0 24px 76px rgba(215,183,112,.2);}
+  .marca-final img{display:block;width:100%;height:100%;object-fit:contain;border-radius:50%;}
+  .s6 .assunto{position:absolute;left:72px;top:514px;width:936px;text-align:center;z-index:6;}
+  .s6 .assunto .kicker{font:700 22px/1 Manrope,sans-serif;letter-spacing:.32em;text-transform:uppercase;color:var(--ouro);}
+  .s6 h2{margin-top:18px;font:500 92px/1.0 Bodoni,serif;color:var(--texto);}
+  .s6 h2 em{font-style:italic;color:var(--ouro-claro);}
+  .s6 .spec{margin-top:24px;font:600 25px/1.2 Manrope,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:rgba(248,239,226,.78);}
+  .pilula{position:absolute;left:165px;top:856px;width:750px;height:110px;z-index:6;display:flex;align-items:center;justify-content:center;gap:16px;
+    border:1px solid rgba(240,215,155,.88);border-radius:58px;background:linear-gradient(180deg,#941f27,#5e1319);box-shadow:0 18px 50px rgba(130,22,28,.42);}
+  .pilula span{font:800 30px/1 Manrope,sans-serif;letter-spacing:.13em;text-transform:uppercase;color:#fff5e4;}
+  .pilula .seta{font-size:30px;color:var(--ouro-claro);}
+  .saudacao{position:absolute;left:72px;top:1004px;width:936px;text-align:center;font:500 54px/1.1 Bodoni,serif;font-style:italic;color:var(--ouro-claro);z-index:6;}
+  .orne{position:absolute;left:186px;top:1104px;width:708px;height:78px;background:url(assets/marca/cartela-ornamentos.png) no-repeat -61px -26px/1536px 1024px;opacity:.62;z-index:5;}
+  .s6 .nota{position:absolute;left:96px;top:1214px;width:888px;text-align:center;font:500 28px/1.44 Manrope,sans-serif;color:rgba(248,239,226,.74);z-index:6;}
+  .s6 .nota strong{display:block;color:rgba(248,239,226,.94);font-weight:700;margin-bottom:4px;}
+
+  /* ---------- camada 3D Three.js ---------- */
+  #cristais3d{position:absolute;inset:0;width:1080px;height:1920px;z-index:11;pointer-events:none;}
+
+  /* ---------- legendas (zona segura TikTok Shop) ---------- */
+  .legendas{position:absolute;left:88px;right:88px;bottom:270px;z-index:20;display:grid;place-items:center;pointer-events:none;}
+  .bloco{grid-area:1/1;max-width:880px;padding:15px 26px 17px;background:rgba(14,8,9,.9);border:1px solid rgba(215,185,112,.56);border-radius:14px;
+    font:700 42px/1.16 Manrope,sans-serif;letter-spacing:-.02em;color:#fdf4e6;text-align:center;box-shadow:0 12px 32px rgba(0,0,0,.38);opacity:0;}
+  .bloco .p{transition:none;}
+
+  /* ---------- acabamento ---------- */
+  .vinheta{position:absolute;inset:0;z-index:14;pointer-events:none;background:radial-gradient(ellipse 760px 1040px at 50% 46%,transparent 54%,rgba(6,3,4,.46) 100%);}
+  .grao{position:absolute;inset:-60px;z-index:15;pointer-events:none;opacity:.09;mix-blend-mode:overlay;background-image:url(assets/marca/grao.png);background-size:320px 320px;}
+  .lamina{position:absolute;top:-160px;bottom:-160px;left:-760px;width:1520px;z-index:18;
+    background:linear-gradient(96deg,#961f28 0%,#3c1015 26%,#0c0607 52%,#2a0e12 78%,#cfa052 100%);
+    border-left:3px solid #ecd092;border-right:3px solid #ecd092;transform:skewX(-10deg);opacity:0;}
+  .fim{position:absolute;inset:0;background:#080405;z-index:22;opacity:0;}
+</style>
+</head>
+<body>
+<main id="palco">
+
+  <!-- ============ S1 · Gancho (0.00 -> 4.35) ============ -->
+  <section class="cena s1" data-start="0" data-dur="4.35">
+    <div class="fundo escuro1"></div>
+    <div class="num-gigante">07</div>
+    <header class="topo"><span class="marca">Contas de Ijexá</span><span class="cap">01 / 06</span></header>
+    <div class="filete"></div>
+    <div class="s1-texto">
+      <p class="olho">Exu · Linha Premium</p>
+      <h1>
+        <span class="mask"><span class="l1">Brajá Premium</span></span>
+        <span class="mask"><span class="grande l2">EXU</span></span>
+      </h1>
+    </div>
+    <div class="s1-meta">
+      <span class="traco"></span>
+      <span class="tag">7 Fios · 120 cm</span>
+    </div>
+    <figure class="painel hero"><img src="assets/uso/03-frente-centro.png" alt="Brajá Premium Exu frente inteira"></figure>
+    <div class="brilho"><i class="luz"></i></div>
+  </section>
+
+  <!-- ============ S2 · 7 Fios Trançados (4.35 -> 11.30) ============ -->
+  <section class="cena s2 clara" data-start="4.35" data-dur="6.95">
+    <div class="fundo clara1"></div>
+    <header class="topo"><span class="marca">Contas de Ijexá</span><span class="cap">02 / 06</span></header>
+    <div class="filete"></div>
+    <div class="s2-texto">
+      <p class="olho">Feito à mão</p>
+      <h2>
+        <span class="mask"><span class="l1">Sete fios</span></span>
+        <span class="mask"><span class="l2"><em>trançados em vidro.</em></span></span>
+      </h2>
+    </div>
+    <div class="painel s2-palco">
+      <div class="camada inteira"><img src="assets/uso/01-angulo-esquerdo.png" alt="Ângulo lateral esquerdo do Brajá Premium Exu"></div>
+      <div class="camada macro"><img src="assets/uso/detalhe-fios-caixao.png" alt="Detalhe dos 7 fios trançados em preto, vermelho e dourado"></div>
+    </div>
+    <div class="s2-bar">
+      <div class="fios-7"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+      <div class="cores-row">
+        <div class="cor-pill p"><b></b><span>Preto</span></div>
+        <div class="cor-pill v"><b></b><span>Vermelho</span></div>
+        <div class="cor-pill d"><b></b><span>Dourado</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ S3 · Chicote, Howlita e Murano (11.30 -> 18.05) ============ -->
+  <section class="cena s3" data-start="11.30" data-dur="6.75">
+    <div class="fundo escuro2"></div>
+    <header class="topo"><span class="marca">Contas de Ijexá</span><span class="cap">03 / 06</span></header>
+    <div class="filete"></div>
+    <div class="s3-texto">
+      <p class="olho">No corpo da peça</p>
+      <h2>
+        <span class="mask"><span class="l1">Cristais,</span></span>
+        <span class="mask"><span class="l2"><em>howlita e Murano.</em></span></span>
+      </h2>
+    </div>
+    <figure class="painel cover s3-foto"><img src="assets/uso/detalhe-chicote-caveiras.png" alt="Chicote de cristais facetados, caveiras de howlita natural e firmas de Murano"></figure>
+    <div class="s3-cards">
+      <div class="mat-card c1"><strong>Chicote</strong><span>Cristais facetados</span></div>
+      <div class="mat-card c2"><strong>Howlita</strong><span>Caveiras naturais</span></div>
+      <div class="mat-card c3"><strong>Murano</strong><span>Firmas artesanais</span></div>
+    </div>
+  </section>
+
+  <!-- ============ S4 · Búzios, Caixão, Punhal e Tridente (18.05 -> 26.20) ============ -->
+  <section class="cena s4 clara" data-start="18.05" data-dur="8.15">
+    <div class="fundo clara2"></div>
+    <header class="topo"><span class="marca">Contas de Ijexá</span><span class="cap">04 / 06</span></header>
+    <div class="filete"></div>
+    <div class="s4-texto">
+      <p class="olho">Na queda da guia</p>
+      <h2>
+        <span class="mask"><span class="l1">Búzios e</span></span>
+        <span class="mask"><span class="l2"><em>pingentes de Exu.</em></span></span>
+      </h2>
+    </div>
+
+    <div class="s4-beat b1">
+      <p class="beat-label">6 Búzios Africanos Naturais</p>
+      <div class="s4-single"><img src="assets/uso/detalhe-buzios-tridente.png" alt="Seis búzios africanos naturais na queda do brajá"></div>
+    </div>
+
+    <div class="s4-beat b2">
+      <p class="beat-label">Pingentes Laterais</p>
+      <div class="s4-dueto">
+        <div class="dueto-col d1">
+          <div class="dueto-box"><img src="assets/uso/detalhe-fios-caixao.png" alt="Pingente lateral de caixão"></div>
+          <span class="tag-d">Caixão</span>
+        </div>
+        <div class="dueto-col d2">
+          <div class="dueto-box"><img src="assets/uso/detalhe-punhal-fios.png" alt="Pingente lateral de punhal"></div>
+          <span class="tag-d">Punhal</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="s4-beat b3">
+      <p class="beat-label">Tridente Dourado · 5 cm</p>
+      <div class="s4-single tridente"><img src="assets/uso/detalhe-tridente-macro.png" alt="Pingente central de tridente dourado de 5 cm"></div>
+    </div>
+
+    <div class="pontos"><i></i><i></i><i></i></div>
+  </section>
+
+  <!-- ============ S5 · 120 cm · Peça Inteira (26.20 -> 30.15) ============ -->
+  <section class="cena s5" data-start="26.20" data-dur="3.95">
+    <div class="fundo escuro1"></div>
+    <div class="num-gigante">120</div>
+    <div class="poeira"></div>
+    <header class="topo"><span class="marca">Contas de Ijexá</span><span class="cap">05 / 06</span></header>
+    <div class="filete"></div>
+    <div class="s5-texto">
+      <p class="olho">120 cm · Acabamento Premium</p>
+      <h2>
+        <span class="mask"><span class="l1">Presença</span></span>
+        <span class="mask"><span class="l2"><em>em cada detalhe.</em></span></span>
+      </h2>
+    </div>
+    <div class="painel s5-stage">
+      <div class="ang a1"><img src="assets/uso/02-frente-alto.png" alt="Brajá Premium Exu inteiro vista frontal"></div>
+      <div class="ang a2"><img src="assets/uso/04-angulo-direito.png" alt="Brajá Premium Exu inteiro ângulo direito"></div>
+    </div>
+  </section>
+
+  <!-- ============ S6 · Fechamento TikTok Shop (30.15 -> 37.00) ============ -->
+  <section class="cena s6" data-start="30.15" data-dur="6.85">
+    <div class="fundo escuro3"></div>
+    <header class="topo"><span class="marca">Contas de Ijexá</span><span class="cap">06 / 06</span></header>
+    <div class="filete"></div>
+    <div class="aneis"></div>
+    <figure class="marca-final"><img src="assets/marca/logo.png" alt="Logo Contas de Ijexá"></figure>
+    <div class="assunto">
+      <p class="kicker">Contas de Ijexá · Linha Premium</p>
+      <h2><span class="mask"><span class="l1">Brajá Premium</span></span><span class="mask"><span class="l2"><em>Exu</em></span></span></h2>
+      <p class="spec">7 Fios Trançados · 120 cm · Artesanal</p>
+    </div>
+    <div class="pilula"><span>Disponível no TikTok Shop</span><span class="seta">↗</span></div>
+    <p class="saudacao">Laroyê Exu!</p>
+    <div class="orne"></div>
+    <p class="nota"><strong>Entregue sem cruzamento ou consagração.</strong>Respeitando os fundamentos de cada casa religiosa.</p>
+  </section>
+
+  <canvas id="cristais3d" width="1080" height="1920"></canvas>
+  <div class="legendas"><div class="bloco" id="bloco"></div></div>
+  <div class="vinheta"></div>
+  <div class="grao"></div>
+  <div class="lamina"></div>
+  <div class="fim"></div>
+</main>
+
+<script src="assets/marca/gsap.min.js"></script>
+<script src="assets/marca/three.min.js"></script>
+<script src="assets/marca/cortes-browser.js"></script>
+<script src="crystals3d.js"></script>
+<script src="legendas.js"></script>
+<script src="anim.js"></script>
+</body>
+</html>

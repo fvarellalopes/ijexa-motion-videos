@@ -1,0 +1,5 @@
+Use your built-in sound generation tool (the sound.generate_audio app). Do NOT synthesize audio with code or use any API key. I need clean one-shot drum samples to sequence by hand, so every hit must be ISOLATED: close microphone, dry small wooden room, no other instrument, no groove, no roll, no music, no voice. Exactly one hit at the start of each second, then natural decay and silence until the next one. Same player, same drum, small natural differences between hits.
+1. le-aberto.wav, 6 s, 6 hits: a small high atabaque (le), open tone with fingers near the rim, bright pitch.
+2. le-tapa.wav, 6 s, 6 hits: the same small atabaque, sharp bare-hand slap.
+3. abafado.wav, 6 s, 6 hits: very soft muted fingertip touch on an atabaque skin, quiet ghost note.
+Download each file with curl from the URL that get_audio_result returns and save it in the current directory with the exact name. Create no other files. Check with ffmpeg silencedetect that the hits are separated; if a file is a groove instead of isolated hits, regenerate that one once and overwrite it. Report names and the number of hits only.

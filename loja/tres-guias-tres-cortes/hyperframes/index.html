@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="pt-BR">
+<meta charset="utf-8">
+<title>Maria Navalha | Contas de Ijexá</title>
+<link rel="stylesheet" href="estilo.css">
+<script src="assets/gsap.min.js"></script>
+<main id="navalha" data-composition-id="navalha" data-width="1080" data-height="1920" data-duration="10.8" data-fps="30">
+  <section id="abertura" class="clip" data-start="0" data-duration="1.85" data-track-index="0" data-layout-allow-overflow>
+    <img class="macro abertura-foto" src="assets/navalha-close.jpg" alt="Rosa vermelha e pingentes da guia">
+    <div class="sombra"></div>
+    <h1 class="abertura-titulo" data-beat="0.45" data-layout-allow-overlap>Maria <i>Navalha</i></h1>
+  </section>
+  <section id="retratro" class="clip papel" data-start="1.85" data-duration="3.13" data-track-index="0" data-layout-allow-overflow>
+    <div class="arco"></div>
+    <div class="produto"><img src="assets/navalha-recorte.png" alt="Guia Maria Navalha inteira no manequim"></div>
+    <p class="marca" data-beat="2.6">CONTAS DE IJEXÁ</p>
+    <p class="retrato-titulo" data-layout-allow-overlap>Maria<br><i>Navalha</i></p>
+  </section>
+  <section id="detalhe" class="clip" data-start="4.98" data-duration="3.04" data-track-index="0" data-layout-allow-overflow>
+    <img class="macro detalhe-foto" src="assets/navalha-close.jpg" alt="Detalhe das cartas, do chapéu e da rosa">
+    <div class="sombra"></div>
+    <p class="detalhe-titulo" data-beat="6.1" data-layout-allow-overlap>De <i>perto.</i></p>
+  </section>
+  <section id="fecho" class="clip papel fim" data-start="8.02" data-duration="2.78" data-track-index="0" data-layout-allow-overflow>
+    <div class="arco"></div>
+    <div class="produto"><img src="assets/navalha-recorte.png" alt="Guia inteira no manequim"></div>
+    <p class="marca" data-beat="9.15">CONTAS DE IJEXÁ</p>
+    <p class="fecho-titulo" data-layout-allow-overlap>Maria <i>Navalha</i></p>
+  </section>
+  <audio id="trilha" class="clip" data-start="0" data-duration="10.8" data-track-index="1" src="assets/navalha.wav"></audio>
+</main>
+<script>
+  const timeline = gsap.timeline({paused: true});
+  timeline.fromTo(".abertura-foto", {scale: 1.02, x: -30}, {scale: 1.13, x: -85, duration: 1.85, ease: "power1.in"}, 0);
+  timeline.fromTo("#retratro .produto", {scale: 1.12, y: 54}, {scale: 1, y: 0, duration: 1.15, ease: "power4.out"}, 1.85);
+  timeline.fromTo("#retratro .arco", {scale: 0.91}, {scale: 1, duration: 1.55, ease: "power3.out"}, 1.85);
+  timeline.fromTo(".detalhe-foto", {scale: 1.03, x: -25, y: -8}, {scale: 1.14, x: -85, y: -96, duration: 3.04, ease: "sine.inOut"}, 4.98);
+  timeline.fromTo(".detalhe-titulo", {clipPath: "inset(100% 0 0 0)"}, {clipPath: "inset(0% 0 0 0)", duration: 0.56, ease: "power3.out"}, 5.22);
+  timeline.fromTo("#fecho .produto", {scale: 1.10, y: 30}, {scale: 1, y: 0, duration: 1.1, ease: "expo.out"}, 8.02);
+  window.__timelines = {navalha: timeline};
+</script>
+</html>

@@ -1,0 +1,622 @@
+{
+"capa-a": {
+"falas": {
+"capa1": [
+0.0,
+3.38
+],
+"capa2": [
+3.905,
+7.515
+],
+"capa3": [
+8.155,
+11.965
+],
+"capa4": [
+12.51,
+15.58
+],
+"capa5": [
+16.225,
+17.905
+],
+"capa6": [
+18.37,
+20.18
+]
+},
+"texto": "essa guia tem tres cartolas voce acha todas a primeira e facil prateada com o tridente vermelho as outras duas sao de murano pretas com a faixa branca cristais de 10 milimetros preto e vermelho guia de eixo capapreta que era sua chama no whatsapp",
+"igual": 0.88,
+"nota": -23.4
+},
+"capa-b": {
+"falas": {
+"capa1": [
+0.0,
+3.42
+],
+"capa2": [
+4.03,
+7.51
+],
+"capa3": [
+8.155,
+12.045
+],
+"capa4": [
+12.625,
+15.695
+],
+"capa5": [
+16.26,
+17.89
+],
+"capa6": [
+18.38,
+20.17
+]
+},
+"texto": "essa guia tem tres cartolas voce acha todas a primeira e facil prateada com o tridente vermelho as outras duas sao de murano pretas com a faixa branca cristais de 10 milimetros preto e vermelho guia de echu capa preta que era sua chama no whatsapp",
+"igual": 0.91,
+"nota": -21.2
+},
+"capa-loja-a": {
+"falas": {
+"capa1": [
+0.0,
+3.29
+],
+"capa2": [
+3.855,
+7.415
+],
+"capa3": [
+8.035,
+11.785
+],
+"capa4": [
+12.345,
+15.445
+],
+"capa5": [
+16.065,
+17.635
+],
+"capaL": [
+18.155,
+20.295
+]
+},
+"texto": "essa guia tem tres cartolas voce acha todas a primeira e facil prateada com o tridente vermelho as outras duas sao de murano pretas com a faixa branca cristais de 10 milimetros preto e vermelho guia de chucapa preta que era sua toca no link aqui embaixo",
+"igual": 0.91,
+"nota": -22.9
+},
+"capa-loja-b": {
+"falas": {
+"capa1": [
+0.02,
+3.25
+],
+"capa2": [
+3.84,
+7.55
+],
+"capa3": [
+8.215,
+11.935
+],
+"capa4": [
+12.54,
+15.65
+],
+"capa5": [
+16.24,
+17.87
+],
+"capaL": [
+18.36,
+20.58
+]
+},
+"texto": "essa guia tem tres cartolas voce acha todas a primeira e facil prateada com o tridente vermelho as outras duas sao de murano pretas com a faixa branca cristais de 10 milimetros preto e vermelho guia de echu capa preta quera sua toca no link aqui embaixo",
+"igual": 0.93,
+"nota": -21.8
+},
+"cav-a": {
+"falas": {
+"cav1": [
+0.0,
+1.62
+],
+"cav2": [
+2.41,
+4.54
+],
+"cav3": [
+5.01,
+7.27
+],
+"cav4": [
+8.02,
+12.09
+],
+"cav5": [
+12.495,
+13.855
+],
+"cav6": [
+14.2,
+15.93
+]
+},
+"texto": "quantas caveras tem nessa guia seis pequenas perto do tridente e mais duas grandes no meio do fio oito caveras de haulita entre cristais de 10 milimetros guia de eschucavera gostou chama no whatsapp",
+"igual": 0.84,
+"nota": -23.3
+},
+"cav-b": {
+"falas": {
+"cav1": [
+0.01,
+1.6
+],
+"cav2": [
+2.21,
+4.32
+],
+"cav3": [
+4.81,
+6.93
+],
+"cav4": [
+7.56,
+11.62
+],
+"cav5": [
+11.99,
+13.34
+],
+"cav6": [
+13.73,
+15.44
+]
+},
+"texto": "quantas caveras tem nessa guia seis pequenas perto do tridente e mais duas grandes no meio do fio oito caveras de haulita entre cristais de 10 milimetros guia de echucavera gostou chama no whatsapp",
+"igual": 0.84,
+"nota": -23.6
+},
+"cav-loja-a": {
+"falas": {
+"cav1": [
+0.01,
+1.61
+],
+"cav2": [
+2.415,
+4.625
+],
+"cav3": [
+5.14,
+7.36
+],
+"cav4": [
+8.11,
+12.24
+],
+"cav5": [
+12.705,
+14.065
+],
+"cavL": [
+14.405,
+16.575
+]
+},
+"texto": "quantas caveras tem nessa guia seis pequenas perto do tridente e mais duas grandes no meio do fio oito caveras de raulita entre cristais de 10 milimetros guia de eschucavera gostou toca no link aqui embaixo",
+"igual": 0.85,
+"nota": -23.7
+},
+"cav-loja-b": {
+"falas": {
+"cav1": [
+0.01,
+1.73
+],
+"cav2": [
+2.475,
+4.655
+],
+"cav3": [
+5.1,
+7.39
+],
+"cav4": [
+8.075,
+12.195
+],
+"cav5": [
+12.595,
+14.045
+],
+"cavL": [
+14.41,
+16.52
+]
+},
+"texto": "quantas caveras tem nessa guia seis pequenas perto do tridente e mais duas grandes no meio do fio oito caveras de haulita entre cristais de 10 milimetros guia de echucavera gostou toca no link aqui embaixo",
+"igual": 0.85,
+"nota": -23.8
+},
+"tir-a": {
+"falas": {
+"tir1": [
+0.0,
+1.48
+],
+"tir2": [
+1.93,
+5.22
+],
+"tir3": [
+5.71,
+9.73
+],
+"tir4": [
+10.175,
+12.325
+],
+"tir5": [
+12.87,
+14.29
+],
+"tir6": [
+14.76,
+16.61
+]
+},
+"texto": "olha esse vermelho na luz sao cristais facetados de 10 milimetros no meio do fio dois caixoes de murano com a cruz vermelha e na ponta o tridente dourado guia de eixo tiriri que era sua chamando whatsapp",
+"igual": 0.86,
+"nota": -21.0
+},
+"tir-b": {
+"falas": {
+"tir1": [
+0.0,
+1.48
+],
+"tir2": [
+1.965,
+5.225
+],
+"tir3": [
+5.75,
+9.78
+],
+"tir4": [
+10.3,
+12.42
+],
+"tir5": [
+13.09,
+14.38
+],
+"tir6": [
+14.905,
+16.675
+]
+},
+"texto": "olha esse vermelho na luz sao cristais facetados de 10 milimetros no meio do fio dois caixoes de murano com a cruz vermelha e na ponta o tridente dourado guia de echu tiriri que era sua chama no whatsapp",
+"igual": 0.9,
+"nota": -21.4
+},
+"tir-loja-a": {
+"falas": {
+"tir1": [
+0.0,
+1.45
+],
+"tir2": [
+1.915,
+5.155
+],
+"tir3": [
+5.7,
+9.68
+],
+"tir4": [
+10.18,
+12.28
+],
+"tir5": [
+12.905,
+14.325
+],
+"tirL": [
+14.81,
+17.1
+]
+},
+"texto": "olha esse vermelho na luz sao cristais facetados de 10 milimetros no meio do fio dois caixoes de murano com a cruz vermelha e na ponta o tridente dourado guia de eschuteiriri que era sua toca no link aqui embaixo",
+"igual": 0.89,
+"nota": -20.9
+},
+"tir-loja-b": {
+"falas": {
+"tir1": [
+0.0,
+1.46
+],
+"tir2": [
+1.945,
+5.225
+],
+"tir3": [
+5.745,
+9.745
+],
+"tir4": [
+10.3,
+12.39
+],
+"tir5": [
+13.04,
+14.44
+],
+"tirL": [
+14.95,
+17.22
+]
+},
+"texto": "olha esse vermelho na luz sao cristais facetados de 10 milimetros no meio do fio dois caixoes de murano com a cruz vermelha e na ponta o tridente dourado guia de eschuteiri que era sua toca no link aqui embaixo",
+"igual": 0.89,
+"nota": -22.2
+},
+"tran-a": {
+"falas": {
+"tran1": [
+0.0,
+2.68
+],
+"tran2": [
+3.21,
+7.08
+],
+"tran3": [
+7.705,
+12.335
+],
+"tran4": [
+12.775,
+15.105
+],
+"tran5": [
+15.65,
+17.35
+],
+"tran6": [
+17.92,
+19.84
+]
+},
+"texto": "olha bem pra essa guia viu as caveras sao duas pretas escondidas no meio dos cristais preto vermelho e prateado cristais de 10 milimetros e na ponta o tridente prateado guia de echutranca rua que e uma dessas chamando whatsapp",
+"igual": 0.84,
+"nota": -21.8
+},
+"tran-b": {
+"falas": {
+"tran1": [
+0.0,
+2.54
+],
+"tran2": [
+3.05,
+6.7
+],
+"tran3": [
+7.35,
+11.77
+],
+"tran4": [
+12.16,
+14.43
+],
+"tran5": [
+15.035,
+16.755
+],
+"tran6": [
+17.235,
+19.205
+]
+},
+"texto": "olha bem pra essa guia viu as caveras sao duas pretas escondidas no meio dos cristais preto vermelho e prateado cristais de 10 milimetros e na ponta o tridente prateado guia de echutranca rua que era uma dessas chama no whatsapp",
+"igual": 0.88,
+"nota": -21.9
+},
+"tran-loja-a": {
+"falas": {
+"tran1": [
+0.0,
+2.67
+],
+"tran2": [
+3.18,
+7.11
+],
+"tran3": [
+7.715,
+12.195
+],
+"tran4": [
+12.6,
+14.88
+],
+"tran5": [
+15.465,
+17.115
+],
+"tranL": [
+17.66,
+20.06
+]
+},
+"texto": "olha bem pra essa guia viu as caveras sao duas pretas escondidas no meio dos cristais preto vermelho e prateado cristais de 10 milimetros e na ponta o tridente prateado guia de eixo tranca rua que era uma dessas toca no link aqui embaixo",
+"igual": 0.9,
+"nota": -22.8
+},
+"tran-loja-b": {
+"falas": {
+"tran1": [
+0.0,
+2.57
+],
+"tran2": [
+3.04,
+6.9
+],
+"tran3": [
+7.545,
+12.095
+],
+"tran4": [
+12.62,
+14.89
+],
+"tran5": [
+15.515,
+17.205
+],
+"tranL": [
+17.77,
+20.2
+]
+},
+"texto": "olha bem pra essa guia viu as caveras sao duas pretas escondidas no meio dos cristais preto vermelho e prateado cristais de 10 milimetros e na ponta o tridente prateado guia de eixo trancarrua que era uma dessas toca no link aqui embaixo",
+"igual": 0.86,
+"nota": -22.5
+},
+"cig-a": {
+"falas": {
+"cig1": [
+0.01,
+1.69
+],
+"cig2": [
+2.18,
+4.9
+],
+"cig3": [
+5.465,
+9.365
+],
+"cig4": [
+9.85,
+11.91
+],
+"cig5": [
+12.43,
+16.28
+],
+"cig6": [
+16.725,
+18.535
+]
+},
+"texto": "olha o que vem pendurado nessa guia o tridente a pombajira e a rosa missangas vermelhas e pretas com cristais facetados no meio e embaixo a firma dourada guia de pombajira se gana feita a mao sob encomenda que era sua chama no whatsapp",
+"igual": 0.85,
+"nota": -21.3
+},
+"cig-b": {
+"falas": {
+"cig1": [
+0.0,
+1.74
+],
+"cig2": [
+2.23,
+4.94
+],
+"cig3": [
+5.625,
+9.725
+],
+"cig4": [
+10.24,
+12.28
+],
+"cig5": [
+12.87,
+16.77
+],
+"cig6": [
+17.28,
+19.09
+]
+},
+"texto": "olha o que vem pendurado nessa guia o tridente a pombagira e a rosa missangas vermelhas e pretas com cristais facetados no meio e embaixo a firma dourada guia de pombagira se gana feita a mao sob encomenda quera sua chama no whatsapp",
+"igual": 0.91,
+"nota": -22.3
+},
+"cig-loja-a": {
+"falas": {
+"cig1": [
+0.0,
+1.74
+],
+"cig2": [
+2.33,
+5.14
+],
+"cig3": [
+5.75,
+9.8
+],
+"cig4": [
+10.43,
+12.49
+],
+"cig5": [
+13.075,
+17.005
+],
+"cigL": [
+17.51,
+19.76
+]
+},
+"texto": "olha o que vem pendurado nessa guia o tridente a pombajira e a rosa me sangas vermelhas e pretas com cristais facetados no meio e embaixo a firma dourada guia de pombajira se gana feita a mao sob encomenda quera sua toca no link aqui embaixo",
+"igual": 0.86,
+"nota": -22.7
+},
+"cig-loja-b": {
+"falas": {
+"cig1": [
+0.0,
+1.76
+],
+"cig2": [
+2.325,
+5.235
+],
+"cig3": [
+5.82,
+9.87
+],
+"cig4": [
+10.42,
+12.54
+],
+"cig5": [
+13.16,
+17.11
+],
+"cigL": [
+17.595,
+19.875
+]
+},
+"texto": "olha o que vem pendurado nessa guia o tridente a pombajira e a rosa missangas vermelhas e pretas com cristais facetados no meio e embaixo a firma dourada guia de pombajira se gana feita a mao sob encomenda quera sua toca no link aqui embaixo",
+"igual": 0.87,
+"nota": -22.0
+}
+}

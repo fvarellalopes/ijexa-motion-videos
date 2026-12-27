@@ -1,0 +1,60 @@
+@font-face { font-family: Narrow; src: url("assets/estreita.otf"); }
+@font-face { font-family: Roman; src: url("assets/italico.otf"); font-style: italic; }
+@font-face { font-family: Sans; src: url("assets/sans.otf"); }
+* { box-sizing: border-box; }
+body { margin: 0; background: #220c18; }
+main { position: relative; width: 1080px; height: 1920px; overflow: hidden; }
+.cena { position: absolute; inset: 0; overflow: hidden; background: var(--base); }
+.escuro { --base: #240d1c; --glow: #66243a; --type: #ffe6b9; --trim: #e69d64; }
+.vinho  { --base: #4c1025; --glow: #992341; --type: #ffedc9; --trim: #f5ba85; }
+.creme  { --base: #e5bd8d; --glow: #fff0cf; --type: #501225; --trim: #841932; }
+.fundo {
+  position: absolute; inset: 0;
+  background: radial-gradient(ellipse at 68% 38%, var(--glow), transparent 68%),
+              linear-gradient(149deg, transparent 48%, #1c071826 48.1%, transparent 53%);
+}
+.orbita {
+  position: absolute; left: 128px; top: 236px; width: 810px; height: 1150px;
+  border: 2px solid var(--trim); border-radius: 50%; opacity: .42;
+  box-shadow: 0 0 0 17px #f0bc8121, 0 0 0 38px #f0bc8110;
+}
+.janela {
+  position: absolute; top: 369px; left: 132px; width: 796px; height: 796px;
+  overflow: hidden; border-radius: 50% 50% 8px 8px / 39% 39% 8px 8px;
+  isolation: isolate; box-shadow: 0 28px 86px #19091968;
+}
+.movimento { position: absolute; inset: 0; }
+.janela img {
+  position: absolute; width: calc(var(--zoom) * 100%);
+  left: var(--x); top: var(--y); display: block;
+}
+.titulo {
+  position: absolute; left: 116px; top: 209px; width: 800px;
+  overflow: hidden; color: var(--type); font: 136px/.86 Narrow, sans-serif;
+  letter-spacing: -.058em; padding: 15px 22px 20px 0;
+}
+.titulo span { display: inline-block; }
+#gancho .titulo { top: 181px; font-size: 146px; text-shadow: 0 5px 30px #330d23; }
+#gancho .janela { top: 415px; }
+#entidade .titulo { font: italic 118px/.92 Roman, serif; }
+#entidade .janela { top: 407px; left: 248px; width: 682px; height: 682px; border-radius: 50%; }
+#lamina .janela { clip-path: polygon(0 8%, 100% 0, 100% 92%, 0 100%); border-radius: 0; }
+#chapeu .janela { border-radius: 50%; width: 744px; height: 744px; left: 155px; top: 392px; }
+#rosa .titulo { font-family: Roman, serif; font-style: italic; }
+#rosa .janela { border-radius: 12px; clip-path: polygon(0 0, 100% 9%, 100% 100%, 0 91%); }
+#cores .janela { border-radius: 7px; }
+#revelacao .titulo { font-size: 116px; }
+#revelacao .janela { top: 391px; left: 128px; width: 822px; height: 822px; border-radius: 0; box-shadow: none; }
+.corte {
+  position: absolute; z-index: 4; inset: 0; background: #f3c389;
+  transform-origin: left center; pointer-events: none;
+}
+.legendas { position: absolute; inset: 0; z-index: 8; pointer-events: none; }
+.legenda {
+  position: absolute; top: 1193px; left: 115px; width: 806px; min-height: 99px;
+  padding: 12px 30px; margin: 0;
+  display: flex; justify-content: center; align-items: center;
+  font: 42px/1.12 Sans, sans-serif; text-wrap: pretty; text-align: center;
+  color: #fff0d2; background: #2b101fee; border-radius: 8px;
+  box-shadow: inset 0 2px 0 #ddb17e80;
+}

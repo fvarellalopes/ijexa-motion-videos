@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Pombagira em três composições</title>
+<link rel="stylesheet" href="estilo.css">
+<script src="assets/gsap.min.js"></script>
+</head>
+<body>
+<main id="ijexa" data-composition-id="ijexa" data-start="0" data-duration="24.9" data-width="1080" data-height="1920" data-fps="30">
+<section class="clip shot" id="foto-01" data-start="0.000" data-duration="3.450" data-track-index="0">
+  <header class="title"><p class="line">Brajá Premium</p><h1 class="name">Pombagira</h1></header>
+  <div class="picture detail" style="--backdrop:#211a16">
+    <img src="assets/foto-01.jpg" alt="Brajá Premium de Pombagira">
+  </div>
+  <div class="lower"></div>
+</section>
+<section class="clip shot" id="foto-02" data-start="3.450" data-duration="3.450" data-track-index="0">
+  <header class="title"><p class="line">Brajá Premium</p><h1 class="name">Pombagira</h1></header>
+  <div class="picture whole" style="--backdrop:#211a16">
+    <img src="assets/foto-02.jpg" alt="Brajá Premium de Pombagira">
+  </div>
+  <div class="lower"></div>
+</section>
+<section class="clip shot" id="foto-03" data-start="6.900" data-duration="3.310" data-track-index="0">
+  <header class="title"><p class="line">Brajá Luxo</p><h1 class="name">Pombagira</h1></header>
+  <div class="picture detail" style="--backdrop:#211a16">
+    <img src="assets/foto-03.jpg" alt="Brajá Luxo de Pombagira">
+  </div>
+  <div class="lower"></div>
+</section>
+<section class="clip shot" id="foto-04" data-start="10.210" data-duration="3.590" data-track-index="0">
+  <header class="title"><p class="line">Brajá Luxo</p><h1 class="name">Pombagira</h1></header>
+  <div class="picture whole" style="--backdrop:#211a16">
+    <img src="assets/foto-04.jpg" alt="Brajá Luxo de Pombagira">
+  </div>
+  <div class="lower"></div>
+</section>
+<section class="clip shot" id="foto-05" data-start="13.800" data-duration="3.450" data-track-index="0">
+  <header class="title"><p class="line">Guia Luxo</p><h1 class="name">Pombagira</h1></header>
+  <div class="picture detail" style="--backdrop:#211a16">
+    <img src="assets/foto-05.jpg" alt="Guia Luxo Pombagira">
+  </div>
+  <div class="lower"></div>
+</section>
+<section class="clip shot" id="foto-06" data-start="17.250" data-duration="3.450" data-track-index="0">
+  <header class="title"><p class="line">Guia Luxo</p><h1 class="name">Pombagira</h1></header>
+  <div class="picture whole" style="--backdrop:#fdfdfc">
+    <img src="assets/foto-06.jpg" alt="Guia Luxo Pombagira">
+  </div>
+  <div class="lower"></div>
+</section>
+<section class="clip end" id="encerramento" data-start="20.700" data-duration="4.200" data-track-index="0">
+  <img class="seal" src="assets/logo.png" alt="Contas de Ijexá">
+  <div class="end-copy">
+    <h2 class="action">Fale no WhatsApp</h2>
+    <p class="destination">(46) 92000-2084</p>
+  </div>
+  <div class="lower"></div>
+</section>
+<p class="clip caption" id="legenda-01" data-start="0.280" data-duration="1.665" data-track-index="2">O Brajá Premium de Pombagira</p>
+<p class="clip caption" id="legenda-02" data-start="1.945" data-duration="2.409" data-track-index="2">combina vermelho, preto e<br>dourado.</p>
+<p class="clip caption" id="legenda-03" data-start="7.180" data-duration="3.498" data-track-index="2">No Brajá Luxo, veja as rosas e o<br>metal trabalhado.</p>
+<p class="clip caption" id="legenda-04" data-start="14.080" data-duration="3.071" data-track-index="2">Na Guia Luxo, repare nas coroas e<br>no tridente.</p>
+<p class="clip caption" id="legenda-05" data-start="21.040" data-duration="2.773" data-track-index="2">Fale com a Contas de Ijexá pelo<br>WhatsApp.</p>
+<audio class="clip" id="locucao" data-start="0.000" data-duration="24.900" data-track-index="1" src="assets/locucao.wav" data-volume="1"></audio>
+</main>
+<script>
+window.__timelines = window.__timelines || {};
+const tl = gsap.timeline({paused:true});
+tl.fromTo("#foto-01 img", {scale:1.018}, {scale:1.064, duration:3.45, ease:"sine.out"}, 0.0);
+tl.fromTo("#foto-02 img", {scale:0.997}, {scale:1.012, duration:3.45, ease:"sine.out"}, 3.45);
+tl.fromTo("#foto-03 img", {scale:1.018}, {scale:1.064, duration:3.31, ease:"sine.out"}, 6.9);
+tl.fromTo("#foto-04 img", {scale:0.997}, {scale:1.012, duration:3.59, ease:"sine.out"}, 10.21);
+tl.fromTo("#foto-05 img", {scale:1.018}, {scale:1.064, duration:3.45, ease:"sine.out"}, 13.8);
+tl.fromTo("#foto-06 img", {scale:0.997}, {scale:1.012, duration:3.45, ease:"sine.out"}, 17.25);
+tl.to({}, {duration:4.2}, 20.7);
+window.__timelines.ijexa = tl;
+</script>
+</body>
+</html>

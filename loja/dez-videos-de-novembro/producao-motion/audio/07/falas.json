@@ -1,0 +1,70 @@
+[
+  {
+    "text": "Na Guia Premium Maria Navalha, repare nas rosas e nos dados.",
+    "file": "01.wav",
+    "duration": 3.7333333333333334,
+    "cues": [
+      {
+        "at": 0,
+        "end": 3.7333333333333334,
+        "lines": [
+          "Na Guia Premium Maria Navalha,",
+          "repare nas rosas e nos dados."
+        ]
+      }
+    ]
+  },
+  {
+    "text": "Na Guia Premium Maria Padilha, leque e tridente aparecem entre os pingentes.",
+    "file": "02.wav",
+    "duration": 4.864,
+    "cues": [
+      {
+        "at": 0,
+        "end": 2.2570000000000006,
+        "lines": [
+          "Na Guia Premium Maria Padilha,",
+          "leque e"
+        ]
+      },
+      {
+        "at": 2.2570000000000006,
+        "end": 4.864,
+        "lines": [
+          "tridente aparecem entre os",
+          "pingentes."
+        ]
+      }
+    ]
+  },
+  {
+    "text": "Na Guia Luxo Maria Mulambo, o roxo se destaca sobre o preto.",
+    "file": "03.wav",
+    "duration": 3.712,
+    "cues": [
+      {
+        "at": 0,
+        "end": 3.712,
+        "lines": [
+          "Na Guia Luxo Maria Mulambo, o",
+          "roxo se destaca sobre o preto."
+        ]
+      }
+    ]
+  },
+  {
+    "text": "Fale com a Contas de Ijexá pelo WhatsApp.",
+    "file": "04.wav",
+    "duration": 2.6026666666666665,
+    "cues": [
+      {
+        "at": 0,
+        "end": 2.6026666666666665,
+        "lines": [
+          "Fale com a Contas de Ijexá pelo",
+          "WhatsApp."
+        ]
+      }
+    ]
+  }
+]

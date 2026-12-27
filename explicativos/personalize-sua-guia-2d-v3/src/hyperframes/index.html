@@ -1,0 +1,235 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <title>Personalize sua guia | Contas de Ijexá</title>
+  <link rel="stylesheet" href="estilo.css">
+  <script src="vendor/gsap.min.js"></script>
+</head>
+<body>
+  <main id="reel" data-composition-id="personalize-sua-guia" data-width="1080"
+    data-height="1920" data-fps="30" data-start="0" data-duration="23.6">
+
+    <section id="pergunta" class="clip cena" data-start="0" data-duration="3"
+      data-track-index="0" data-track-kind="graphics">
+      <div class="palco p1 com-fade" data-layout-allow-overflow>
+        <img src="assets/generated/recortes/elemento-pingente-rosa.png" alt="Pingente de rosa amarela da Guia Luxo Oxum" style="height: 760px">
+      </div>
+      <h1 class="gancho" data-layout-allow-safe-zone>Quer personalizar<br><em>uma guia?</em></h1>
+    </section>
+
+    <section id="entidade" class="clip cena" data-start="3" data-duration="2.8"
+      data-track-index="0" data-track-kind="graphics">
+      <div class="palco p2 com-fade" data-layout-allow-overflow>
+        <img src="assets/generated/recortes/elemento-pingente-sereia.png" alt="Pingente de sereia da Guia Premium Maria Navalha" style="height: 880px">
+      </div>
+      <h2 class="gancho" data-layout-allow-safe-zone>Sua entidade precisa<br><em>de uma guia?</em></h2>
+    </section>
+
+    <section id="montagem" class="clip cena" data-start="5.8" data-duration="7.4"
+      data-track-index="0" data-track-kind="graphics">
+      <div id="fio" data-layout-allow-overflow></div>
+      <div id="pendentes">
+        <img id="p-tridente" src="assets/generated/recortes/elemento-firma-tranca-ruas.png" alt="Pingente de tridente" style="height: 268px">
+        <img id="p-rosa" src="assets/generated/recortes/elemento-pingente-rosa.png" alt="Pingente de rosa amarela" style="height: 214px">
+        <img id="p-sereia" src="assets/generated/recortes/elemento-pingente-sereia.png" alt="Pingente de sereia" style="height: 268px">
+        <img id="p-buzio" src="assets/generated/recortes/elemento-buzio.png" alt="Pingente de búzio" style="height: 280px">
+      </div>
+      <p class="passo" data-layout-allow-safe-zone><span id="cap-conta">conta por conta</span><span id="cap-cor">as cores</span><span id="cap-pingente">pingente por pingente</span><span id="cap-monte">monte a sua</span></p>
+    </section>
+
+    <section id="peca-1" class="clip cena" data-start="13.2" data-duration="3.2"
+      data-track-index="0" data-track-kind="graphics">
+      <div class="palco palco4" data-layout-allow-overflow>
+        <img src="assets/generated/recortes/oxum-inteira.png" alt="Guia Luxo Oxum inteira">
+      </div>
+      <p class="modelo" data-layout-allow-safe-zone>Guia Luxo</p>
+      <h2 class="legenda" data-layout-allow-safe-zone>Montada à mão.</h2>
+    </section>
+
+    <section id="peca-2" class="clip cena" data-start="16.4" data-duration="3.2"
+      data-track-index="0" data-track-kind="graphics">
+      <div class="palco palco4" data-layout-allow-overflow>
+        <img src="assets/generated/recortes/navalha-inteira.png" alt="Guia Premium Maria Navalha inteira">
+      </div>
+      <p class="modelo" data-layout-allow-safe-zone>Guia Premium</p>
+      <h2 class="legenda" data-layout-allow-safe-zone>Montada à mão.</h2>
+    </section>
+
+    <section id="final" class="clip cena" data-start="19.6" data-duration="4"
+      data-track-index="0" data-track-kind="graphics">
+      <div class="marca">
+        <img class="logo" src="assets/imported/ijexa/logo-contas-de-ijexa.png" alt="Contas de Ijexá">
+        <h2 data-layout-allow-safe-zone>Personalize<br><em>a sua guia.</em></h2>
+        <p class="endereco" data-layout-allow-safe-zone>personalizar.contasdeijexa.com.br</p>
+      </div>
+    </section>
+
+    <audio id="trilha" class="clip" src="assets/generated/trilha-v4.m4a" data-start="0"
+      data-duration="23.6" data-track-index="1" data-track-kind="audio"></audio>
+  </main>
+  <script>
+    const R = "assets/generated/recortes/";
+    const timeline = gsap.timeline({ paused: true });
+
+    // ---------- ganchos ----------
+    timeline.fromTo("#pergunta img", { scale: 1.1 }, { scale: 1, duration: 0.5, ease: "power2.out" }, 0);
+    timeline.to("#pergunta img", { scale: 1.05, duration: 2.5, ease: "sine.inOut" }, 0.5);
+    timeline.fromTo("#entidade img", { scale: 1.12, opacity: 0 }, {
+      scale: 1, opacity: 1, duration: 0.4, ease: "power2.out",
+    }, 3);
+    timeline.to("#entidade img", { scale: 1.06, duration: 2.4, ease: "sine.inOut" }, 3.4);
+    timeline.fromTo("#entidade .gancho", { y: 22, opacity: 0 }, {
+      y: 0, opacity: 1, duration: 0.34, ease: "power2.out",
+    }, 3.06);
+
+    // ---------- montagem: fio de contas ----------
+    const CX = 540, CY = 660, RX = 288, RY = 402;
+    const TIPO_A = [
+      { f: "elemento-conta-filigrana.png", h: 66 },
+      { f: "elemento-conta-ambar.png", h: 70 },
+    ];
+    const TIPO_B = [
+      { f: "elemento-conta-azul.png", h: 64 },
+      { f: "elemento-conta-listrada.png", h: 58 },
+      { f: "elemento-conta-cilindro.png", h: 74 },
+    ];
+
+    // curva em U: as laterais descem quase retas e fecham no fundo
+    function ponto(t, lado) {
+      return { x: CX + lado * 300 * (1 - Math.pow(t, 2.6)), y: 60 + 980 * t };
+    }
+
+    const pontos = [];
+    for (const lado of [-1, 1]) {
+      const amostras = [];
+      for (let i = 0; i <= 400; i++) {
+        const t = (i / 400) * 0.945;
+        amostras.push(ponto(t, lado));
+      }
+      let acc = 0, alvo = 0;
+      const passo = 66;
+      for (let i = 1; i < amostras.length; i++) {
+        const a = amostras[i - 1], b = amostras[i];
+        acc += Math.hypot(b.x - a.x, b.y - a.y);
+        if (acc >= alvo) {
+          const ang = (Math.atan2(b.y - a.y, b.x - a.x) * 180) / Math.PI - 90;
+          pontos.push({ x: b.x, y: b.y, ang });
+          alvo += passo;
+        }
+      }
+    }
+
+    const fio = document.getElementById("fio");
+    const NS = "http://www.w3.org/2000/svg";
+    const svg = document.createElementNS(NS, "svg");
+    svg.setAttribute("viewBox", "0 0 1080 1920");
+    svg.setAttribute("class", "fio-svg");
+    for (const lado of [-1, 1]) {
+      let d = "";
+      for (let i = 0; i <= 200; i++) {
+        const p = ponto((i / 200) * 0.945, lado);
+        d += (i ? " L" : "M") + p.x.toFixed(1) + " " + p.y.toFixed(1);
+      }
+      const path = document.createElementNS(NS, "path");
+      path.setAttribute("d", d);
+      path.setAttribute("class", "fio-linha");
+      svg.appendChild(path);
+    }
+    fio.appendChild(svg);
+    function criarContas(tipo) {
+      return pontos.map((p, k) => {
+        const cfg = tipo[k % tipo.length];
+        const img = document.createElement("img");
+        img.src = R + cfg.f;
+        img.className = "conta";
+        img.style.height = cfg.h + "px";
+        img.style.left = p.x + "px";
+        img.style.top = p.y + "px";
+        img.style.transform = `translate(-50%, -50%) rotate(${p.ang.toFixed(2)}deg)`;
+        fio.appendChild(img);
+        return img;
+      });
+    }
+
+    const contasA = criarContas(TIPO_A);
+    const contasB = criarContas(TIPO_B);
+    gsap.set(contasA, { opacity: 0, scale: 0.2 });
+    gsap.set(contasB, { opacity: 0, scale: 0.2 });
+
+    const ordem = pontos.map((_, k) => k).sort((a, b) => pontos[a].y - pontos[b].y);
+
+    const linhas = svg.querySelectorAll(".fio-linha");
+    linhas.forEach((linha) => {
+      const comp = linha.getTotalLength();
+      gsap.set(linha, { strokeDasharray: comp, strokeDashoffset: comp });
+      timeline.to(linha, { strokeDashoffset: 0, duration: 0.9, ease: "power1.inOut" }, 5.8);
+    });
+
+    ordem.forEach((k, n) => {
+      timeline.to(contasA[k], {
+        opacity: 1, scale: 1, duration: 0.18, ease: "back.out(2.2)",
+      }, 5.92 + n * 0.042);
+    });
+
+    // pingente de tridente entra no fim do fio
+    timeline.fromTo("#p-tridente", { y: -46, opacity: 0, scale: 0.9 }, {
+      y: 0, opacity: 1, scale: 1, duration: 0.34, ease: "power2.out",
+    }, 7.05);
+
+    // ---------- troca das contas (as cores) ----------
+    ordem.forEach((k, n) => {
+      timeline.to(contasA[k], { opacity: 0, scale: 0.4, duration: 0.14, ease: "power1.in" }, 8.2 + n * 0.03);
+      timeline.to(contasB[k], { opacity: 1, scale: 1, duration: 0.2, ease: "back.out(2)" }, 8.34 + n * 0.03);
+    });
+
+    // ---------- troca de pingentes ----------
+    function trocarPingente(sai, entra, tempo) {
+      timeline.to(sai, { y: 54, opacity: 0, duration: 0.16, ease: "power1.in" }, tempo);
+      timeline.fromTo(entra, { y: -60, opacity: 0, scale: 0.94 }, {
+        y: 0, opacity: 1, scale: 1, duration: 0.24, ease: "power2.out",
+      }, tempo + 0.1);
+    }
+    trocarPingente("#p-tridente", "#p-rosa", 9.42);
+    trocarPingente("#p-rosa", "#p-sereia", 10.62);
+    trocarPingente("#p-sereia", "#p-buzio", 11.62);
+
+    // ---------- legendas do passo ----------
+    const passos = [
+      [5.9, "#cap-conta"],
+      [8.2, "#cap-cor"],
+      [9.4, "#cap-pingente"],
+      [11.9, "#cap-monte"],
+    ];
+    gsap.set(".passo span", { opacity: 0 });
+    passos.forEach(([tempo, id]) => {
+      timeline.set(".passo span", { opacity: 0 }, tempo);
+      timeline.fromTo(id, { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: 0.3, ease: "power2.out" }, tempo);
+    });
+
+    // ---------- pecas inteiras ----------
+    timeline.fromTo("#peca-1 img", { y: 46, opacity: 0, scale: 1.04 }, {
+      y: 0, opacity: 1, scale: 1, duration: 0.5, ease: "power2.out",
+    }, 13.2);
+    timeline.to("#peca-1 img", { scale: 1.035, duration: 2.7, ease: "sine.inOut" }, 13.7);
+    timeline.fromTo("#peca-1 .modelo, #peca-1 .legenda", { y: 20, opacity: 0 }, {
+      y: 0, opacity: 1, duration: 0.38, stagger: 0.06, ease: "power2.out",
+    }, 13.3);
+
+    timeline.fromTo("#peca-2 img", { y: 46, opacity: 0, scale: 1.04 }, {
+      y: 0, opacity: 1, scale: 1, duration: 0.5, ease: "power2.out",
+    }, 16.4);
+    timeline.to("#peca-2 img", { scale: 1.035, duration: 2.7, ease: "sine.inOut" }, 16.9);
+    timeline.fromTo("#peca-2 .modelo", { opacity: 0 }, { opacity: 1, duration: 0.3 }, 16.44);
+
+    // ---------- encerramento ----------
+    timeline.fromTo("#final .marca", { y: 30, opacity: 0 }, {
+      y: 0, opacity: 1, duration: 0.55, ease: "power3.out",
+    }, 19.6);
+    timeline.to("#final .logo", { scale: 1.03, duration: 3.9, ease: "sine.inOut" }, 19.7);
+
+    window.__timelines = window.__timelines || {};
+    window.__timelines["personalize-sua-guia"] = timeline;
+  </script>
+</body>
+</html>

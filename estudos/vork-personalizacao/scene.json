@@ -1,0 +1,825 @@
+{
+  "$schema": "https://raw.githubusercontent.com/voyager-so/vork/v0.6.3/packages/ts/scene.schema.json",
+  "version": 2,
+  "composition": {
+    "space": "2d",
+    "viewBox": [
+      0,
+      0,
+      540,
+      960
+    ]
+  },
+  "images": {
+    "maria": {
+      "file": "assets/maria-padilha-cabare-manequim.png"
+    }
+  },
+  "render": {
+    "resolution": [
+      540,
+      960
+    ],
+    "fps": 12,
+    "duration": 5.2,
+    "background": "#100a12"
+  },
+  "nodes": [
+    {
+      "name": "background",
+      "type": "path",
+      "d": "M0 0H540V960H0Z",
+      "fill": "radial-gradient(circle at 50% 34%, #6a284e 0%, #261321 42%, #100a12 100%)"
+    },
+    {
+      "name": "top-kicker",
+      "type": "text",
+      "font": "assets/DejaVuSans-Bold.ttf",
+      "font-size": 22,
+      "letter-spacing": 4,
+      "content": "CONTAS DE IJEX\u00c1",
+      "fill": "#F2C978",
+      "text-align": "center",
+      "width": 500,
+      "translation": [
+        20,
+        38,
+        0
+      ]
+    },
+    {
+      "name": "headline",
+      "type": "text",
+      "font": "assets/DejaVuSans-Bold.ttf",
+      "font-size": 42,
+      "line-height": 1.05,
+      "content": "SUA MARIA\nPRECISA DE UMA GUIA?",
+      "white-space": "pre-line",
+      "fill": "#FFF4DC",
+      "text-align": "center",
+      "width": 500,
+      "translation": [
+        20,
+        82,
+        0
+      ]
+    },
+    {
+      "name": "photo-shadow",
+      "type": "path",
+      "d": "M70 234H470V734H70Z",
+      "fill": "#000000",
+      "opacity": 0.38,
+      "filter": "blur(18px)",
+      "translation": [
+        0,
+        12,
+        0
+      ]
+    },
+    {
+      "name": "photo-frame",
+      "type": "path",
+      "d": "M56 216H484V748H56Z",
+      "fill": "#E9BB6B"
+    },
+    {
+      "name": "photo",
+      "type": "path",
+      "d": "M70 230H470V734H70Z",
+      "fill": {
+        "image": "maria",
+        "fit": "cover"
+      }
+    },
+    {
+      "name": "customize-caption",
+      "type": "text",
+      "font": "assets/DejaVuSans.ttf",
+      "font-size": 25,
+      "content": "cores  \u2022  mi\u00e7angas  \u2022  pingentes",
+      "fill": "#FFF4DC",
+      "text-align": "center",
+      "width": 500,
+      "translation": [
+        20,
+        804,
+        0
+      ]
+    },
+    {
+      "name": "cta",
+      "type": "text",
+      "font": "assets/DejaVuSans-Bold.ttf",
+      "font-size": 30,
+      "content": "PERSONALIZE SUA GUIA",
+      "fill": "#F2C978",
+      "text-align": "center",
+      "width": 500,
+      "translation": [
+        20,
+        860,
+        0
+      ]
+    },
+    {
+      "name": "url",
+      "type": "text",
+      "font": "assets/DejaVuSans.ttf",
+      "font-size": 18,
+      "content": "personalizar.contasdeijexa.com.br",
+      "fill": "#FFF4DC",
+      "text-align": "center",
+      "width": 500,
+      "translation": [
+        20,
+        910,
+        0
+      ]
+    },
+    {
+      "name": "bead-red-1",
+      "type": "path",
+      "d": "M 0 -19 a 19 19 0 1 0 0 38 a 19 19 0 1 0 0 -38 Z",
+      "fill": "#B52B3A",
+      "stroke": "#FFF4DC",
+      "stroke-width": 2,
+      "translation": [
+        32,
+        292,
+        0
+      ]
+    },
+    {
+      "name": "bead-gold-1",
+      "type": "path",
+      "d": "M 0 -19 a 19 19 0 1 0 0 38 a 19 19 0 1 0 0 -38 Z",
+      "fill": "#F2C978",
+      "stroke": "#FFF4DC",
+      "stroke-width": 2,
+      "translation": [
+        32,
+        354,
+        0
+      ]
+    },
+    {
+      "name": "bead-cream-1",
+      "type": "path",
+      "d": "M 0 -19 a 19 19 0 1 0 0 38 a 19 19 0 1 0 0 -38 Z",
+      "fill": "#FFF0D0",
+      "stroke": "#FFF4DC",
+      "stroke-width": 2,
+      "translation": [
+        32,
+        416,
+        0
+      ]
+    },
+    {
+      "name": "bead-wine-1",
+      "type": "path",
+      "d": "M 0 -19 a 19 19 0 1 0 0 38 a 19 19 0 1 0 0 -38 Z",
+      "fill": "#6B1E3A",
+      "stroke": "#FFF4DC",
+      "stroke-width": 2,
+      "translation": [
+        32,
+        478,
+        0
+      ]
+    },
+    {
+      "name": "bead-red-2",
+      "type": "path",
+      "d": "M 0 -19 a 19 19 0 1 0 0 38 a 19 19 0 1 0 0 -38 Z",
+      "fill": "#B52B3A",
+      "stroke": "#FFF4DC",
+      "stroke-width": 2,
+      "translation": [
+        508,
+        292,
+        0
+      ]
+    },
+    {
+      "name": "bead-gold-2",
+      "type": "path",
+      "d": "M 0 -19 a 19 19 0 1 0 0 38 a 19 19 0 1 0 0 -38 Z",
+      "fill": "#F2C978",
+      "stroke": "#FFF4DC",
+      "stroke-width": 2,
+      "translation": [
+        508,
+        354,
+        0
+      ]
+    },
+    {
+      "name": "bead-cream-2",
+      "type": "path",
+      "d": "M 0 -19 a 19 19 0 1 0 0 38 a 19 19 0 1 0 0 -38 Z",
+      "fill": "#FFF0D0",
+      "stroke": "#FFF4DC",
+      "stroke-width": 2,
+      "translation": [
+        508,
+        416,
+        0
+      ]
+    },
+    {
+      "name": "bead-wine-2",
+      "type": "path",
+      "d": "M 0 -19 a 19 19 0 1 0 0 38 a 19 19 0 1 0 0 -38 Z",
+      "fill": "#6B1E3A",
+      "stroke": "#FFF4DC",
+      "stroke-width": 2,
+      "translation": [
+        508,
+        478,
+        0
+      ]
+    },
+    {
+      "name": "pendant",
+      "type": "path",
+      "d": "M270 548 L306 584 L270 620 L234 584 Z",
+      "fill": "#F2C978",
+      "stroke": "#FFF4DC",
+      "stroke-width": 3,
+      "opacity": 0
+    },
+    {
+      "name": "pendant-core",
+      "type": "path",
+      "d": "M270 566 L288 584 L270 602 L252 584 Z",
+      "fill": "#6B1E3A",
+      "opacity": 0
+    }
+  ],
+  "animation": [
+    {
+      "tracks": [
+        {
+          "path": [
+            "nodes",
+            "top-kicker",
+            "opacity"
+          ],
+          "keys": [
+            [
+              0,
+              0
+            ],
+            [
+              0.35,
+              1
+            ]
+          ],
+          "interpolation": "LINEAR"
+        },
+        {
+          "path": [
+            "nodes",
+            "headline",
+            "opacity"
+          ],
+          "keys": [
+            [
+              0,
+              0
+            ],
+            [
+              0.55,
+              1
+            ]
+          ],
+          "interpolation": "LINEAR"
+        },
+        {
+          "path": [
+            "nodes",
+            "headline",
+            "translation"
+          ],
+          "keys": [
+            [
+              0,
+              [
+                20,
+                102,
+                0
+              ]
+            ],
+            [
+              0.55,
+              [
+                20,
+                82,
+                0
+              ]
+            ]
+          ],
+          "interpolation": "LINEAR"
+        },
+        {
+          "path": [
+            "nodes",
+            "photo-shadow",
+            "opacity"
+          ],
+          "keys": [
+            [
+              0,
+              0
+            ],
+            [
+              0.7,
+              0.38
+            ]
+          ],
+          "interpolation": "LINEAR"
+        },
+        {
+          "path": [
+            "nodes",
+            "photo-frame",
+            "opacity"
+          ],
+          "keys": [
+            [
+              0,
+              0
+            ],
+            [
+              0.75,
+              1
+            ]
+          ],
+          "interpolation": "LINEAR"
+        },
+        {
+          "path": [
+            "nodes",
+            "photo",
+            "opacity"
+          ],
+          "keys": [
+            [
+              0,
+              0
+            ],
+            [
+              0.8,
+              1
+            ]
+          ],
+          "interpolation": "LINEAR"
+        },
+        {
+          "path": [
+            "nodes",
+            "customize-caption",
+            "opacity"
+          ],
+          "keys": [
+            [
+              2.2,
+              0
+            ],
+            [
+              2.75,
+              1
+            ]
+          ],
+          "interpolation": "LINEAR"
+        },
+        {
+          "path": [
+            "nodes",
+            "cta",
+            "opacity"
+          ],
+          "keys": [
+            [
+              3.35,
+              0
+            ],
+            [
+              3.9,
+              1
+            ]
+          ],
+          "interpolation": "LINEAR"
+        },
+        {
+          "path": [
+            "nodes",
+            "url",
+            "opacity"
+          ],
+          "keys": [
+            [
+              3.7,
+              0
+            ],
+            [
+              4.25,
+              1
+            ]
+          ],
+          "interpolation": "LINEAR"
+        },
+        {
+          "path": [
+            "nodes",
+            "pendant",
+            "opacity"
+          ],
+          "keys": [
+            [
+              2.35,
+              0
+            ],
+            [
+              2.8,
+              1
+            ]
+          ],
+          "interpolation": "LINEAR"
+        },
+        {
+          "path": [
+            "nodes",
+            "pendant-core",
+            "opacity"
+          ],
+          "keys": [
+            [
+              2.35,
+              0
+            ],
+            [
+              2.8,
+              1
+            ]
+          ],
+          "interpolation": "LINEAR"
+        },
+        {
+          "path": [
+            "nodes",
+            "bead-red-1",
+            "opacity"
+          ],
+          "keys": [
+            [
+              0.15,
+              0
+            ],
+            [
+              0.39,
+              1
+            ]
+          ],
+          "interpolation": "LINEAR"
+        },
+        {
+          "path": [
+            "nodes",
+            "bead-red-1",
+            "translation"
+          ],
+          "keys": [
+            [
+              0.15,
+              [
+                32,
+                292,
+                0
+              ]
+            ],
+            [
+              0.39,
+              [
+                32,
+                268,
+                0
+              ]
+            ]
+          ],
+          "interpolation": "LINEAR"
+        },
+        {
+          "path": [
+            "nodes",
+            "bead-gold-1",
+            "opacity"
+          ],
+          "keys": [
+            [
+              0.28,
+              0
+            ],
+            [
+              0.52,
+              1
+            ]
+          ],
+          "interpolation": "LINEAR"
+        },
+        {
+          "path": [
+            "nodes",
+            "bead-gold-1",
+            "translation"
+          ],
+          "keys": [
+            [
+              0.28,
+              [
+                32,
+                354,
+                0
+              ]
+            ],
+            [
+              0.52,
+              [
+                32,
+                330,
+                0
+              ]
+            ]
+          ],
+          "interpolation": "LINEAR"
+        },
+        {
+          "path": [
+            "nodes",
+            "bead-cream-1",
+            "opacity"
+          ],
+          "keys": [
+            [
+              0.41,
+              0
+            ],
+            [
+              0.6499999999999999,
+              1
+            ]
+          ],
+          "interpolation": "LINEAR"
+        },
+        {
+          "path": [
+            "nodes",
+            "bead-cream-1",
+            "translation"
+          ],
+          "keys": [
+            [
+              0.41,
+              [
+                32,
+                416,
+                0
+              ]
+            ],
+            [
+              0.6499999999999999,
+              [
+                32,
+                392,
+                0
+              ]
+            ]
+          ],
+          "interpolation": "LINEAR"
+        },
+        {
+          "path": [
+            "nodes",
+            "bead-wine-1",
+            "opacity"
+          ],
+          "keys": [
+            [
+              0.54,
+              0
+            ],
+            [
+              0.78,
+              1
+            ]
+          ],
+          "interpolation": "LINEAR"
+        },
+        {
+          "path": [
+            "nodes",
+            "bead-wine-1",
+            "translation"
+          ],
+          "keys": [
+            [
+              0.54,
+              [
+                32,
+                478,
+                0
+              ]
+            ],
+            [
+              0.78,
+              [
+                32,
+                454,
+                0
+              ]
+            ]
+          ],
+          "interpolation": "LINEAR"
+        },
+        {
+          "path": [
+            "nodes",
+            "bead-red-2",
+            "opacity"
+          ],
+          "keys": [
+            [
+              0.22,
+              0
+            ],
+            [
+              0.45999999999999996,
+              1
+            ]
+          ],
+          "interpolation": "LINEAR"
+        },
+        {
+          "path": [
+            "nodes",
+            "bead-red-2",
+            "translation"
+          ],
+          "keys": [
+            [
+              0.22,
+              [
+                508,
+                292,
+                0
+              ]
+            ],
+            [
+              0.45999999999999996,
+              [
+                508,
+                268,
+                0
+              ]
+            ]
+          ],
+          "interpolation": "LINEAR"
+        },
+        {
+          "path": [
+            "nodes",
+            "bead-gold-2",
+            "opacity"
+          ],
+          "keys": [
+            [
+              0.35,
+              0
+            ],
+            [
+              0.59,
+              1
+            ]
+          ],
+          "interpolation": "LINEAR"
+        },
+        {
+          "path": [
+            "nodes",
+            "bead-gold-2",
+            "translation"
+          ],
+          "keys": [
+            [
+              0.35,
+              [
+                508,
+                354,
+                0
+              ]
+            ],
+            [
+              0.59,
+              [
+                508,
+                330,
+                0
+              ]
+            ]
+          ],
+          "interpolation": "LINEAR"
+        },
+        {
+          "path": [
+            "nodes",
+            "bead-cream-2",
+            "opacity"
+          ],
+          "keys": [
+            [
+              0.48,
+              0
+            ],
+            [
+              0.72,
+              1
+            ]
+          ],
+          "interpolation": "LINEAR"
+        },
+        {
+          "path": [
+            "nodes",
+            "bead-cream-2",
+            "translation"
+          ],
+          "keys": [
+            [
+              0.48,
+              [
+                508,
+                416,
+                0
+              ]
+            ],
+            [
+              0.72,
+              [
+                508,
+                392,
+                0
+              ]
+            ]
+          ],
+          "interpolation": "LINEAR"
+        },
+        {
+          "path": [
+            "nodes",
+            "bead-wine-2",
+            "opacity"
+          ],
+          "keys": [
+            [
+              0.61,
+              0
+            ],
+            [
+              0.85,
+              1
+            ]
+          ],
+          "interpolation": "LINEAR"
+        },
+        {
+          "path": [
+            "nodes",
+            "bead-wine-2",
+            "translation"
+          ],
+          "keys": [
+            [
+              0.61,
+              [
+                508,
+                478,
+                0
+              ]
+            ],
+            [
+              0.85,
+              [
+                508,
+                454,
+                0
+              ]
+            ]
+          ],
+          "interpolation": "LINEAR"
+        }
+      ]
+    }
+  ]
+}

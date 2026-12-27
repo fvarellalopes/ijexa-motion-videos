@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="pt-BR"><head><meta charset="utf-8"><title>Guias Luxo e Premium | Contas de Ijexá</title>
+<script src="assets/gsap.min.js"></script><style>@font-face{font-family:Cormorant;src:url('assets/cormorant.ttf');font-weight:600}
+@font-face{font-family:Manrope;src:url('assets/manrope.ttf');font-weight:600}
+*{box-sizing:border-box}html,body{margin:0;width:1080px;height:1920px;overflow:hidden}
+#stage{position:relative;width:1080px;height:1920px;overflow:hidden;background:#271610}
+.scene{position:absolute;inset:0;color:#f9ecd8;font:600 44px Manrope,sans-serif;perspective:1600px;--wash:#503016;--bg:#24140f}
+.scene.luxo{--wash:#614121;--bg:#271812}
+.scene.premium{--wash:#63353c;--bg:#29141c}
+.scene.close{--wash:#4d2e18;--bg:#1f100e}
+.scene [id="root"]{isolation:isolate}
+.far,.halo,.shine{position:absolute;pointer-events:none}
+.far{inset:-130px;z-index:0;background:radial-gradient(ellipse at 68% 35%,var(--wash),var(--bg) 67%)}
+.halo{left:-72px;top:475px;width:1230px;height:1110px;z-index:1;border:2px solid #d7a35b66;border-radius:50%;box-shadow:0 0 110px #e4a64b26,inset 0 0 80px #efbe5d10}
+.halo::before,.halo::after{content:"";position:absolute;inset:23px;border:1px solid #e2b36b44;border-radius:50%}
+.halo::after{inset:50px}
+.shine{width:430px;height:1680px;top:-90px;left:360px;z-index:2;background:linear-gradient(90deg,transparent,#f4c57644,transparent);transform:skewX(-24deg)}
+.divider,.corner-a,.corner-b,.bottom-frame,.flourish{position:absolute;pointer-events:none;z-index:3}
+.divider{width:840px;height:280px;left:120px;top:121px;z-index:3}
+.corner-a,.corner-b{width:176px;height:auto;opacity:.84;z-index:6}
+.corner-a{left:80px;top:480px}
+.corner-b{right:70px;top:950px}
+.bottom-frame{left:40px;top:1460px;width:1000px;opacity:.71}
+.flourish{left:766px;top:925px;width:120px;opacity:.9}
+.reverse .flourish{left:171px}
+.title{position:absolute;left:136px;top:300px;margin:0;z-index:5}
+.title p{margin:0 0 8px;color:#f1ca8d;font-size:44px;font-weight:600;text-transform:uppercase;letter-spacing:.08em;line-height:1.17}
+.title h1{margin:0;font:600 112px/.89 Cormorant,Georgia,serif;letter-spacing:-.032em}
+.intro .title h1{font-size:104px}
+.intro .corner-a{top:590px}
+.plate{position:absolute;z-index:4;overflow:hidden;isolation:isolate;background:#fff;outline:2px solid #e8bd7c;box-shadow:0 14px 27px #110905a0,0 48px 86px #12090780;transform-style:preserve-3d}
+.plate-gloss{position:absolute;inset:-12%;pointer-events:none;background:linear-gradient(108deg,transparent 34%,#ffdda91c 47%,#fff5dc44 52%,transparent 63%)}
+.plate img{width:100%;height:100%;display:block;object-fit:contain}
+.plate.primary{left:162px;top:487px;width:508px;height:644px}
+.reverse .plate.primary{left:419px}
+.intro .plate.primary{left:142px;top:611px;width:390px;height:486px}
+.intro .plate.secondary{left:566px;top:653px;width:355px;height:438px}
+.lens{position:absolute;left:704px;top:661px;width:244px;height:244px;border-radius:50%;overflow:hidden;border:3px solid #e8bd7c;background:#2b1813;z-index:5;box-shadow:0 12px 42px #1008088a}
+.reverse .lens{left:121px}
+.lens img{width:100%;height:100%;object-fit:cover;display:block}
+.caption{position:absolute;left:135px;top:1150px;width:810px;text-align:center;font:600 42px/1.28 Manrope,sans-serif;color:#fff5e6;background:#1e120f;padding:15px 19px 19px;z-index:8;border-top:1px solid #e2b36b80}
+.caption span{display:inline-block}
+.close .title{top:593px}
+.close .title h1{font-size:97px}
+.close .corner-a{top:358px;left:61px;width:72px}
+.close .corner-b{top:850px}
+.brand-mark{position:absolute;top:320px;left:135px;width:223px;height:223px;border-radius:50%;box-shadow:0 20px 55px #120a0780}
+.cta,.cta-phone,.url{position:absolute;left:136px;margin:0;z-index:3}
+.cta{top:877px;border-radius:60px;padding:20px 36px;background:#f0c77f;color:#29170e;font-size:43px}
+.cta-phone{top:1005px;font-size:48px;color:#fff0d1}
+.url{top:1125px;font-size:37px;color:#efcb92}
+.scene-wipe{position:absolute;inset:0;z-index:9;pointer-events:none;overflow:hidden}
+.scene-wipe i{position:absolute;inset:0;display:block;background:linear-gradient(104deg,#2c1710 15%,#79512f 69%,#eac48b 100%)}
+</style></head>
+<body><main id="stage" data-composition-id="guias-v2" data-start="0" data-duration="15" data-width="1080" data-height="1920" data-fps="30">
+<div id="abertura-scene" class="clip scene intro" data-composition-id="abertura" data-composition-src="compositions/abertura.html" data-start="0.0" data-duration="2.4" data-track-index="0" data-width="1080" data-height="1920"></div>
+<div id="oxossi-scene" class="clip scene luxo" data-composition-id="oxossi" data-composition-src="compositions/oxossi.html" data-start="2.4" data-duration="2.4" data-track-index="0" data-width="1080" data-height="1920"></div>
+<div id="oxum-scene" class="clip scene luxo reverse" data-composition-id="oxum" data-composition-src="compositions/oxum.html" data-start="4.8" data-duration="2.4" data-track-index="0" data-width="1080" data-height="1920"></div>
+<div id="iansa-scene" class="clip scene premium" data-composition-id="iansa" data-composition-src="compositions/iansa.html" data-start="7.2" data-duration="2.4" data-track-index="0" data-width="1080" data-height="1920"></div>
+<div id="nana-scene" class="clip scene premium reverse" data-composition-id="nana" data-composition-src="compositions/nana.html" data-start="9.6" data-duration="2.4" data-track-index="0" data-width="1080" data-height="1920"></div>
+<div id="fecho-scene" class="clip scene close" data-composition-id="fecho" data-composition-src="compositions/fecho.html" data-start="12.0" data-duration="3" data-track-index="0" data-width="1080" data-height="1920"></div>
+<div id="pass-1" class="clip scene-wipe" data-start="2.26" data-duration=".28" data-track-index="1" data-layout-ignore><i></i></div>
+<div id="pass-2" class="clip scene-wipe" data-start="4.66" data-duration=".28" data-track-index="1" data-layout-ignore><i></i></div>
+<div id="pass-3" class="clip scene-wipe" data-start="7.06" data-duration=".28" data-track-index="1" data-layout-ignore><i></i></div>
+<div id="pass-4" class="clip scene-wipe" data-start="9.46" data-duration=".28" data-track-index="1" data-layout-ignore><i></i></div>
+<div id="pass-5" class="clip scene-wipe" data-start="11.86" data-duration=".28" data-track-index="1" data-layout-ignore><i></i></div>
+<audio id="trilha" class="clip" src="assets/trilha.wav" data-start="0" data-duration="15" data-track-index="2" data-volume=".37"></audio>
+<audio id="voz-abertura" class="clip" src="assets/voz-abertura.wav" data-start="0.17" data-duration="2.027" data-track-index="3" data-volume="1"></audio>
+<audio id="voz-oxossi" class="clip" src="assets/voz-oxossi.wav" data-start="2.57" data-duration="1.877" data-track-index="3" data-volume="1"></audio>
+<audio id="voz-oxum" class="clip" src="assets/voz-oxum.wav" data-start="4.97" data-duration="1.920" data-track-index="3" data-volume="1"></audio>
+<audio id="voz-iansa" class="clip" src="assets/voz-iansa.wav" data-start="7.37" data-duration="2.005" data-track-index="3" data-volume="1"></audio>
+<audio id="voz-nana" class="clip" src="assets/voz-nana.wav" data-start="9.77" data-duration="1.685" data-track-index="3" data-volume="1"></audio>
+<audio id="voz-fecho" class="clip" src="assets/voz-fecho.wav" data-start="12.32" data-duration="1.173" data-track-index="3" data-volume="1"></audio>
+</main><script>
+window.__timelines = window.__timelines || {};
+const timeline = gsap.timeline({paused:true});
+timeline.fromTo('#pass-1 i', {xPercent:-100}, {xPercent:100,duration:.28,ease:'power1.inOut'}, 2.26);
+timeline.fromTo('#pass-2 i', {xPercent:100}, {xPercent:-100,duration:.28,ease:'power1.inOut'}, 4.66);
+timeline.fromTo('#pass-3 i', {xPercent:-100}, {xPercent:100,duration:.28,ease:'power1.inOut'}, 7.06);
+timeline.fromTo('#pass-4 i', {xPercent:100}, {xPercent:-100,duration:.28,ease:'power1.inOut'}, 9.46);
+timeline.fromTo('#pass-5 i', {xPercent:-100}, {xPercent:100,duration:.28,ease:'power1.inOut'}, 11.86);
+window.__timelines['guias-v2']=timeline;
+</script></body></html>

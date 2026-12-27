@@ -1,0 +1,150 @@
+{
+  "id": "05",
+  "titulo": "Sete fios, duas composições",
+  "duracao": 21.0,
+  "fim_inicio": 16.8,
+  "cta": {
+    "tela": "Personalize sua peça",
+    "locucao": "Personalize sua peça pelo site.",
+    "link": "https://personalizar.contasdeijexa.com.br/v/braja-7-fios",
+    "rodape": "personalizar.contasdeijexa.com.br"
+  },
+  "planos": [
+    {
+      "fonte": "assets/braja-7-fios-de-exu-caveira/01.png",
+      "original": [
+        1122,
+        1402
+      ],
+      "recorte_px": [
+        195,
+        240,
+        951,
+        1373
+      ],
+      "fundo": "#211a16",
+      "proporcao_tela": [
+        1080,
+        850
+      ],
+      "inicio": 0.0,
+      "fim": 4.28,
+      "produto": "Brajá 7 Fios de Exu Caveira",
+      "slug": "braja-7-fios-de-exu-caveira",
+      "url": "https://contasdeijexa.com.br/product/braja-7-fios-de-exu-caveira/",
+      "origem_imagem": "https://cdn.zyrosite.com/cdn-ecommerce/store_01M658G6K1N35NEMR7VWGT2291%2Fassets%2Fd24b3cd2-6fc2-43a0-91c7-7dc5a9bdaacb.png",
+      "tipo": "whole",
+      "arquivo": "foto-01.jpg"
+    },
+    {
+      "fonte": "assets/braja-7-fios-de-exu-caveira/01.png",
+      "original": [
+        1122,
+        1402
+      ],
+      "recorte_px": [
+        152,
+        705,
+        1038,
+        1402
+      ],
+      "fundo": "#211a16",
+      "proporcao_tela": [
+        1080,
+        850
+      ],
+      "inicio": 4.28,
+      "fim": 8.4,
+      "produto": "Brajá 7 Fios de Exu Caveira",
+      "slug": "braja-7-fios-de-exu-caveira",
+      "url": "https://contasdeijexa.com.br/product/braja-7-fios-de-exu-caveira/",
+      "origem_imagem": "https://cdn.zyrosite.com/cdn-ecommerce/store_01M658G6K1N35NEMR7VWGT2291%2Fassets%2Fd24b3cd2-6fc2-43a0-91c7-7dc5a9bdaacb.png",
+      "tipo": "detail",
+      "arquivo": "foto-02.jpg"
+    },
+    {
+      "fonte": "assets/braja-7-fios-de-oxossi/01.png",
+      "original": [
+        1122,
+        1402
+      ],
+      "recorte_px": [
+        62,
+        558,
+        1038,
+        1326
+      ],
+      "fundo": "#211a16",
+      "proporcao_tela": [
+        1080,
+        850
+      ],
+      "inicio": 8.4,
+      "fim": 12.68,
+      "produto": "Brajá 7 Fios de Oxóssi",
+      "slug": "braja-7-fios-de-oxossi",
+      "url": "https://contasdeijexa.com.br/product/braja-7-fios-de-oxossi/",
+      "origem_imagem": "https://cdn.zyrosite.com/cdn-ecommerce/store_01M658G6K1N35NEMR7VWGT2291%2Fassets%2F420035ce-19a4-437e-b462-aa6da192f3f1.png",
+      "tipo": "detail",
+      "arquivo": "foto-03.jpg"
+    },
+    {
+      "fonte": "assets/braja-7-fios-de-oxossi/01.png",
+      "original": [
+        1122,
+        1402
+      ],
+      "recorte_px": [
+        144,
+        258,
+        969,
+        1377
+      ],
+      "fundo": "#211a16",
+      "proporcao_tela": [
+        1080,
+        850
+      ],
+      "inicio": 12.68,
+      "fim": 16.8,
+      "produto": "Brajá 7 Fios de Oxóssi",
+      "slug": "braja-7-fios-de-oxossi",
+      "url": "https://contasdeijexa.com.br/product/braja-7-fios-de-oxossi/",
+      "origem_imagem": "https://cdn.zyrosite.com/cdn-ecommerce/store_01M658G6K1N35NEMR7VWGT2291%2Fassets%2F420035ce-19a4-437e-b462-aa6da192f3f1.png",
+      "tipo": "whole",
+      "arquivo": "foto-04.jpg"
+    }
+  ],
+  "legendas": [
+    [
+      0.28,
+      2.781,
+      [
+        "O Brajá de Exu Caveira tem sete",
+        "fios"
+      ]
+    ],
+    [
+      2.781,
+      4.802,
+      [
+        "em preto e caveiras em destaque."
+      ]
+    ],
+    [
+      8.68,
+      12.818,
+      [
+        "No de Oxóssi, o verde do trançado",
+        "encontra um fio em cristal âmbar."
+      ]
+    ],
+    [
+      17.14,
+      19.593,
+      [
+        "Personalize sua peça pelo site."
+      ]
+    ]
+  ]
+}

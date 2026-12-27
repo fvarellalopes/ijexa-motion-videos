@@ -1,0 +1,70 @@
+{
+  "voice_id": "ID_DA_VOZ",
+  "total_duration": 92.832,
+  "scenes": [
+    {
+      "id": "open",
+      "t0": 0.0,
+      "t1": 11.169,
+      "speech_dur": 10.319,
+      "file": "01_open_v7.wav",
+      "regenerated": true
+    },
+    {
+      "id": "step1",
+      "t0": 11.169,
+      "t1": 22.568,
+      "speech_dur": 10.699,
+      "file": "02_step1_raw.wav",
+      "regenerated": false
+    },
+    {
+      "id": "step2",
+      "t0": 22.568,
+      "t1": 32.616,
+      "speech_dur": 9.348,
+      "file": "03_step2_raw.wav",
+      "regenerated": false
+    },
+    {
+      "id": "step3",
+      "t0": 32.616,
+      "t1": 41.271,
+      "speech_dur": 7.955,
+      "file": "04_step3_raw.wav",
+      "regenerated": false
+    },
+    {
+      "id": "step4",
+      "t0": 41.271,
+      "t1": 54.147,
+      "speech_dur": 12.177,
+      "file": "05_step4_raw.wav",
+      "regenerated": false
+    },
+    {
+      "id": "step5",
+      "t0": 54.147,
+      "t1": 69.388,
+      "speech_dur": 14.541,
+      "file": "06_step5_raw.wav",
+      "regenerated": false
+    },
+    {
+      "id": "step6",
+      "t0": 69.388,
+      "t1": 85.811,
+      "speech_dur": 15.723,
+      "file": "07_step6_v7.wav",
+      "regenerated": true
+    },
+    {
+      "id": "close",
+      "t0": 85.811,
+      "t1": 92.832,
+      "speech_dur": 5.971,
+      "file": "08_close_raw.wav",
+      "regenerated": false
+    }
+  ]
+}

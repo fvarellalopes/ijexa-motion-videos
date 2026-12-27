@@ -1,0 +1,29 @@
+<template><style>
+#root{position:relative;width:1080px;height:1920px;overflow:hidden}
+</style><div id="root" data-composition-id="fecho" data-width="1080" data-height="1920" data-duration="3" data-layout-allow-overlap>
+<div class="far" aria-hidden="true" data-layout-ignore></div><div class="halo" aria-hidden="true" data-layout-ignore></div><img class="corner-a" src="assets/canto-superior.png" alt="" aria-hidden="true" data-layout-ignore><img class="corner-b" src="assets/canto-inferior.png" alt="" aria-hidden="true" data-layout-ignore><img class="bottom-frame" src="assets/faixa.png" alt="" aria-hidden="true" data-layout-ignore><div class="shine" aria-hidden="true" data-layout-ignore></div><img class="divider" src="assets/divisoria-larga.png" alt="" aria-hidden="true" data-layout-ignore><img class="brand-mark" src="assets/logo-ijexa.png" alt="Contas de Ijexá"><header class="title"><p>Guias sob encomenda</p><h1>Escolha<br>sua guia</h1></header><div class="cta">Chame no WhatsApp</div><p class="cta-phone">(46) 92000-2084</p><p class="url">contasdeijexa.com.br</p>
+</div><script>(()=>{
+const root=document.querySelector('[data-composition-id="fecho"]');
+const tl=gsap.timeline({paused:true});
+const find=(selector)=>root.querySelector(selector);
+const to=(selector,from,end,time)=>{
+  const target=find(selector);
+  if(target) tl.fromTo(target,from,end,time);
+};
+to('.far', {x:-68,y:58,scale:1.04}, {x:52,y:-43,scale:1.16,duration:3,ease:'sine.inOut'},0);
+to('.halo', {x:58,y:-35,rotation:-5}, {x:-53,y:26,rotation:3,duration:3,ease:'sine.inOut'},0);
+to('.corner-a',{x:-15,y:14},{x:22,y:-18,duration:3,ease:'sine.inOut'},0);
+to('.corner-b',{x:20,y:-16},{x:-20,y:18,duration:3,ease:'sine.inOut'},0);
+to('.plate.primary',{x:1*42,y:20,rotationY:1*11,rotationZ:1*2.5,scale:.95},{x:1*-18,y:-12,rotationY:1*-4,rotationZ:1*-.7,scale:1.045,duration:3,ease:'power2.out'},0);
+to('.plate.secondary',{x:48,y:28,rotationY:-14,rotationZ:5,scale:.96},{x:-10,y:-12,rotationY:4,rotationZ:1.4,scale:1.04,duration:2.4,ease:'power2.out'},0);
+to('.lens',{x:1*-54,y:44,scale:.78,clipPath:'circle(9% at 50% 50%)'},{x:1*17,y:-13,scale:1.03,clipPath:'circle(72% at 50% 50%)',duration:.62,ease:'power3.out'},.27);
+to('.lens img',{scale:1.04},{scale:1.17,duration:1.62,ease:'sine.inOut'},.77);
+to('.shine',{x:-940,opacity:0},{x:760,opacity:.58,duration:.82,ease:'sine.inOut'},.08);
+to('.shine',{opacity:.58},{opacity:0,duration:.25,ease:'sine.out'},.7);
+to('.brand-mark',{y:26,scale:.88,opacity:0},{y:0,scale:1,opacity:1,duration:.52,ease:'power2.out'},0);
+to('.cta',{y:20,opacity:0},{y:0,opacity:1,duration:.42,ease:'power2.out'},.12);
+to('.cta-phone',{y:14,opacity:0},{y:0,opacity:1,duration:.42,ease:'power2.out'},.24);
+const words=root.querySelectorAll('.caption span');
+if(words.length) tl.fromTo(words,{y:7,opacity:.35},{y:0,opacity:1,stagger:.042,duration:.24,ease:'power2.out'},.13);
+window.__timelines['fecho']=tl;
+})();</script></template>

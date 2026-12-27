@@ -1,0 +1,280 @@
+[
+  {
+    "fala": "Por que tem dados",
+    "titulo": "Dados, cartas\ne um chapéu?",
+    "imagem": 5,
+    "foco": [
+      0.76,
+      0.59
+    ],
+    "zoom": 1.75,
+    "tema": "vinho",
+    "modo": "abertura"
+  },
+  {
+    "fala": "na guia de Maria Navalha",
+    "titulo": "Maria Navalha",
+    "imagem": 6,
+    "foco": [
+      0.51,
+      0.61
+    ],
+    "zoom": 1.39,
+    "tema": "vinho",
+    "modo": "corte"
+  },
+  {
+    "fala": "Pra entender, pensa na Lapa",
+    "titulo": "A Lapa de antigamente",
+    "imagem": 4,
+    "foco": [
+      0.5,
+      0.54
+    ],
+    "zoom": 1.1,
+    "tema": "papel",
+    "modo": "mesa"
+  },
+  {
+    "fala": "Tinha samba, bar, cabaré",
+    "titulo": "Samba, bar e cabaré",
+    "imagem": 2,
+    "foco": [
+      0.64,
+      0.52
+    ],
+    "zoom": 1.24,
+    "tema": "noite",
+    "modo": "passe"
+  },
+  {
+    "fala": "Pra muita gente, a noite",
+    "titulo": "A vida à noite",
+    "imagem": 3,
+    "foco": [
+      0.55,
+      0.53
+    ],
+    "zoom": 1.19,
+    "tema": "vinho",
+    "modo": "passe"
+  },
+  {
+    "fala": "Nas histórias da Malandragem",
+    "titulo": "Mesas de jogo",
+    "imagem": 6,
+    "foco": [
+      0.21,
+      0.3
+    ],
+    "zoom": 1.98,
+    "tema": "papel",
+    "modo": "macro"
+  },
+  {
+    "fala": "E, nos relatos sobre Maria Navalha do Cabaré",
+    "titulo": "Dona Navalha",
+    "imagem": 3,
+    "foco": [
+      0.74,
+      0.57
+    ],
+    "zoom": 1.83,
+    "tema": "noite",
+    "modo": "corte"
+  },
+  {
+    "fala": "Os dados e as cartas trazem",
+    "titulo": "Dados e cartas",
+    "imagem": 6,
+    "foco": [
+      0.18,
+      0.23
+    ],
+    "zoom": 1.95,
+    "tema": "papel",
+    "modo": "macro"
+  },
+  {
+    "fala": "O chapéu panamá lembra",
+    "titulo": "O chapéu panamá",
+    "imagem": 2,
+    "foco": [
+      0.32,
+      0.6
+    ],
+    "zoom": 1.92,
+    "tema": "vinho",
+    "modo": "corte"
+  },
+  {
+    "fala": "que marcou a figura do malandro",
+    "titulo": "O samba carioca",
+    "imagem": 6,
+    "foco": [
+      0.48,
+      0.62
+    ],
+    "zoom": 1.78,
+    "tema": "noite",
+    "modo": "passe"
+  },
+  {
+    "fala": "Já a navalha, que dá nome",
+    "titulo": "A navalha",
+    "imagem": 2,
+    "foco": [
+      0.69,
+      0.35
+    ],
+    "zoom": 2.17,
+    "tema": "papel",
+    "modo": "macro"
+  },
+  {
+    "fala": "No centro da guia, a rosa vermelha",
+    "titulo": "A rosa vermelha",
+    "imagem": 5,
+    "foco": [
+      0.15,
+      0.7
+    ],
+    "zoom": 1.95,
+    "tema": "vinho",
+    "modo": "macro"
+  },
+  {
+    "fala": "E reparou no vermelho",
+    "titulo": "Vermelho e branco",
+    "imagem": 4,
+    "foco": [
+      0.6,
+      0.4
+    ],
+    "zoom": 1.51,
+    "tema": "papel",
+    "modo": "mesa"
+  },
+  {
+    "fala": "São as mesmas que muita gente",
+    "titulo": "Seu Zé Pilintra",
+    "imagem": 6,
+    "foco": [
+      0.57,
+      0.56
+    ],
+    "zoom": 1.39,
+    "tema": "noite",
+    "modo": "passe"
+  },
+  {
+    "fala": "Essa é uma das formas de montar",
+    "titulo": "Guia Premium\nMaria Navalha",
+    "imagem": 1,
+    "foco": [
+      0.5,
+      0.5
+    ],
+    "zoom": 1.0,
+    "tema": "vinho",
+    "modo": "inteira"
+  },
+  {
+    "fala": "Na Contas de Ijexá, você pode personalizar",
+    "titulo": "Personalize sua guia",
+    "imagem": 4,
+    "foco": [
+      0.5,
+      0.5
+    ],
+    "zoom": 1.0,
+    "tema": "papel",
+    "modo": "inteira"
+  },
+  {
+    "fala": "das cores e dos materiais",
+    "titulo": "Cores, materiais,\nmedida e pingentes",
+    "imagem": 5,
+    "foco": [
+      0.57,
+      0.52
+    ],
+    "zoom": 1.16,
+    "tema": "vinho",
+    "modo": "mesa"
+  },
+  {
+    "fala": "Quer uma guia feita do seu jeito",
+    "titulo": "Mande um direct\ne personalize sua guia",
+    "imagem": 1,
+    "foco": [
+      0.5,
+      0.5
+    ],
+    "zoom": 1.0,
+    "tema": "vinho",
+    "modo": "final",
+    "slideshow_catalogo": [
+      {
+        "arquivo": "assets/cta-slideshow/slide-01.webp",
+        "produto": "Brajá Premium de Oxum — Modelo Imperial | Contas de Ijexá",
+        "preco_publicado_brl": 329.9
+      },
+      {
+        "arquivo": "assets/cta-slideshow/slide-02.webp",
+        "produto": "Brajá de Exu 7 Fios — Guardião dos Caminhos | Contas de Ijexá",
+        "preco_publicado_brl": 329.0
+      },
+      {
+        "arquivo": "assets/cta-slideshow/slide-03.webp",
+        "produto": "Brajá de Xangô 7 Fios | Contas de Ijexá",
+        "preco_publicado_brl": 239.0
+      },
+      {
+        "arquivo": "assets/cta-slideshow/slide-04.webp",
+        "produto": "Brajá Premium de Iansã | Contas de Ijexá",
+        "preco_publicado_brl": 329.9
+      },
+      {
+        "arquivo": "assets/cta-slideshow/slide-05.webp",
+        "produto": "Brajá Premium Oxumare | Contas de Ijexá",
+        "preco_publicado_brl": 329.9
+      },
+      {
+        "arquivo": "assets/cta-slideshow/slide-06.webp",
+        "produto": "Brajá Luxo de Pombagira | Contas de Ijexá",
+        "preco_publicado_brl": 239.0
+      },
+      {
+        "arquivo": "assets/cta-slideshow/slide-07.webp",
+        "produto": "Guia Luxo Iemanjá (Rosa Branca) | Contas de Ijexá",
+        "preco_publicado_brl": 199.0
+      },
+      {
+        "arquivo": "assets/cta-slideshow/slide-08.webp",
+        "produto": "Guia Luxo Oxum — Dourada e Rosa | Contas de Ijexá",
+        "preco_publicado_brl": 199.0
+      },
+      {
+        "arquivo": "assets/cta-slideshow/slide-09.webp",
+        "produto": "Guia Luxo Boiadeiro | Contas de Ijexá",
+        "preco_publicado_brl": 199.0
+      },
+      {
+        "arquivo": "assets/cta-slideshow/slide-10.webp",
+        "produto": "Guia Luxo Oxóssi | Contas de Ijexá",
+        "preco_publicado_brl": 199.0
+      },
+      {
+        "arquivo": "assets/cta-slideshow/slide-11.webp",
+        "produto": "Guia Luxo Maria Mulambo | Contas de Ijexá",
+        "preco_publicado_brl": 199.0
+      },
+      {
+        "arquivo": "assets/cta-slideshow/slide-12.webp",
+        "produto": "Guia Premium Maria Padilha | Contas de Ijexá",
+        "preco_publicado_brl": 149.9
+      }
+    ]
+  }
+]

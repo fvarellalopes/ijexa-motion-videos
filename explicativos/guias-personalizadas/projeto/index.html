@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <title>Guias sob medida | Contas de Ijexá</title>
+  <link rel="stylesheet" href="estilo.css">
+  <script src="assets/gsap.min.js"></script>
+</head>
+<body>
+  <main id="palco" data-composition-id="guias-sob-medida" data-width="1080"
+    data-height="1920" data-duration="19.5" data-start="0" data-fps="30">
+    <section id="abertura-cena" class="clip scene hook dark" data-composition-id="abertura"
+      data-composition-src="compositions/abertura.html" data-start="0" data-duration="2.5"
+      data-track-index="0" data-track-kind="graphics" data-width="1080" data-height="1920"></section>
+    <section id="oxum-cena" class="clip scene paper" data-composition-id="oxum"
+      data-composition-src="compositions/oxum.html" data-start="2.5" data-duration="2.8"
+      data-track-index="0" data-track-kind="graphics" data-width="1080" data-height="1920"></section>
+    <section id="oxum-rosa-cena" class="clip scene paper rose" data-composition-id="oxum-rosa"
+      data-composition-src="compositions/oxum-rosa.html" data-start="5.3" data-duration="2.8"
+      data-track-index="0" data-track-kind="graphics" data-width="1080" data-height="1920"></section>
+    <section id="pingentes-cena" class="clip scene dark berry" data-composition-id="pingentes"
+      data-composition-src="compositions/pingentes.html" data-start="8.1" data-duration="3.2"
+      data-track-index="0" data-track-kind="graphics" data-width="1080" data-height="1920"></section>
+    <section id="medidas-cena" class="clip scene paper" data-composition-id="medidas"
+      data-composition-src="compositions/medidas.html" data-start="11.3" data-duration="3.3"
+      data-track-index="0" data-track-kind="graphics" data-width="1080" data-height="1920"></section>
+    <section id="contatos-cena" class="clip scene end dark" data-composition-id="contatos"
+      data-composition-src="compositions/contatos.html" data-start="14.6" data-duration="4.9"
+      data-track-index="0" data-track-kind="graphics" data-width="1080" data-height="1920"></section>
+    <audio id="trilha" class="clip" src="assets/trilha.wav" data-start="0"
+      data-duration="19.5" data-track-index="1" data-track-kind="audio" data-volume="0.80"></audio>
+  </main>
+  <script>
+    window.__timelines = window.__timelines || {};
+    const tl = gsap.timeline({paused: true});
+    window.__timelines["guias-sob-medida"] = tl;
+  </script>
+</body>
+</html>

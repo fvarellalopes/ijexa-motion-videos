@@ -1,0 +1,125 @@
+/* Renderiza a VSL quadro a quadro e confere a diagramação sem depender de olho humano. */
+const fs = require("fs");
+const path = require("path");
+const { chromium } = require("/caminho/node_modules/playwright");
+
+const CHROME = "/caminho/.hermes/tools/chromium-1208/chrome-linux64/chrome";
+const ROOT = __dirname;
+const FPS = 30;
+const DUR = 38.4;
+
+const modo = process.argv[2] || "qa";
+const alvo = path.join(ROOT, "index.html");
+
+(async () => {
+  const browser = await chromium.launch({
+    executablePath: CHROME,
+    args: ["--no-sandbox", "--disable-gpu", "--font-render-hinting=none", "--force-color-profile=srgb"],
+  });
+  const page = await browser.newPage({ viewport: { width: 1080, height: 1920 }, deviceScaleFactor: 1 });
+  const erros = [];
+  page.on("pageerror", (e) => erros.push("pageerror: " + e.message));
+  page.on("console", (m) => {
+    if (m.type() === "error") erros.push("console: " + m.text());
+  });
+
+  await page.goto("file://" + alvo, { waitUntil: "load" });
+  await page.evaluate(async () => {
+    await document.fonts.ready;
+    await Promise.all(
+      [...document.images].map((i) => (i.complete ? null : new Promise((r) => (i.onload = i.onerror = r))))
+    );
+  });
+  const pronto = await page.evaluate(() => ({
+    desenho: typeof window.__frame === "function",
+    quadro: typeof window.__duracao === "number" ? window.__duracao : null,
+    blocos: (window.__legendas || []).length,
+    fontes: ["700 20px Manrope", "500 20px Bodoni"].map((f) => document.fonts.check(f)),
+    faltando: [...document.images].filter((i) => !i.naturalWidth).map((i) => i.getAttribute("src")),
+    duracaoReal: window.__desenho ? window.__desenho.duration() : null,
+  }));
+  console.log("pronto", JSON.stringify(pronto));
+  if (erros.length) console.log("ERROS", erros.join(" | "));
+
+  if (modo === "qa") {
+    const amostras = [];
+    for (let t = 0; t <= DUR - 0.05; t += 0.4) amostras.push(Math.round(t * 100) / 100);
+    const problemas = [];
+    for (const t of amostras) {
+      const out = await page.evaluate((tempo) => {
+        window.__frame(tempo);
+        const seletor =
+          "h1,h2,p,.marca,.cap,.chip span,.chip small,.rotulos span,.bloco,.pilula span,.pilula .seta,.endereco,.nota,.sete-txt,.olho,.frase,.contas";
+        const vis = [];
+        for (const el of document.querySelectorAll(seletor)) {
+          let op = 1, no = el;
+          while (no && no !== document.body) {
+            op *= parseFloat(getComputedStyle(no).opacity || "1");
+            no = no.parentElement;
+          }
+          const r = el.getBoundingClientRect();
+          if (op < 0.15 || r.width < 2 || r.height < 2) continue;
+          vis.push({
+            sel: el.className || el.tagName,
+            txt: (el.textContent || "").trim().slice(0, 42),
+            l: Math.round(r.left), t: Math.round(r.top), rr: Math.round(r.right), b: Math.round(r.bottom),
+            op: +op.toFixed(2),
+          });
+        }
+        return vis;
+      }, t);
+      for (const v of out) {
+        if (v.l < 40 || v.rr > 1040 || v.t < 60 || v.b > 1700) {
+          problemas.push(`t=${t} fora da margem: ${v.txt} [${v.l},${v.t},${v.rr},${v.b}] op=${v.op}`);
+        }
+      }
+      for (let i = 0; i < out.length; i++)
+        for (let j = i + 1; j < out.length; j++) {
+          const a = out[i], b = out[j];
+          const ox = Math.min(a.rr, b.rr) - Math.max(a.l, b.l);
+          const oy = Math.min(a.b, b.b) - Math.max(a.t, b.t);
+          if (ox > 6 && oy > 6) {
+            const legenda = /bloco/.test(a.sel) || /bloco/.test(b.sel);
+            if (!legenda) problemas.push(`t=${t} sobreposição: "${a.txt}" x "${b.txt}"`);
+          }
+        }
+    }
+    console.log("amostras", amostras.length, "problemas", problemas.length);
+    console.log(problemas.slice(0, 40).join("\n"));
+    fs.writeFileSync(path.join(ROOT, "qa.txt"), problemas.join("\n") + "\n");
+    await browser.close();
+    return;
+  }
+
+  if (modo === "stills") {
+    const dir = path.join(ROOT, "stills");
+    fs.mkdirSync(dir, { recursive: true });
+    const marcas = process.argv.slice(3).map(Number);
+    for (const t of marcas) {
+      await page.evaluate((x) => window.__frame(x), t);
+      await page.screenshot({ path: path.join(dir, `t-${t.toFixed(2)}.png`) });
+    }
+    console.log("stills", marcas.length);
+    await browser.close();
+    return;
+  }
+
+  // render completo
+  const dir = path.join(ROOT, "quadros");
+  fs.rmSync(dir, { recursive: true, force: true });
+  fs.mkdirSync(dir, { recursive: true });
+  const total = Math.round(DUR * FPS);
+  const t0 = Date.now();
+  for (let i = 0; i < total; i++) {
+    const t = i / FPS;
+    await page.evaluate((x) => window.__frame(x), t);
+    await page.screenshot({ path: path.join(dir, `f-${String(i).padStart(5, "0")}.jpg`), type: "jpeg", quality: 95 });
+    if (i % 120 === 0) console.log(`quadro ${i}/${total} ${((Date.now() - t0) / 1000).toFixed(0)}s`);
+  }
+  console.log("render ok", total, "quadros em", ((Date.now() - t0) / 1000).toFixed(0), "s");
+  if (erros.length) console.log("ERROS", erros.join(" | "));
+  await browser.close();
+})().catch((e) => {
+  console.error("FALHOU", e);
+  process.exit(1);
+});

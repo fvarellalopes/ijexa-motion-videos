@@ -1,0 +1,35 @@
+@font-face{font-family:Roman;src:url("assets/serif.otf")} 
+@font-face{font-family:Roman;src:url("assets/italico.otf");font-style:italic}
+@font-face{font-family:Sans;src:url("assets/sans.otf")}
+*{box-sizing:border-box}
+body{margin:0;background:#211013;color:#fffdf8}
+main,section{position:absolute;width:1080px;height:1920px;overflow:hidden}
+section{inset:0;background:#211013}
+h1,p{margin:0;font-weight:400}
+.macro{position:absolute;width:2020px;height:2020px;left:-485px;top:-110px;object-fit:cover}
+.abertura-foto{width:2160px;height:2160px;left:-520px;top:-122px}
+.detalhe-foto{width:1850px;height:1850px;left:-366px;top:-302px}
+.sombra{position:absolute;inset:0;background:linear-gradient(180deg,rgba(27,12,15,.4),transparent 30%,transparent 53%,#211013 85%)}
+.abertura-titulo,.detalhe-titulo{position:absolute;left:128px;top:1052px;font:108px/.98 Roman,serif;letter-spacing:-5px;color:#fffdf8;text-shadow:0 2px 18px #13090a}
+.detalhe-titulo{top:1060px;font-size:118px}
+.papel{background:radial-gradient(ellipse at 65% 45%,#fffdf8,#f0e3ce 75%);color:#4b2d12}
+.arco{position:absolute;left:348px;top:240px;width:615px;height:1070px;border-radius:310px 310px 0 0;background:radial-gradient(ellipse at 56% 34%,#a93542,#631d2f 62%,#481421)}
+.produto{position:absolute;left:202px;top:234px;width:900px;height:1080px;display:grid;place-items:center}
+.produto img{width:1060px;height:1060px;object-fit:contain;max-width:none}
+.marca{position:absolute;left:128px;top:228px;font:28px/1.15 Sans,sans-serif;letter-spacing:.21em}
+.retrato-titulo{position:absolute;left:128px;top:1010px;font:103px/.84 Roman,serif;letter-spacing:-5px}
+.fim .arco{left:257px;top:254px;width:568px;height:856px}
+.fim .produto{left:45px;top:209px;width:984px;height:955px}
+.fim .produto img{width:1000px;height:1000px}
+.fim .marca{width:100%;left:0;top:1050px;text-align:center}
+.fecho-titulo{position:absolute;left:0;top:1095px;width:100%;text-align:center;font:96px/.96 Roman,serif;letter-spacing:-4px}
+.abertura-titulo{left:0;width:100%;top:245px;text-align:center}
+.detalhe-foto{width:2030px;height:2030px;left:-450px;top:-315px}
+.detalhe-titulo{display:none}
+.arco{left:405px;width:563px}
+.retrato-titulo{top:995px;font-size:88px}
+.fim .arco{left:269px;top:218px;width:542px;height:770px}
+.fim .produto{left:99px;top:154px;width:882px;height:882px}
+.fim .produto img{width:882px;height:882px}
+.fim .marca{top:1076px}
+.fecho-titulo{top:1120px;font-size:88px}

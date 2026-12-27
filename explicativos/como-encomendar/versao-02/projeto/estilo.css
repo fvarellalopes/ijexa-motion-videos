@@ -1,0 +1,89 @@
+@font-face { font-family: Bodoni; src: url(assets/BodoniModa.ttf); font-weight: 400 900; }
+@font-face { font-family: Bodoni; src: url(assets/BodoniModa-Italic.ttf); font-weight: 400 900; font-style: italic; }
+@font-face { font-family: Manrope; src: url(assets/manrope.ttf); font-weight: 200 800; }
+* { box-sizing: border-box; }
+html, body, #palco { margin: 0; width: 1080px; height: 1920px; overflow: hidden; }
+#palco { position: relative; background: #1c1615; }
+h1, p, figure { margin: 0; }
+.cena {
+  position: absolute; inset: 0; overflow: hidden;
+  --texto: #231612; --realce: #82481f; --ouro: #ad7d44;
+  color: var(--texto); background: #f8efe2;
+  font: 690 36px/1.12 Manrope, sans-serif;
+}
+.editorial { background: linear-gradient(118deg, #f4e6d1, #fdfdfd 58%, #f9f7f1); }
+.escolha { background: linear-gradient(115deg, #e9eeeb, #fdfdfd 58%, #f9f8ef); --realce: #24544d; --ouro: #7c927c; }
+.envio { background: linear-gradient(118deg, #f0e0c6, #fdfdfd 58%, #f9f6ef); }
+.macro-cena, .encerramento { --texto: #fff4e2; --realce: #ffda9f; --ouro: #d9ab67; background: #1e1517; }
+.abertura .palco-foto, .escolha .palco-foto, .envio .palco-foto {
+  position: absolute; left: 331px; top: 195px; width: 749px; height: 905px;
+  mask-image: linear-gradient(to right, transparent, black 12%), linear-gradient(to bottom, transparent 0, black 3%, black 97%, transparent 100%);
+  mask-composite: intersect; overflow: hidden;
+}
+.palco-foto figure { position: absolute; inset: 0; overflow: hidden; }
+.palco-foto img { display: block; height: 100%; width: 100%; object-fit: contain; }
+.macro-cena .palco-foto { position: absolute; inset: 0; overflow: hidden; }
+.macro-cena .palco-foto img { object-fit: cover; object-position: 50% 48%; }
+.pedido .palco-foto img, .pagamento .palco-foto img { object-position: 50% 61%; }
+.macro-cena .palco-foto::after {
+  content: ""; position: absolute; z-index: 1; inset: 0; pointer-events: none;
+  background: linear-gradient(to bottom, #1c1119 0%, #1c1119ef 12%, #2112199e 24%, transparent 37%, transparent 51%, #1d151b8c 59%, #1e1517 77%);
+}
+.cabecalho { position: absolute; z-index: 3; top: 278px; left: 82px; width: 448px; }
+.abertura .cabecalho { top: 302px; width: 420px; }
+.macro-cena .cabecalho { width: 843px; }
+.etapa {
+  color: var(--realce); display: flex; align-items: center; gap: 15px;
+  letter-spacing: .09em; font-size: 31px; font-weight: 790;
+  text-shadow: 0 2px 12px #0002;
+}
+.etapa::after { content: ""; display: block; height: 1px; width: 125px; background: var(--ouro); }
+h1 {
+  font: 660 105px/.88 Bodoni, serif; font-variation-settings: "opsz" 43;
+  letter-spacing: -.048em; margin-top: 28px;
+}
+h1 em { color: var(--realce); font-weight: 630; }
+.abertura h1 { font-size: 92px; }
+.escolha h1 { font-size: 94px; }
+.abertura .regua { top: 616px; }
+.abertura .legenda-foto { top: 662px; font-size: 44px; }
+.envio h1 { font-size: 69px; }
+.envio .legenda-foto { display: none; }
+.detalhes h1 { font-size: 93px; }
+.regua { position: absolute; z-index: 3; left: 89px; top: 559px; width: 248px; height: 2px;
+  background: linear-gradient(90deg, var(--ouro), transparent); transform-origin: left center; }
+.macro-cena .regua { top: 498px; }
+.legenda-foto {
+  position: absolute; z-index: 3; top: 625px; left: 86px; width: 360px;
+  color: var(--realce); font: 680 47px/.99 Bodoni, serif; font-variation-settings: "opsz" 32;
+}
+.macro-cena .legenda-foto { top: 1038px; left: 83px; width: 850px; font-size: 42px; text-shadow: 0 2px 15px #180e15, 0 0 21px #160b12; }
+.pedido .legenda-foto, .pagamento .legenda-foto { display: none; }
+figure.troca-entrada, .legenda-foto.troca-entrada { opacity: 0; }
+.selo, .canto, .divisor { position: absolute; display: block; background: url(assets/cartela-ornamentos.png) no-repeat; background-size: 1536px 1024px; pointer-events: none; }
+.selo { width: 266px; height: 254px; background-position: -939px -620px; bottom: 250px; right: 79px; opacity: .27; }
+.macro-cena .selo { opacity: .46; }
+.trilha-visual { position: absolute; z-index: 4; left: 82px; top: 975px; display: flex; align-items: center; gap: 19px; }
+.escolha-opcao { padding: 13px 28px; border: 1px solid #ebbe87; border-radius: 100px; background: #24171bd9; font-weight: 780; }
+.entre { color: var(--realce); font-size: 30px; }
+.rota { top: 626px; display: grid; gap: 33px; width: 345px; color: var(--texto); }
+.rota p { font-size: 30px; line-height: 1.2; padding-left: 18px; border-left: 2px solid var(--ouro); }
+.rota strong { display: block; color: var(--realce); font-size: 34px; margin-bottom: 6px; }
+.encerramento { text-align: center; background: radial-gradient(ellipse at 47% 26%, #684037, #301a24 54%, #19131b 82%); }
+.encerramento .cabecalho { inset: 593px 136px auto 86px; width: auto; text-align: center; }
+.encerramento h1 { font-size: 111px; margin-top: 0; }
+.marca {
+  position: absolute; z-index: 3; left: 350px; top: 251px; width: 325px; height: 325px;
+  border-radius: 50%; box-shadow: 0 0 0 3px #f0bf7b, 0 0 0 20px #dfa66831, 0 10px 150px #f2bb7180;
+}
+.marca img { display: block; width: 100%; height: 100%; border-radius: 50%; }
+.numero { position: absolute; left: 176px; top: 887px; width: 674px; padding: 24px 0; border-block: 1px solid #dfa86b; font-size: 69px; letter-spacing: -.05em; font-weight: 820; }
+.canto { width: 220px; height: 189px; background-position: -927px -40px; top: 178px; left: 74px; scale: .85; transform-origin: top left; }
+.canto.oposto { top: auto; left: auto; bottom: 215px; right: 81px; rotate: 180deg; transform-origin: center; }
+.divisor { width: 758px; height: 88px; background-position: -65px -23px; left: 135px; bottom: 355px; scale: .94; }
+.legenda { position: absolute; z-index: 11; left: 83px; width: 865px; bottom: 674px; text-align: center; color: #fff8ea; }
+.legenda p { display: inline-block; background: #231812f4; padding: 12px 24px 14px; border-radius: 13px;
+  box-shadow: 0 4px 21px #0003; font: 810 53px/1.09 Manrope, sans-serif; letter-spacing: -.031em; white-space: nowrap; }
+.virada { position: absolute; inset: 0; overflow: hidden; z-index: 9; pointer-events: none; }
+.lamina { position: absolute; inset: -110px -230px; border-inline: 8px solid #f1ca87; transform: skewX(-13deg);
+  background: linear-gradient(100deg, #d4a66a 0%, #221a1d 6%, #2d2025 94%, #d4a66a 100%); box-shadow: 0 0 50px #160c1280; }

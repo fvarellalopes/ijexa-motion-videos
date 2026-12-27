@@ -1,0 +1,355 @@
+
+<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 1024 1024">
+  <defs>
+    <linearGradient id="silk" x1="0" y1="0" x2="1" y2=".2">
+      <stop stop-color="#292a2d"/>
+      <stop offset=".27" stop-color="#17181b"/>
+      <stop offset=".55" stop-color="#111214"/>
+      <stop offset=".8" stop-color="#1e1e21"/>
+      <stop offset="1" stop-color="#303033"/>
+    </linearGradient>
+    <linearGradient id="edge" x1="0" y1="0" x2="1" y2="0">
+      <stop stop-color="#55565b"/>
+      <stop offset=".3" stop-color="#25262a"/>
+      <stop offset="1" stop-color="#101113"/>
+    </linearGradient>
+    <linearGradient id="satin-light" x1="0" y1="0" x2="1" y2="0">
+      <stop stop-color="#73747a" stop-opacity="0"/>
+      <stop offset=".45" stop-color="#73747a" stop-opacity=".2"/>
+      <stop offset="1" stop-color="#73747a" stop-opacity="0"/>
+    </linearGradient>
+    <radialGradient id="ivory" cx=".32" cy=".22" r=".85">
+      <stop stop-color="#fff"/>
+      <stop offset=".55" stop-color="#fcfcfb"/>
+      <stop offset=".82" stop-color="#e9e9e6"/>
+      <stop offset="1" stop-color="#c5c6c3"/>
+    </radialGradient>
+    <radialGradient id="pearl" cx=".35" cy=".22" r=".8">
+      <stop stop-color="#fff"/>
+      <stop offset=".65" stop-color="#fafaf8"/>
+      <stop offset="1" stop-color="#c8cac7"/>
+    </radialGradient>
+    <radialGradient id="scarlet" cx=".32" cy=".23" r=".83">
+      <stop stop-color="#ff4050"/>
+      <stop offset=".4" stop-color="#f51029"/>
+      <stop offset=".73" stop-color="#e6001b"/>
+      <stop offset="1" stop-color="#a90014"/>
+    </radialGradient>
+    <linearGradient id="petal" x1="0" y1="0" x2=".7" y2="1">
+      <stop stop-color="#ff4c54"/>
+      <stop offset=".3" stop-color="#ff172e"/>
+      <stop offset=".72" stop-color="#e8001b"/>
+      <stop offset="1" stop-color="#a90017"/>
+    </linearGradient>
+    <linearGradient id="petal-fold" x1="0" y1="0" x2="1" y2="1">
+      <stop stop-color="#ff5b5b"/>
+      <stop offset=".3" stop-color="#ff132c"/>
+      <stop offset="1" stop-color="#d0001b"/>
+    </linearGradient>
+    <radialGradient id="pearl-shell" cx=".3" cy=".25" r=".85">
+      <stop stop-color="#fffef0"/>
+      <stop offset=".55" stop-color="#f7e8c8"/>
+      <stop offset=".85" stop-color="#d9c7a7"/>
+      <stop offset="1" stop-color="#a79b85"/>
+    </radialGradient>
+    <linearGradient id="metal" x1="0" y1="0" x2="1" y2="1">
+      <stop stop-color="#fffef0"/>
+      <stop offset=".2" stop-color="#d3c8ad"/>
+      <stop offset=".4" stop-color="#fffef1"/>
+      <stop offset=".62" stop-color="#a99e86"/>
+      <stop offset=".8" stop-color="#eee8d6"/>
+      <stop offset="1" stop-color="#a89d86"/>
+    </linearGradient>
+    <linearGradient id="clasp" x1="0" y1="0" x2="0" y2="1">
+      <stop stop-color="#ff4a4b"/>
+      <stop offset=".28" stop-color="#ff1727"/>
+      <stop offset=".65" stop-color="#e00016"/>
+      <stop offset="1" stop-color="#a50012"/>
+    </linearGradient>
+    <pattern id="ribs" width="7" height="20" patternUnits="userSpaceOnUse" x="0" y="0">
+      <path d="M1 0H3V20H1Z" fill="#07090c" opacity=".65"/>
+      <path d="M3 0H4V20H3Z" fill="#55565a" opacity=".34"/>
+      <path d="M4 0H5V20H4Z" fill="#77777a" opacity=".17"/>
+      <path d="M0 3 1 2V5L0 6ZM0 11 1 10V13L0 15ZM0 19 1 17V20H0Z" fill="#8b8b8e" opacity=".2"/>
+      <path d="M5 1 6 0V3L5 4ZM5 9 6 8V11L5 12ZM5 17 6 16V19L5 20Z" fill="#050608" opacity=".5"/>
+    </pattern>
+    <pattern id="pearl-ridges" width="2" height="3" patternUnits="userSpaceOnUse" x="0" y="0">
+      <path d="M0 0Q2 1 0 3H1Q3 1 1 0Z" fill="#bdbeb8" opacity=".22"/>
+    </pattern>
+    <path id="dress-outline" d="M428 0H591C600 17 599 37 608 56 620 81 652 92 691 105 728 117 759 129 765 159 771 181 751 220 735 261 717 309 700 355 684 404 665 460 655 515 653 569 651 620 660 661 673 704 691 764 707 821 712 872 715 896 711 904 715 920 719 933 711 945 711 956 708 985 672 999 632 1004 580 1011 520 1009 469 1009 404 1009 329 1007 287 992 256 980 243 965 241 939 237 929 239 919 240 904 240 848 253 787 269 733 285 681 301 640 305 596 312 541 304 489 295 439 284 380 272 327 260 277 249 231 241 188 241 153 237 129 245 112 265 100 291 87 325 85 355 72 393 56 416 37 424 16Z"/>
+    <clipPath id="dress-clip">
+      <use href="#dress-outline"/>
+    </clipPath>
+    <g id="bead">
+      <path d="M-3-11H3L4-9C12-8 13 3 9 8 7 12-3 13-8 8-13 3-11-7-4-9Z" fill="url(#scarlet)"/>
+      <path d="M-8-4C-7-9 3-11 8-5 3-8-4-7-8-4Z" fill="#ff7b83" opacity=".48"/>
+      <path d="M-7 7C-1 11 7 9 9 5 8 11-1 13-7 7Z" fill="#9c0016" opacity=".5"/>
+    </g>
+    <g id="light-bead">
+      <path d="M-3-11H3L4-9C12-8 13 3 9 8 7 12-3 13-8 8-13 3-11-7-4-9Z" fill="url(#pearl)"/>
+      <path d="M-8-4C-7-9 3-11 8-5 3-8-4-7-8-4Z" fill="#fff"/>
+      <path d="M-7 7C-1 11 7 9 9 5 8 11-3 13-7 7Z" fill="#b9b9b8" opacity=".35"/>
+    </g>
+    <g id="drop">
+      <path d="M-3-16H3L4-12C12-11 16-3 15 5 13 13 7 17 0 16-9 16-16 11-15 3-15-4-11-11-4-12Z" fill="url(#ivory)"/>
+      <path d="M-3-16H3L4-12C12-11 16-3 15 5 13 13 7 17 0 16-9 16-16 11-15 3-15-4-11-11-4-12Z" fill="url(#pearl-ridges)" opacity=".7"/>
+      <path d="M-3-11C-9-7-12 3-8 9-12 5-13-1-9-7Z" fill="#fff" opacity=".85"/>
+    </g>
+    <g id="rose">
+      <path d="M-17 3C-25 0-23-7-19-9-24-16-15-21-11-20-9-27 0-24 4-21 11-25 19-19 19-13 27-12 25-3 21 1 25 8 19 16 13 16 11 24 1 24-4 20-11 25-20 19-19 13-25 11-23 5-17 3Z" fill="#8c0011" opacity=".35" transform="translate(1 2)"/>
+      <path d="M-17 3C-25 0-23-7-19-9-24-16-15-21-11-20-9-27 0-24 4-21 11-25 19-19 19-13 27-12 25-3 21 1 25 8 19 16 13 16 11 24 1 24-4 20-11 25-20 19-19 13-25 11-23 5-17 3Z" fill="url(#scarlet)"/>
+      <g fill="url(#petal-fold)">
+        <path d="M-20-9C-19-17-13-20-7-17-15-12-16-4-11 4-21 1-25-3-20-9Z"/>
+        <path d="M-9-20C-1-27 12-21 15-15 8-17 3-15-1-11-7-13-12-15-9-20Z"/>
+        <path d="M13-15C21-16 25-9 21-3 19-9 13-9 8-7 9-12 12-13 13-15Z"/>
+        <path d="M21-3C27 7 17 16 11 16 16 11 17 4 12 0 16 1 20 0 21-3Z"/>
+        <path d="M11 16C8 24-3 24-8 19 1 20 5 15 5 9 8 11 9 13 11 16Z"/>
+        <path d="M-8 19C-17 23-24 13-20 7-17 13-11 13-4 9-8 13-11 16-8 19Z"/>
+      </g>
+      <path d="M-12-5C-11-13-1-16 5-12 13-15 19-7 15 0 17 8 9 15 1 13-7 16-16 9-15 3-19-1-16-4-12-5Z" fill="url(#petal)"/>
+      <path d="M-12-5C-11 5-4 11 5 9 13 8 15 3 15 0 20 7 9 16 1 13-7 16-16 9-15 3-19-1-16-4-12-5Z" fill="url(#petal-fold)"/>
+      <path d="M-11-5C-11-11-1-15 5-11 0-12-5-9-7-4-8 3-1 8 7 7-3 12-15 4-11-5Z" fill="#ff4b54"/>
+      <path d="M5-11C13-11 16-4 12 3 9 8 3 9-3 5 7 7 11 1 9-4 8-8 7-9 5-11Z" fill="url(#petal)"/>
+      <path d="M-4-5C0-9 8-7 8-1 8 4 1 7-3 3 3 4 5 0 3-1 1-4-1-4-1-1L0 1C-4 1-7-1-4-5Z" fill="url(#petal-fold)"/>
+      <path d="M-3-4C0-7 5-5 5-3 1-4-1-1 1 1-1 1-3-1-3-4Z" fill="#ad0018"/>
+      <path d="M-15 5C-11 15 3 17 12 9 7 16-7 20-15 11Z" fill="#ff6b69" opacity=".55"/>
+    </g>
+    <g id="small-seal">
+      <path d="M-5-11C1-15 8-9 9-3 12 4 7 11 0 12-8 12-12 5-9-1Z" fill="url(#scarlet)"/>
+      <path d="M-5-5C-1-9 5-5 5 0 5 5 0 8-4 5-8 3-7-3-5-5Z" fill="#fff1d5"/>
+      <path d="M-3-3C0-5 3-3 3 0 1-1-1 0-1 3-3 1-4-1-3-3Z" fill="#bca98b"/>
+      <path d="M-7-7C-9-3-8 4-4 8-8 7-11 1-9-4Z" fill="#ff5b60"/>
+    </g>
+  </defs>
+
+  <g id="background">
+    <path d="M0 0H1024V1024H0Z" fill="#fdfdfd"/>
+  </g>
+
+  <g id="backning-screw">
+    <path d="M421 0H609C615 5 611 15 601 17L429 12C421 11 417 5 421 0Z" fill="#b9a18d"/>
+    <path d="M424 0H608C611 7 605 12 599 13L428 8Z" fill="url(#metal)"/>
+    <path d="M424 0H608C611 7 605 12 599 13L428 8Z" fill="url(#pearl-ridges)"/>
+  </g>
+
+  <g id="dress">
+    <use href="#dress-outline" fill="url(#silk)"/>
+    <g id="fabric-grain" clip-path="url(#dress-clip)">
+      <path d="M233 0H772V1024H233Z" fill="url(#ribs)"/>
+      <g fill="url(#satin-light)">
+        <path d="M431 0H441C433 71 396 111 376 177 349 276 356 379 371 471 389 581 360 667 331 760 308 836 299 928 312 1000L297 999C284 908 301 819 321 753 351 651 376 576 359 472 341 365 336 276 365 173 385 108 425 56 431 0Z"/>
+        <path d="M457 0H465C459 93 421 140 409 220 397 301 409 383 417 457 429 564 408 655 387 747 367 836 367 928 377 1008L364 1007C355 916 355 831 376 743 397 649 417 563 405 459 399 380 384 301 397 219 409 140 448 76 457 0Z"/>
+        <path d="M481 0H489C487 88 459 163 452 241 444 319 453 401 457 475 463 576 443 675 432 768 421 859 424 941 432 1009H421C412 920 411 847 423 763 436 667 453 576 447 476 443 395 433 319 440 240 448 160 476 81 481 0Z"/>
+        <path d="M509 0H517C515 99 503 169 499 247 496 336 508 421 504 501 500 596 487 691 484 781 480 867 485 940 489 1009H479C473 928 469 855 473 780 479 683 491 596 493 500 497 416 485 336 488 247 492 167 507 87 509 0Z"/>
+        <path d="M540 0H548C552 92 545 179 545 265 545 356 556 436 555 519 552 611 540 697 540 787 540 867 547 940 552 1008H540C535 928 529 860 529 784 529 692 540 605 544 519 547 435 535 356 535 265 535 176 544 88 540 0Z"/>
+        <path d="M567 0H575C584 84 595 160 593 244 592 331 585 407 588 487 592 577 597 665 593 753 588 844 596 927 603 1005L592 1007C584 921 577 840 581 752 585 660 581 576 577 487 573 405 581 328 583 244 585 159 576 83 567 0Z"/>
+        <path d="M596 49C615 108 640 148 645 221 649 299 625 375 621 451 615 536 632 623 636 697 640 776 633 847 645 927L655 1000 644 1003C633 940 625 871 624 804 625 745 627 699 620 640 611 572 604 511 611 449 617 372 639 296 635 221 632 156 608 108 587 53Z"/>
+        <path d="M660 97C688 140 708 177 699 239 689 307 668 359 655 421 640 487 640 545 647 601L640 604C629 540 631 483 645 419 660 351 680 300 688 236 696 179 677 140 651 101Z"/>
+      </g>
+      <path d="M244 144C249 228 285 344 299 441 316 551 311 616 284 696 255 785 240 867 244 939 251 972 272 985 299 995 265 980 256 960 256 929 255 848 276 772 301 695 328 609 323 540 307 440 292 337 257 227 253 145Z" fill="url(#edge)" opacity=".65"/>
+      <path d="M749 137C775 165 755 204 736 256 709 329 681 407 667 479 653 545 652 589 661 640 680 736 712 827 712 899 709 935 713 955 699 975 708 951 703 931 703 900 703 827 672 736 655 641 644 585 647 539 660 476 676 400 704 324 729 253 747 203 765 167 749 137Z" fill="#060709" opacity=".35"/>
+      <path d="M244 949C269 989 356 1001 469 1003 587 1007 673 996 708 961L708 977C668 1009 572 1012 468 1011 351 1011 272 999 249 971Z" fill="#08090b" opacity=".25"/>
+    </g>
+  </g>
+
+  <g id="neckline-cords">
+    <path d="M412 32C377 36 335 73 313 111 285 159 276 208 279 257 281 323 292 391 297 448L312 595C321 673 329 724 348 777 369 845 396 908 436 939L431 945C388 912 361 848 341 780 321 724 312 673 305 596L289 449C284 392 273 323 271 257 268 205 277 156 305 107 329 65 371 29 412 24Z" fill="#8e0016"/>
+    <path d="M604 37C639 41 673 69 697 105 725 148 731 192 728 236 723 300 704 365 696 421 687 479 681 531 675 584 668 645 655 704 637 757 620 815 595 879 556 920L525 943 521 936C567 907 603 836 628 755 647 700 660 643 667 583 673 531 679 477 688 420 696 364 715 299 720 236 723 191 717 151 689 109 667 75 636 49 603 45Z" fill="#a00017"/>
+  </g>
+
+  <g id="inner-neckline-pearls">
+    <use href="#light-bead" transform="translate(400 51) rotate(27) scale(.8)"/>
+    <use href="#light-bead" transform="translate(392 64) rotate(20) scale(.8 .8)"/>
+    <use href="#light-bead" transform="translate(393 76) rotate(9) scale(.8)"/>
+    <use href="#light-bead" transform="translate(393 91) scale(.8)"/>
+    <use href="#light-bead" transform="translate(396 103) rotate(-12) scale(.8)"/>
+    <use href="#light-bead" transform="translate(401 115) rotate(-20) scale(.8 .8)"/>
+    <use href="#light-bead" transform="translate(405 137) rotate(-15) scale(.9 .9)"/>
+    <use href="#light-bead" transform="translate(416 157) rotate(-28) scale(.85 .85)"/>
+    <use href="#light-bead" transform="translate(420 180) rotate(-25) scale(.9 .9)"/>
+    <use href="#light-bead" transform="translate(439 225) rotate(26) scale(.9 .9)"/>
+    <use href="#light-bead" transform="translate(487 256) rotate(8)"/>
+    <use href="#light-bead" transform="translate(524 257) rotate(-10)"/>
+    <use href="#light-bead" transform="translate(560 223) rotate(-38) scale(.9 .9)"/>
+    <use href="#light-bead" transform="translate(575 223) rotate(-35) scale(.9 .9)"/>
+    <use href="#light-bead" transform="translate(604 179) rotate(29) scale(.9 .9)"/>
+    <use href="#light-bead" transform="translate(631 145) rotate(27) scale(.85 .85)"/>
+    <use href="#light-bead" transform="translate(640 123) rotate(15) scale(.8)"/>
+    <use href="#light-bead" transform="translate(641 108) rotate(10) scale(.8 .8)"/>
+    <use href="#light-bead" transform="translate(641 93) rotate(9) scale(.8)"/>
+    <use href="#light-bead" transform="translate(636 79) rotate(-20) scale(.8 .8)"/>
+    <use href="#light-bead" transform="translate(632 65) rotate(-35) scale(.8 .8)"/>
+    <use href="#light-bead" transform="translate(628 57) rotate(-25) scale(.7)"/>
+  </g>
+
+  <g id="neckline-floral-trim">
+    <g id="left-neckline-roses">
+      <use href="#bead" transform="translate(407 35) rotate(75)"/>
+      <use href="#bead" transform="translate(396 36) rotate(68)"/>
+      <use href="#bead" transform="translate(384 40) rotate(58)"/>
+      <use href="#bead" transform="translate(372 45) rotate(48)"/>
+      <use href="#bead" transform="translate(361 52) rotate(42)"/>
+      <use href="#bead" transform="translate(351 63) rotate(38)"/>
+      <use href="#light-bead" transform="translate(356 68) rotate(-30) scale(.85)"/>
+      <use href="#bead" transform="translate(339 75) rotate(35)"/>
+      <use href="#bead" transform="translate(331 87) rotate(27)"/>
+      <use href="#bead" transform="translate(323 99) rotate(25)"/>
+      <use href="#bead" transform="translate(315 111) rotate(20)"/>
+      <use href="#bead" transform="translate(308 125) rotate(17)"/>
+      <use href="#bead" transform="translate(301 137) rotate(15)"/>
+      <use href="#light-bead" transform="translate(295 152) rotate(13)"/>
+      <use href="#drop" transform="translate(289 169) rotate(12)"/>
+      <use href="#bead" transform="translate(285 193) rotate(5)"/>
+      <use href="#bead" transform="translate(283 212) rotate(-5)"/>
+      <use href="#bead" transform="translate(283 228) rotate(-8)"/>
+      <use href="#bead" transform="translate(281 247) rotate(-9)"/>
+      <use href="#bead" transform="translate(283 265) rotate(-11)"/>
+      <use href="#bead" transform="translate(283 285) rotate(-7)"/>
+      <use href="#bead" transform="translate(284 305) rotate(-7)"/>
+      <use href="#bead" transform="translate(287 325) rotate(-8)"/>
+      <use href="#light-bead" transform="translate(287 343) rotate(-8)"/>
+      <use href="#bead" transform="translate(291 371) rotate(-8) scale(1.2 1.2)"/>
+      <use href="#rose" transform="translate(287 372) rotate(-16) scale(1.05 1.05)"/>
+      <use href="#light-bead" transform="translate(291 401) rotate(-7)"/>
+      <use href="#bead" transform="translate(291 420) rotate(-5)"/>
+      <use href="#bead" transform="translate(293 440) rotate(-5)"/>
+      <use href="#bead" transform="translate(296 460) rotate(-5)"/>
+      <use href="#bead" transform="translate(299 479) rotate(-6)"/>
+      <use href="#bead" transform="translate(301 497) rotate(-7)"/>
+      <use href="#bead" transform="translate(304 515) rotate(-9)"/>
+      <use href="#bead" transform="translate(307 533) rotate(-9)"/>
+      <use href="#light-bead" transform="translate(308 551) rotate(-9)"/>
+      <use href="#small-seal" transform="translate(312 575) rotate(-8) scale(1.3 1.3)"/>
+      <use href="#bead" transform="translate(313 599) rotate(-10)"/>
+      <use href="#bead" transform="translate(319 617) rotate(-17)"/>
+      <use href="#bead" transform="translate(323 637) rotate(-18)"/>
+      <use href="#bead" transform="translate(325 656) rotate(-18)"/>
+      <use href="#bead" transform="translate(328 675) rotate(-17)"/>
+      <use href="#bead" transform="translate(332 693) rotate(-18)"/>
+      <use href="#bead" transform="translate(335 711) rotate(-18)"/>
+      <use href="#bead" transform="translate(339 728) rotate(-18)"/>
+      <use href="#light-bead" transform="translate(341 747) rotate(-18)"/>
+      <use href="#rose" transform="translate(348 777) rotate(-12) scale(1.12)"/>
+      <use href="#light-bead" transform="translate(356 805) rotate(-24)"/>
+      <use href="#bead" transform="translate(360 823) rotate(-24)"/>
+      <use href="#bead" transform="translate(367 843) rotate(-26)"/>
+      <use href="#bead" transform="translate(375 861) rotate(-28)"/>
+      <use href="#bead" transform="translate(383 879) rotate(-30)"/>
+      <use href="#bead" transform="translate(392 896) rotate(-35)"/>
+      <use href="#bead" transform="translate(404 912) rotate(-40)"/>
+      <use href="#bead" transform="translate(416 924) rotate(-47)"/>
+      <use href="#light-bead" transform="translate(432 937) rotate(12)"/>
+    </g>
+    <g id="right-neckline-roses">
+      <use href="#bead" transform="translate(609 44) rotate(-35) scale(.8 .8)"/>
+      <use href="#bead" transform="translate(619 47) rotate(-35) scale(.8 .8)"/>
+      <use href="#bead" transform="translate(631 53) rotate(-35) scale(.8 .8)"/>
+      <use href="#bead" transform="translate(643 65) rotate(-35) scale(.8 .8)"/>
+      <use href="#bead" transform="translate(676 89) rotate(-30) scale(.8 .8)"/>
+      <use href="#bead" transform="translate(687 99) rotate(-25) scale(.8 .8)"/>
+      <use href="#bead" transform="translate(695 111) rotate(-22) scale(.8 .8)"/>
+      <use href="#bead" transform="translate(703 123) rotate(-20) scale(.8 .8)"/>
+      <use href="#bead" transform="translate(708 137) rotate(-17) scale(.8)"/>
+      <use href="#bead" transform="translate(713 152) rotate(-12) scale(.8)"/>
+      <use href="#light-bead" transform="translate(720 176) rotate(-12)"/>
+      <use href="#small-seal" transform="translate(723 199) rotate(-5) scale(1.3)"/>
+      <use href="#bead" transform="translate(725 223) rotate(-5)"/>
+      <use href="#bead" transform="translate(724 241) rotate(5)"/>
+      <use href="#bead" transform="translate(721 261) rotate(8)"/>
+      <use href="#bead" transform="translate(719 280) rotate(10)"/>
+      <use href="#bead" transform="translate(716 299) rotate(12)"/>
+      <use href="#bead" transform="translate(712 317) rotate(14)"/>
+      <use href="#bead" transform="translate(708 336) rotate(14)"/>
+      <use href="#bead" transform="translate(703 353) rotate(15)"/>
+      <use href="#rose" transform="translate(707 393) rotate(8) scale(1.08)"/>
+      <use href="#light-bead" transform="translate(704 425) rotate(-4)"/>
+      <use href="#bead" transform="translate(701 441) rotate(5)"/>
+      <use href="#bead" transform="translate(697 459) rotate(9)"/>
+      <use href="#bead" transform="translate(693 476) rotate(9)"/>
+      <use href="#bead" transform="translate(691 493) rotate(7)"/>
+      <use href="#bead" transform="translate(687 512) rotate(8)"/>
+      <use href="#bead" transform="translate(684 529) rotate(8)"/>
+      <use href="#bead" transform="translate(680 545) rotate(10)"/>
+      <use href="#light-bead" transform="translate(676 571) rotate(8)"/>
+      <use href="#small-seal" transform="translate(673 592) rotate(8) scale(1.3 1.3)"/>
+      <use href="#light-bead" transform="translate(669 615) rotate(5)"/>
+      <use href="#bead" transform="translate(665 633) rotate(9)"/>
+      <use href="#bead" transform="translate(663 653) rotate(10)"/>
+      <use href="#bead" transform="translate(660 671) rotate(12)"/>
+      <use href="#bead" transform="translate(655 689) rotate(14)"/>
+      <use href="#bead" transform="translate(651 707) rotate(17)"/>
+      <use href="#bead" transform="translate(645 724) rotate(19)"/>
+      <use href="#bead" transform="translate(639 741) rotate(20)"/>
+      <use href="#rose" transform="translate(631 791) rotate(18) scale(1.05)"/>
+      <use href="#light-bead" transform="translate(624 817) rotate(30)"/>
+      <use href="#bead" transform="translate(612 835) rotate(29)"/>
+      <use href="#bead" transform="translate(604 851) rotate(30)"/>
+      <use href="#bead" transform="translate(593 868) rotate(31)"/>
+      <use href="#bead" transform="translate(583 883) rotate(32)"/>
+      <use href="#bead" transform="translate(571 900) rotate(38)"/>
+      <use href="#bead" transform="translate(555 913) rotate(43)"/>
+      <use href="#bead" transform="translate(540 927) rotate(43)"/>
+      <use href="#light-bead" transform="translate(524 939) rotate(-12)"/>
+    </g>
+  </g>
+
+  <g id="neckline-ribbon">
+    <use href="#rose" transform="translate(416 153) rotate(-13) scale(1.02)"/>
+    <use href="#rose" transform="translate(429 196) rotate(-20) scale(1.02)"/>
+    <use href="#rose" transform="translate(461 236) rotate(-12) scale(1.08 1.08)"/>
+    <use href="#drop" transform="translate(489 255) rotate(-2) scale(.8 .8)"/>
+    <use href="#drop" transform="translate(524 255) rotate(8) scale(.8)"/>
+    <use href="#rose" transform="translate(551 236) rotate(13) scale(1.08 1.08)"/>
+    <use href="#rose" transform="translate(595 199) rotate(26) scale(1.08)"/>
+    <use href="#rose" transform="translate(620 155) rotate(21)"/>
+    <use href="#drop" transform="translate(604 179) rotate(30) scale(.8 .8)"/>
+  </g>
+
+  <g id="necklace-clasp">
+    <path d="M499 244C505 241 512 244 517 244L517 265C512 269 504 268 497 264Z" fill="#8c8270" opacity=".5"/>
+    <path d="M499 244C505 243 512 245 517 244L516 265C509 268 503 265 499 264Z" fill="url(#metal)"/>
+    <path d="M499 245 516 247 501 251 516 255 501 259 515 264M503 245 512 265M499 253 509 245 516 260 503 264Z" fill="none" stroke="#8e826b" stroke-width="1"/>
+    <path d="M500 245 515 247 501 251 515 255 501 259 515 264M503 245 512 264M499 253 509 245 516 260 503 264Z" fill="none" stroke="#fff9e5" stroke-width="1"/>
+    <path d="M505 264C511 265 512 271 508 276 504 280 499 276 500 272 500 268 504 268 505 271 505 273 503 275 503 273 501 276 507 277 508 272 509 268 504 267 501 268L499 265Z" fill="url(#metal)"/>
+    <path d="M505 276 503 287C503 289 499 291 497 289 495 287 497 283 500 283 503 283 503 287 500 288 503 288 503 284 500 284 497 284 496 288 499 289 501 291 505 288 505 285L507 276Z" fill="url(#metal)"/>
+    <path d="M500 291 497 299 495 307 500 312 504 307 503 300 504 292Z" fill="url(#metal)"/>
+    <path d="M499 296 500 305 503 307 499 309 497 305Z" fill="#fffdf0"/>
+    <path d="M496 308C489 312 484 311 479 316 473 320 469 324 471 327 472 329 475 329 476 325 475 323 480 319 484 317 489 316 493 317 497 315 503 319 511 320 519 317 523 316 527 313 527 308 528 305 525 305 524 308 524 312 520 315 515 315 508 316 503 315 499 312Z" fill="url(#metal)"/>
+    <path d="M496 313C491 323 492 333 496 340L501 340C504 331 504 323 500 315Z" fill="url(#metal)"/>
+    <path d="M496 317 500 321 495 325 501 329 496 333 500 337" fill="none" stroke="#a99b7e" stroke-width="1"/>
+    <path d="M496 339C493 344 495 349 499 352 503 349 504 344 500 340Z" fill="url(#metal)"/>
+    <path d="M497 347C488 348 479 353 472 360 467 365 465 373 465 379 463 383 467 388 471 385 476 380 472 373 476 367 481 360 489 356 497 356 505 356 513 360 519 367 523 373 519 380 521 385 524 391 528 385 525 381 525 369 519 360 511 355 505 351 501 349 497 347Z" fill="url(#metal)"/>
+    <path d="M496 351C487 351 476 359 472 367 468 372 468 379 469 383L467 381C467 371 471 363 479 357 485 353 489 351 496 351ZM501 352C512 355 520 363 523 372 524 376 523 380 523 384L521 380C523 369 516 360 505 356Z" fill="#fffdf0"/>
+    <path d="M495 353C492 360 491 365 493 371L497 372 501 368C503 363 500 357 499 353Z" fill="url(#metal)"/>
+    <path d="M495 368C492 373 491 379 492 384 495 389 499 389 501 384 503 379 500 373 499 369Z" fill="url(#metal)"/>
+    <path d="M495 372 497 379 500 383 496 385 493 380Z" fill="#fffdf1"/>
+    <path d="M495 353C493 360 493 365 496 369L499 367 497 360 497 353Z" fill="url(#pearl-ridges)"/>
+  </g>
+
+  <g id="pendant">
+    <path d="M493 249C495 245 500 245 503 249L503 255C501 259 496 259 493 255Z" fill="url(#metal)"/>
+    <path d="M497 249C500 248 503 251 500 253 497 256 493 252 497 249Z" fill="#fff"/>
+    <path d="M495 256 501 256 503 263 499 268 493 264Z" fill="url(#metal)"/>
+    <use href="#small-seal" transform="translate(499 329) scale(1.2)"/>
+    <path d="M499 316C504 316 509 321 509 327 509 333 504 339 499 339 492 339 487 333 487 327 487 321 492 316 499 316Z" fill="#f2e1bb"/>
+    <path d="M499 319C504 319 507 323 507 328 507 332 503 336 499 336 493 336 489 332 489 327 489 323 493 319 499 319Z" fill="#e90023"/>
+    <path d="M499 321C501 324 504 323 504 327 504 331 500 332 497 331 493 331 492 328 493 325 495 327 497 328 499 327 496 327 496 324 499 321Z" fill="#ff6d72"/>
+    <path d="M492 323C493 320 497 319 500 320L497 321 493 324Z" fill="#ffb3a8"/>
+  </g>
+
+  <g id="waist-adjustment">
+    <path d="M444 917H515L519 948C519 955 515 959 508 960H449C443 959 439 955 440 948Z" fill="#78000e"/>
+    <path d="M444 916H515L516 928 516 951C516 956 512 959 507 959H449C443 959 440 955 441 949Z" fill="url(#clasp)"/>
+    <path d="M445 916H515V927H444Z" fill="#ff3c43"/>
+    <path d="M444 928H515V932H443Z" fill="#ffb4a7" opacity=".8"/>
+    <path d="M445 932H513V951C507 955 456 955 444 951Z" fill="url(#clasp)"/>
+    <path d="M444 952C456 957 501 957 515 952L513 957C497 961 459 960 445 956Z" fill="#a90014"/>
+    <path d="M471 960H481V971H471Z" fill="url(#metal)"/>
+    <use href="#small-seal" transform="translate(479 977) scale(1.1)"/>
+    <path d="M464 959C460 968 461 976 467 980 472 984 472 992 472 1000L476 1024H483L477 997C476 987 475 980 469 976 465 973 464 967 468 961Z" fill="#ed123b"/>
+    <path d="M467 960C464 968 467 975 472 979 476 984 475 993 477 1001L483 1024H487L481 999C479 991 480 983 475 976 471 972 468 967 471 960Z" fill="#ff4c64"/>
+    <path d="M464 961C461 969 464 976 468 979L471 992 473 1007 476 1024H477L475 1007 473 992 469 977C465 973 464 968 467 961Z" fill="#ff9b9e"/>
+  </g>
+</svg>
+
+

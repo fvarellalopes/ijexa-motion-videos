@@ -1,0 +1,51 @@
+<template>
+<style>
+  #root { position:relative; width:1080px; height:1920px; overflow:hidden; background:radial-gradient(circle at 50% 42%, #2c1010 0%, #100b09 72%); font-family:'Plus Jakarta Sans',sans-serif; color:#fffaf0; }
+  .s1-bg { position:absolute; inset:0; display:flex; align-items:center; justify-content:center; opacity:0.24; filter:grayscale(0.75) contrast(1.2) brightness(0.6); }
+  .s1-bg img { width:920px; height:auto; object-fit:contain; }
+  .s1-grid { position:absolute; inset:0; background-image:linear-gradient(rgba(201,151,56,0.06) 1px, transparent 1px), linear-gradient(90deg, rgba(201,151,56,0.06) 1px, transparent 1px); background-size:90px 90px; }
+  .s1-wrap { position:absolute; left:60px; right:60px; top:140px; display:flex; flex-direction:column; gap:34px; z-index:4; }
+  .s1-tag { align-self:flex-start; padding:14px 28px; border:2px solid #d62828; background:rgba(166,28,28,0.28); border-radius:999px; font-size:34px; font-weight:800; letter-spacing:0.08em; text-transform:uppercase; color:#ffd7d7; }
+  .s1-title { font-family:'Cinzel',serif; font-size:84px; font-weight:700; line-height:1.06; color:#fff8eb; text-shadow:0 10px 34px rgba(0,0,0,0.65); margin:0; }
+  .s1-title em { font-style:normal; color:#ff6b6b; display:block; }
+  .s1-pains { display:flex; flex-direction:column; gap:22px; margin-top:12px; }
+  .pain-row { display:flex; align-items:center; gap:24px; padding:26px 32px; background:rgba(24,14,12,0.92); border:2px solid rgba(255,107,107,0.45); border-left:10px solid #d62828; border-radius:22px; font-size:44px; font-weight:800; color:#fff2eb; position:relative; overflow:hidden; }
+  .pain-x { width:52px; height:52px; border-radius:50%; background:#d62828; color:#fff; display:flex; align-items:center; justify-content:center; font-size:34px; font-weight:900; flex-shrink:0; }
+  .pain-strike { position:absolute; left:24px; right:24px; top:50%; height:8px; background:linear-gradient(90deg,#ff3b3b,#ffd27d); border-radius:6px; transform:scaleX(0); transform-origin:left center; box-shadow:0 0 22px rgba(255,59,59,0.85); }
+  .s1-bottom { margin-top:16px; padding:26px 34px; border-radius:22px; background:linear-gradient(135deg,rgba(201,151,56,0.22),rgba(166,28,28,0.28)); border:2px solid #c99738; font-size:40px; font-weight:700; line-height:1.25; color:#f2cf7e; text-align:center; }
+  .s1-flash { position:absolute; inset:0; background:#faf2e2; z-index:10; pointer-events:none; opacity:0; }
+</style>
+<div id="root" data-hf-id="s1-root" data-composition-id="scene-problem" data-width="1080" data-height="1920" data-duration="6.25">
+  <div class="s1-bg" data-hf-id="s1-bg"><img src="assets/fotos/v2-full-01-esq.png" alt="Silhueta do Brajá de Exu" data-hf-id="s1-bg-img"></div>
+  <div class="s1-grid" data-hf-id="s1-grid"></div>
+  <div class="s1-wrap" data-hf-id="s1-wrap">
+    <span class="s1-tag" data-hf-id="s1-tag">Pare de errar na escolha</span>
+    <h1 class="s1-title" data-hf-id="s1-title">Guia de prateleira<em>não tem presença.</em></h1>
+    <div class="s1-pains" data-hf-id="s1-pains">
+      <div class="pain-row p1" data-hf-id="pain-1"><span class="pain-x" data-hf-id="pain-x1">✕</span><span data-hf-id="pain-t1">Fio simples e fraco</span><i class="pain-strike" data-hf-id="strike-1"></i></div>
+      <div class="pain-row p2" data-hf-id="pain-2"><span class="pain-x" data-hf-id="pain-x2">✕</span><span data-hf-id="pain-t2">Plástico no lugar de cristal</span><i class="pain-strike" data-hf-id="strike-2"></i></div>
+      <div class="pain-row p3" data-hf-id="pain-3"><span class="pain-x" data-hf-id="pain-x3">✕</span><span data-hf-id="pain-t3">Acabamento comum demais</span><i class="pain-strike" data-hf-id="strike-3"></i></div>
+    </div>
+    <div class="s1-bottom" data-hf-id="s1-bottom">Exu merece respeito e trabalho artesanal de verdade.</div>
+  </div>
+  <div class="s1-flash" data-hf-id="s1-flash"></div>
+</div>
+<script>
+(function(){
+  const tl = gsap.timeline({ paused: true });
+  tl.fromTo("#scene-problem .s1-bg img", { scale: 1.12, y: 18 }, { scale: 1.02, y: -10, duration: 6.2, ease: "sine.out" }, 0);
+  tl.fromTo("#scene-problem .s1-tag", { y: -24, opacity: 0 }, { y: 0, opacity: 1, duration: 0.35, ease: "power3.out" }, 0.05);
+  tl.fromTo("#scene-problem .s1-title", { y: 36, opacity: 0 }, { y: 0, opacity: 1, duration: 0.48, ease: "power4.out" }, 0.12);
+  tl.fromTo("#scene-problem .pain-row.p1", { x: -70, opacity: 0 }, { x: 0, opacity: 1, duration: 0.35, ease: "power3.out" }, 1.72);
+  tl.fromTo("#scene-problem .pain-row.p2", { x: -70, opacity: 0 }, { x: 0, opacity: 1, duration: 0.35, ease: "power3.out" }, 2.66);
+  tl.fromTo("#scene-problem .pain-row.p3", { x: -70, opacity: 0 }, { x: 0, opacity: 1, duration: 0.35, ease: "power3.out" }, 3.65);
+  tl.fromTo("#scene-problem .pain-row.p1 .pain-strike", { scaleX: 0 }, { scaleX: 1, duration: 0.22, ease: "power2.inOut" }, 4.88);
+  tl.fromTo("#scene-problem .pain-row.p2 .pain-strike", { scaleX: 0 }, { scaleX: 1, duration: 0.22, ease: "power2.inOut" }, 5.02);
+  tl.fromTo("#scene-problem .pain-row.p3 .pain-strike", { scaleX: 0 }, { scaleX: 1, duration: 0.22, ease: "power2.inOut" }, 5.16);
+  tl.fromTo("#scene-problem .s1-bottom", { y: 24, opacity: 0 }, { y: 0, opacity: 1, duration: 0.38, ease: "power3.out" }, 4.92);
+  tl.fromTo("#scene-problem .s1-flash", { opacity: 0 }, { opacity: 1, duration: 0.18, ease: "power2.in" }, 6.07);
+  window.__timelines = window.__timelines || {};
+  window.__timelines["scene-problem"] = tl;
+})();
+</script>
+</template>

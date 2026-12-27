@@ -1,0 +1,83 @@
+[
+  {
+    "chamada": "Sua peça sob medida",
+    "falas": [
+      [
+        "Já imaginou uma guia",
+        "ou um brajá do seu jeito?"
+      ]
+    ]
+  },
+  {
+    "chamada": "Escolha o modelo",
+    "falas": [
+      [
+        "Olha os modelos da loja."
+      ],
+      [
+        "Tem outra ideia?",
+        "Conta pra gente."
+      ]
+    ]
+  },
+  {
+    "chamada": "Combine os detalhes",
+    "falas": [
+      [
+        "A gente combina tamanho, cores,"
+      ],
+      [
+        "materiais e acabamento."
+      ],
+      [
+        "Você aprova valor e prazo",
+        "antes da produção."
+      ]
+    ]
+  },
+  {
+    "chamada": "Faça o pedido",
+    "falas": [
+      [
+        "Pode pedir pelo site",
+        "ou pelo WhatsApp."
+      ]
+    ]
+  },
+  {
+    "chamada": "Pix ou cartão",
+    "falas": [
+      [
+        "Pagou por Pix ou cartão?"
+      ],
+      [
+        "Sua peça entra na fila."
+      ]
+    ]
+  },
+  {
+    "chamada": "Acompanhe o envio",
+    "falas": [
+      [
+        "A gente faz à mão,",
+        "em Francisco Beltrão."
+      ],
+      [
+        "Quando sair,",
+        "você recebe o rastreio."
+      ]
+    ]
+  },
+  {
+    "chamada": "Encomende pelo WhatsApp",
+    "falas": [
+      [
+        "Quer começar?"
+      ],
+      [
+        "Chama a Contas de Ijexá",
+        "no WhatsApp."
+      ]
+    ]
+  }
+]

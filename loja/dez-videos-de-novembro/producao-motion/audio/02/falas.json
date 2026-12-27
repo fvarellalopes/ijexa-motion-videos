@@ -1,0 +1,46 @@
+[
+  {
+    "text": "No Brajá Premium de Oxóssi, o verde reúne cristais e madeira.",
+    "file": "01.wav",
+    "duration": 3.7546666666666666,
+    "cues": [
+      {
+        "at": 0,
+        "end": 3.7546666666666666,
+        "lines": [
+          "No Brajá Premium de Oxóssi, o",
+          "verde reúne cristais e madeira."
+        ]
+      }
+    ]
+  },
+  {
+    "text": "No de Ogum, o azul encontra o branco e o prata.",
+    "file": "02.wav",
+    "duration": 2.6666666666666665,
+    "cues": [
+      {
+        "at": 0,
+        "end": 2.6666666666666665,
+        "lines": [
+          "No de Ogum, o azul encontra o",
+          "branco e o prata."
+        ]
+      }
+    ]
+  },
+  {
+    "text": "Personalize sua peça pelo site.",
+    "file": "03.wav",
+    "duration": 2.2826666666666666,
+    "cues": [
+      {
+        "at": 0,
+        "end": 2.2826666666666666,
+        "lines": [
+          "Personalize sua peça pelo site."
+        ]
+      }
+    ]
+  }
+]

@@ -1,0 +1,69 @@
+[
+  {
+    "text": "O Brajá Premium de Pombagira combina vermelho, preto e dourado.",
+    "file": "01.wav",
+    "duration": 3.904,
+    "cues": [
+      {
+        "at": 0,
+        "end": 1.6651111111111099,
+        "lines": [
+          "O Brajá Premium de Pombagira"
+        ]
+      },
+      {
+        "at": 1.6651111111111099,
+        "end": 3.904,
+        "lines": [
+          "combina vermelho, preto e",
+          "dourado."
+        ]
+      }
+    ]
+  },
+  {
+    "text": "No Brajá Luxo, veja as rosas e o metal trabalhado.",
+    "file": "02.wav",
+    "duration": 3.328,
+    "cues": [
+      {
+        "at": 0,
+        "end": 3.328,
+        "lines": [
+          "No Brajá Luxo, veja as rosas e o",
+          "metal trabalhado."
+        ]
+      }
+    ]
+  },
+  {
+    "text": "Na Guia Luxo, repare nas coroas e no tridente.",
+    "file": "03.wav",
+    "duration": 2.9013333333333335,
+    "cues": [
+      {
+        "at": 0,
+        "end": 2.9013333333333335,
+        "lines": [
+          "Na Guia Luxo, repare nas coroas e",
+          "no tridente."
+        ]
+      }
+    ]
+  },
+  {
+    "text": "Fale com a Contas de Ijexá pelo WhatsApp.",
+    "file": "04.wav",
+    "duration": 2.6026666666666665,
+    "cues": [
+      {
+        "at": 0,
+        "end": 2.6026666666666665,
+        "lines": [
+          "Fale com a Contas de Ijexá pelo",
+          "WhatsApp."
+        ]
+      }
+    ]
+  }
+]

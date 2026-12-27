@@ -1,0 +1,51 @@
+@font-face{font-family:Narrow;src:url("assets/estreita.otf")}
+@font-face{font-family:Roman;src:url("assets/italico.otf");font-style:italic}
+@font-face{font-family:Sans;src:url("assets/sans.otf")}
+:root{--vinho:#651323;--red:#ab1d32;--cream:#fff0cf;--ink:#350a1a}
+*{box-sizing:border-box}
+body{margin:0;background:var(--ink);color:var(--cream);font:40px Sans,sans-serif}
+main,section,.stage{position:absolute;inset:0;overflow:hidden}
+main{width:1080px;height:1920px}
+img{display:block}
+i{font-family:Roman,serif;font-weight:400}
+strong{font-family:Narrow,sans-serif;font-weight:400}
+small{font-size:29px;letter-spacing:.12em}
+.stage-open{background:radial-gradient(ellipse at 70% 40%,#ca3441,#9e152c 54%,#5d1229 95%)}
+.hole,.final-orbit{position:absolute;border:2px solid #ffd096a1;box-shadow:0 0 0 22px #ffd09622,0 0 0 46px #ffd09616;border-radius:49%}
+.hole{width:610px;height:1040px;left:453px;top:232px;rotate:13deg}
+.open-photo,.choice-photo,.final-photo{position:absolute;transform-origin:50% 49%}
+.open-photo{width:1050px;height:1050px;left:202px;top:345px}
+.open-photo img,.choice-photo img,.final-photo img{width:100%;height:100%;object-fit:contain}
+.hook{position:absolute;left:115px;top:242px}
+.hook small{display:block;margin-bottom:48px}
+.hook strong{font-size:158px;line-height:.76;letter-spacing:-.055em}
+.hook i{position:relative;display:inline-block;font-size:112px;letter-spacing:-.08em;line-height:1.08}
+.sweep,.seam{position:absolute;inset:-24% -30%;background:#f4dbac}
+.stage-proof{background:radial-gradient(ellipse at 50% 3%,#fff4da,#e4bb87);color:var(--vinho)}
+.photo-backing,.photo-gate{position:absolute;width:817px;height:810px;left:130px;top:248px}
+.photo-backing{background:#9e2232;rotate:5deg;box-shadow:0 30px 75px #4d0e1647}
+.photo-gate{overflow:hidden;background:#210e13;box-shadow:0 17px 50px #4d0e1637;rotate:-3deg;transform-origin:50% 58%}
+.plate{position:absolute;inset:0;overflow:hidden;background:#210e13}
+.plate img{position:absolute;width:1790px;height:1790px;max-width:none}
+.dice img{left:-876px;top:9px}
+.cards img{left:-55px;top:-200px}
+.flower img{left:-398px;top:-870px}
+.photo-copy{position:absolute;left:131px;top:1090px;width:817px;height:140px}
+.proof-label{position:absolute;font-size:106px;line-height:.92;letter-spacing:-.055em}
+.proof-label i{font-size:84px;letter-spacing:-.065em}
+.seam{background:var(--vinho)}
+.stage-choices{background:radial-gradient(ellipse at 74% 40%,#992938,#621727 52%,#390b21)}
+.choice-photo{width:1000px;height:1000px;left:310px;top:391px;opacity:.46}
+.choices{position:absolute;left:117px;top:328px}
+.choices small{display:block;margin-bottom:65px}
+.choices div{padding:0 18px 16px 0;overflow:hidden}
+.choices span{display:block;font:148px/.93 Narrow,sans-serif;letter-spacing:-.045em}
+.choices div:nth-child(3) span{color:#ffcd8f;font-family:Roman,serif;font-style:italic}
+.stage-close{background:radial-gradient(ellipse at 60% 42%,#be2843,#75142c 66%,#390d21)}
+.final-orbit{width:815px;height:1175px;left:334px;top:187px;rotate:-15deg;opacity:.58}
+.final-photo{width:985px;height:985px;left:266px;top:363px}
+.end-copy{position:absolute;left:124px;top:445px}
+.end-copy strong{display:block;font-size:92px;line-height:.83;letter-spacing:-.045em}
+.end-copy i{font-size:91px;line-height:1.15}
+.end-copy p{margin:22px 0 0;padding-top:21px;border-top:2px solid #ffd096a1;font-size:33px;width:340px}
+.brand{width:142px;height:142px;border-radius:50%;margin:0 0 38px 3px}

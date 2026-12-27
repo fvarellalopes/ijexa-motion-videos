@@ -1,0 +1,18 @@
+<template>
+  <div id="root" data-composition-id="oxum-rosa" data-width="1080" data-height="1920" data-duration="2.8">
+    <div class="foto whole" data-layout-allow-overflow>
+      <img class="imagem" src="assets/oxum-rosa.webp" alt="Guia Luxo Oxum">
+    </div>
+    <header class="titulo">
+      <p class="modelo">Guia Luxo Oxum</p>
+      <h1>Dourada e rosa</h1>
+    </header>
+  </div>
+  <script>(() => {
+    const root = document.querySelector("[data-composition-id=oxum-rosa]");
+    const tl = gsap.timeline({paused: true});
+    tl.fromTo(root.querySelector(".imagem"), {scale: 1}, {scale: 1.025, duration: 2.8, ease: "none"}, 0);
+    tl.fromTo(root.querySelector(".titulo"), {y: 16}, {y: 0, duration: 0.48, ease: "power3.out"}, 0);
+    window.__timelines["oxum-rosa"] = tl;
+  })();</script>
+</template>

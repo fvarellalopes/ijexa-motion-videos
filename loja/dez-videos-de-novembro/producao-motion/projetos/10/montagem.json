@@ -1,0 +1,157 @@
+{
+  "id": "10",
+  "titulo": "Detalhes de Oxóssi e Zé Pilintra",
+  "duracao": 21.0,
+  "fim_inicio": 16.8,
+  "cta": {
+    "tela": "Personalize sua peça",
+    "locucao": "Personalize sua peça pelo site.",
+    "link": "https://personalizar.contasdeijexa.com.br/v/guia-luxo",
+    "rodape": "personalizar.contasdeijexa.com.br"
+  },
+  "planos": [
+    {
+      "fonte": "assets/guia-luxo-oxossi/03.webp",
+      "original": [
+        1030,
+        1287
+      ],
+      "recorte_px": [
+        186,
+        381,
+        886,
+        932
+      ],
+      "fundo": "#211a16",
+      "proporcao_tela": [
+        1080,
+        850
+      ],
+      "inicio": 0.0,
+      "fim": 4.45,
+      "produto": "Guia Luxo Oxóssi",
+      "slug": "guia-luxo-oxossi",
+      "url": "https://contasdeijexa.com.br/product/guia-luxo-oxossi/",
+      "origem_imagem": "https://cdn.zyrosite.com/cdn-ecommerce/store_01M658G6K1N35NEMR7VWGT2291/assets/7a5aab2a-3532-4c55-bb76-51503fbc9ad0.webp",
+      "tipo": "detail",
+      "arquivo": "foto-01.jpg"
+    },
+    {
+      "fonte": "assets/guia-luxo-oxossi/01.webp",
+      "original": [
+        1030,
+        1287
+      ],
+      "recorte_px": [
+        0,
+        0,
+        1030,
+        1287
+      ],
+      "fundo": "#fdfdfc",
+      "proporcao_tela": [
+        1080,
+        850
+      ],
+      "inicio": 4.45,
+      "fim": 8.4,
+      "produto": "Guia Luxo Oxóssi",
+      "slug": "guia-luxo-oxossi",
+      "url": "https://contasdeijexa.com.br/product/guia-luxo-oxossi/",
+      "origem_imagem": "https://cdn.zyrosite.com/cdn-ecommerce/store_01M658G6K1N35NEMR7VWGT2291/assets/de2fdd2e-3c97-4e6a-a15d-467ed0adbce8.webp",
+      "tipo": "whole",
+      "arquivo": "foto-02.jpg"
+    },
+    {
+      "fonte": "assets/guia-luxo-ze-pilintra/01.webp",
+      "original": [
+        1030,
+        1287
+      ],
+      "recorte_px": [
+        0,
+        0,
+        1030,
+        1287
+      ],
+      "fundo": "#fdfdfc",
+      "proporcao_tela": [
+        1080,
+        850
+      ],
+      "inicio": 8.4,
+      "fim": 12.52,
+      "produto": "Guia Luxo Zé Pilintra",
+      "slug": "guia-luxo-ze-pilintra",
+      "url": "https://contasdeijexa.com.br/product/guia-luxo-ze-pilintra/",
+      "origem_imagem": "https://cdn.zyrosite.com/cdn-ecommerce/store_01M658G6K1N35NEMR7VWGT2291/assets/96ddf6c0-b0d8-4049-a8b6-d836e142a364.webp",
+      "tipo": "whole",
+      "arquivo": "foto-03.jpg"
+    },
+    {
+      "fonte": "assets/guia-luxo-ze-pilintra/04.webp",
+      "original": [
+        1030,
+        1287
+      ],
+      "recorte_px": [
+        2,
+        431,
+        980,
+        1201
+      ],
+      "fundo": "#211a16",
+      "proporcao_tela": [
+        1080,
+        850
+      ],
+      "inicio": 12.52,
+      "fim": 16.8,
+      "produto": "Guia Luxo Zé Pilintra",
+      "slug": "guia-luxo-ze-pilintra",
+      "url": "https://contasdeijexa.com.br/product/guia-luxo-ze-pilintra/",
+      "origem_imagem": "https://cdn.zyrosite.com/cdn-ecommerce/store_01M658G6K1N35NEMR7VWGT2291/assets/d85a26a3-637f-4fd9-99ed-79246e6fdf8b.webp",
+      "tipo": "detail",
+      "arquivo": "foto-04.jpg"
+    }
+  ],
+  "legendas": [
+    [
+      0.28,
+      1.712,
+      [
+        "Na Guia Luxo Oxóssi,"
+      ]
+    ],
+    [
+      1.712,
+      4.503,
+      [
+        "veja as penas e o pingente de arco",
+        "e flecha."
+      ]
+    ],
+    [
+      8.68,
+      10.352,
+      [
+        "Na Guia Luxo Zé Pilintra,"
+      ]
+    ],
+    [
+      10.352,
+      12.989,
+      [
+        "procure os dados, os chapéus e o",
+        "número sete."
+      ]
+    ],
+    [
+      17.14,
+      19.593,
+      [
+        "Personalize sua peça pelo site."
+      ]
+    ]
+  ]
+}

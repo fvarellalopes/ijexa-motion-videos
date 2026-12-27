@@ -9,7 +9,22 @@ Código dos vídeos 3D feitos em navegador (three.js) e gravados quadro a quadro
 | `quem-e-seu-guardiao-exus/` | 22 guias de exemplo para Exus + personalização | 82 s |
 | `quem-e-a-sua-pombagira/` | 20 guias de Pombagira (9 modelos reais da loja, 11 exemplos) + personalização | 78 s |
 
-## O que tem em cada projeto
+## Projetos anteriores (novembro e dezembro de 2026)
+Um nome por pasta. Versões do mesmo vídeo terminam em `v1`, `v2`...
+
+| Pasta | O que tem |
+|---|---|
+| `exu/` | Brajá de Exu 7 Fios (3 montagens), Brajá Premium Exu (4 montagens e 2 vozes), Brajá 3 Fios e Guia Luxo Exu, "Exu: força", Exu usando a guia, Exus e Pombagiras |
+| `marias-e-malandros/` | Maria Navalha (lançamento, anúncio, curiosidade, reel), Sete Saias, "Sua Maria precisa de uma guia?", "Qual Maria é a sua?", "Qual seu Zé é o seu?", Marias em SVG |
+| `loja/` | Imperial, entidade, movimento, cristais 10 mm, lançamentos de dezembro, dez vídeos de novembro, guias Luxo e Premium, funil, Reel da Virada 2027, reel 223 contas |
+| `explicativos/` | Como encomendar, guias personalizadas, como fechar a guia (3D), "Personalize sua guia" em 2D |
+| `catalogo/` | Um projeto por produto (164) em `produtos/` e os programas que montam o lote |
+| `estudos/` | Testes de câmera 3D, cristais e comparação de ferramentas |
+| `motores/` | Peças para reaproveitar: Motion Studio (efeitos e transições), toques de atabaque, sons |
+
+Nesses projetos as bibliotecas prontas também ficaram de fora (GSAP, Three.js): baixe do site oficial ou por `npm`. Preços e textos são da data de cada vídeo; confira antes de reutilizar.
+
+## O que tem em cada projeto em 3D
 - `src/filme.js`: cenas, câmera e textos. `src/cena.js`, `formas.js`, `estado.js`, `feixe.js`, `caminho.js`: motor do montador 3D de guias.
 - `src/exus.json` ou `src/pombagiras.json`, `src/textos.json`, `audio/falas.json`: o que é fácil de trocar (guias de exemplo, nomes, frases).
 - `linha.py`: tempos de cada fala. `som.py`: efeitos, percussão e mixagem. `voz.py`: tratamento e limitador.
@@ -18,6 +33,7 @@ Código dos vídeos 3D feitos em navegador (three.js) e gravados quadro a quadro
 
 ## O que NÃO está aqui (o repositório é público)
 - Fotos e recortes das peças da loja (`site/assets/`, `site/fotos/`), gravações de voz, efeitos sonoros e vídeos prontos.
+- Nas pastas antigas, `ID_REMOVIDO`, `LINK_REMOVIDO` e `data:REMOVIDO` marcam o que foi tirado.
 - Chaves, nomes de máquinas e o identificador da voz: aparecem como `USUARIO@DESKTOP`, `/caminho/da/chave/...` e `ID_DA_VOZ`.
 - `node_modules` e os pacotes montados (`site/filme.js`): refazer com `npm i three esbuild` e `npx esbuild src/filme.js --bundle --format=esm --outfile=site/filme.js`.
 

@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1030" height="1287" viewBox="0 0 1030 1287">
+  <title>navalha piece 2</title>
+  <desc>Reconstrução vetorial sem imagem embutida; grupos class="piece" separados para animação.</desc>
+  
+<defs>
+  <radialGradient id="red" cx="30%" cy="22%" r="90%"><stop stop-color="#ff6062"/><stop offset=".35" stop-color="#ef1830"/><stop offset=".78" stop-color="#b8001b"/><stop offset="1" stop-color="#65000e"/></radialGradient>
+  <radialGradient id="white" cx="28%" cy="20%" r="92%"><stop stop-color="#ffffff"/><stop offset=".55" stop-color="#f5f5f1"/><stop offset=".86" stop-color="#c8cbd0"/><stop offset="1" stop-color="#7f858c"/></radialGradient>
+  <radialGradient id="purple" cx="28%" cy="20%" r="90%"><stop stop-color="#e595ff"/><stop offset=".35" stop-color="#9b26c7"/><stop offset=".78" stop-color="#541071"/><stop offset="1" stop-color="#210729"/></radialGradient>
+  <radialGradient id="black" cx="28%" cy="18%" r="95%"><stop stop-color="#5e5e64"/><stop offset=".38" stop-color="#18181e"/><stop offset=".82" stop-color="#050509"/><stop offset="1" stop-color="#000000"/></radialGradient>
+  <radialGradient id="silver" cx="30%" cy="18%" r="95%"><stop stop-color="#ffffff"/><stop offset=".3" stop-color="#d9dce2"/><stop offset=".62" stop-color="#6b707a"/><stop offset=".82" stop-color="#e6e7ea"/><stop offset="1" stop-color="#353942"/></radialGradient>
+  <linearGradient id="gold" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#fff1a6"/><stop offset=".23" stop-color="#e4a927"/><stop offset=".55" stop-color="#fff0a0"/><stop offset=".8" stop-color="#9c5a09"/><stop offset="1" stop-color="#f3c944"/></linearGradient>
+  <linearGradient id="metal-red" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#ffffff"/><stop offset=".28" stop-color="#ef263d"/><stop offset=".52" stop-color="#fff5f2"/><stop offset=".77" stop-color="#b4041b"/><stop offset="1" stop-color="#ffffff"/></linearGradient>
+  <filter id="softShadow" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="3"/></filter>
+</defs>
+
+  <g id="navalha-piece-02" data-kind="guide" data-source="photo-reference" aria-label="navalha piece 2">
+    <path id="navalha-outer-right" class="structure" d="M730 165 C855 250 846 402 758 535 C695 630 780 790 730 975 C698 1087 625 1151 538 1180" fill="none" stroke="#5c1720" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+</svg>

@@ -1,0 +1,34 @@
+{
+  "sku_sugerido": "CI-BP-EXU-001",
+  "marca": "Contas de Ijexá",
+  "colecao": "Linha Premium",
+  "modelo": "Brajá Premium Exu",
+  "entidade": "Exu",
+  "titulo_tiktok_shop": "Brajá Premium Exu – Guia de Umbanda 7 Fios Trançados, Chicote de Cristais, Búzios Africanos e Tridente 120 cm",
+  "cores": ["Preto", "Vermelho", "Dourado"],
+  "materiais_confirmados": [
+    "7 fios de miçangas de vidro trançados",
+    "Chicote artesanal em cristais facetados e miçangas de vidro",
+    "6 búzios africanos naturais",
+    "Caveiras em pedra natural howlita",
+    "Firmas de Murano",
+    "Pingente central de tridente dourado de 5 cm",
+    "Pingentes laterais de caixão e punhal",
+    "Acabamentos e entremeios dourados"
+  ],
+  "comprimento_aberto_cm": 120,
+  "comprimento_fechado_cm": 60,
+  "aviso_obrigatorio": "A peça é entregue sem cruzamento ou consagração, respeitando os fundamentos de cada casa religiosa.",
+  "fotos_originais": [
+    "assets/originais/01-angulo-esquerdo.png",
+    "assets/originais/02-frente-alto.png",
+    "assets/originais/03-frente-centro.png",
+    "assets/originais/04-angulo-direito.png"
+  ],
+  "recortes_detalhe": [
+    "assets/uso/detalhe-chicote-caveiras.png",
+    "assets/uso/detalhe-fios-caixao.png",
+    "assets/uso/detalhe-punhal-fios.png",
+    "assets/uso/detalhe-buzios-tridente.png"
+  ]
+}

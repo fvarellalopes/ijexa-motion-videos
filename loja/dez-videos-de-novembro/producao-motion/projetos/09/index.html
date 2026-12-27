@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Oxum em amarelo e dourado, rosa e dourado</title>
+<link rel="stylesheet" href="estilo.css">
+<script src="assets/gsap.min.js"></script>
+</head>
+<body>
+<main id="ijexa" data-composition-id="ijexa" data-start="0" data-duration="21.0" data-width="1080" data-height="1920" data-fps="30">
+<section class="clip shot" id="foto-01" data-start="0.000" data-duration="2.520" data-track-index="0">
+  <header class="title"><p class="line">Guia Luxo</p><h1 class="name">Oxum</h1></header>
+  <div class="picture detail" style="--backdrop:#fdfdfc">
+    <img src="assets/foto-01.jpg" alt="Guia Luxo Oxum">
+  </div>
+  <div class="lower"></div>
+</section>
+<section class="clip shot" id="foto-02" data-start="2.520" data-duration="2.690" data-track-index="0">
+  <header class="title"><p class="line">Guia Luxo</p><h1 class="name">Oxum</h1></header>
+  <div class="picture detail" style="--backdrop:#211a16">
+    <img src="assets/foto-02.jpg" alt="Guia Luxo Oxum">
+  </div>
+  <div class="lower"></div>
+</section>
+<section class="clip shot" id="foto-03" data-start="5.210" data-duration="3.190" data-track-index="0">
+  <header class="title"><p class="line">Guia Luxo</p><h1 class="name">Oxum</h1></header>
+  <div class="picture whole" style="--backdrop:#fdfdfc">
+    <img src="assets/foto-03.jpg" alt="Guia Luxo Oxum">
+  </div>
+  <div class="lower"></div>
+</section>
+<section class="clip shot" id="foto-04" data-start="8.400" data-duration="4.200" data-track-index="0">
+  <header class="title"><p class="line">Guia Luxo</p><h1 class="name">Oxum — Dourada e Rosa</h1></header>
+  <div class="picture whole" style="--backdrop:#fdfdfc">
+    <img src="assets/foto-04.jpg" alt="Guia Luxo Oxum — Dourada e Rosa">
+  </div>
+  <div class="lower"></div>
+</section>
+<section class="clip shot" id="foto-05" data-start="12.600" data-duration="4.200" data-track-index="0">
+  <header class="title"><p class="line">Guia Luxo</p><h1 class="name">Oxum — Dourada e Rosa</h1></header>
+  <div class="picture detail" style="--backdrop:#211a16">
+    <img src="assets/foto-05.jpg" alt="Guia Luxo Oxum — Dourada e Rosa">
+  </div>
+  <div class="lower"></div>
+</section>
+<section class="clip end" id="encerramento" data-start="16.800" data-duration="4.200" data-track-index="0">
+  <img class="seal" src="assets/logo.png" alt="Contas de Ijexá">
+  <div class="end-copy">
+    <h2 class="action">Personalize sua peça</h2>
+    <p class="destination">personalizar.contasdeijexa.com.br</p>
+  </div>
+  <div class="lower"></div>
+</section>
+<p class="clip caption" id="legenda-01" data-start="0.280" data-duration="2.489" data-track-index="2">A Guia Luxo Oxum em amarelo e<br>dourado</p>
+<p class="clip caption" id="legenda-02" data-start="2.769" data-duration="2.246" data-track-index="2">traz uma rosa e contas facetadas.</p>
+<p class="clip caption" id="legenda-03" data-start="8.680" data-duration="3.797" data-track-index="2">Na versão dourada e rosa, olhe de<br>perto a abelha e o coração.</p>
+<p class="clip caption" id="legenda-04" data-start="17.140" data-duration="2.453" data-track-index="2">Personalize sua peça pelo site.</p>
+<audio class="clip" id="locucao" data-start="0.000" data-duration="21.000" data-track-index="1" src="assets/locucao.wav" data-volume="1"></audio>
+</main>
+<script>
+window.__timelines = window.__timelines || {};
+const tl = gsap.timeline({paused:true});
+tl.fromTo("#foto-01 img", {scale:1.018}, {scale:1.064, duration:2.52, ease:"sine.out"}, 0.0);
+tl.fromTo("#foto-02 img", {scale:1.018}, {scale:1.064, duration:2.69, ease:"sine.out"}, 2.52);
+tl.fromTo("#foto-03 img", {scale:0.997}, {scale:1.012, duration:3.19, ease:"sine.out"}, 5.21);
+tl.fromTo("#foto-04 img", {scale:0.997}, {scale:1.012, duration:4.2, ease:"sine.out"}, 8.4);
+tl.fromTo("#foto-05 img", {scale:1.018}, {scale:1.064, duration:4.2, ease:"sine.out"}, 12.6);
+tl.to({}, {duration:4.2}, 16.8);
+window.__timelines.ijexa = tl;
+</script>
+</body>
+</html>

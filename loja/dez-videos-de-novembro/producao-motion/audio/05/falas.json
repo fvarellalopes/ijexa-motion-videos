@@ -1,0 +1,53 @@
+[
+  {
+    "text": "O Brajá de Exu Caveira tem sete fios em preto e caveiras em destaque.",
+    "file": "01.wav",
+    "duration": 4.352,
+    "cues": [
+      {
+        "at": 0,
+        "end": 2.500608695652178,
+        "lines": [
+          "O Brajá de Exu Caveira tem sete",
+          "fios"
+        ]
+      },
+      {
+        "at": 2.500608695652178,
+        "end": 4.352,
+        "lines": [
+          "em preto e caveiras em destaque."
+        ]
+      }
+    ]
+  },
+  {
+    "text": "No de Oxóssi, o verde do trançado encontra um fio em cristal âmbar.",
+    "file": "02.wav",
+    "duration": 3.968,
+    "cues": [
+      {
+        "at": 0,
+        "end": 3.968,
+        "lines": [
+          "No de Oxóssi, o verde do trançado",
+          "encontra um fio em cristal âmbar."
+        ]
+      }
+    ]
+  },
+  {
+    "text": "Personalize sua peça pelo site.",
+    "file": "03.wav",
+    "duration": 2.2826666666666666,
+    "cues": [
+      {
+        "at": 0,
+        "end": 2.2826666666666666,
+        "lines": [
+          "Personalize sua peça pelo site."
+        ]
+      }
+    ]
+  }
+]

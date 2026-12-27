@@ -1,0 +1,182 @@
+[
+  {
+    "fala": "Por que tem sete cores",
+    "titulo": "Sete cores\nem três fios?",
+    "imagem": 4,
+    "foco": [
+      0.47,
+      0.76
+    ],
+    "zoom": 1.64,
+    "tema": "vinho",
+    "modo": "abertura"
+  },
+  {
+    "fala": "O nome Sete Saias lembra",
+    "titulo": "Dona Sete Saias",
+    "imagem": 2,
+    "foco": [
+      0.5,
+      0.47
+    ],
+    "zoom": 1.14,
+    "tema": "noite",
+    "modo": "passe"
+  },
+  {
+    "fala": "Ela é lembrada pelo amparo",
+    "titulo": "Amparo no amor",
+    "imagem": 6,
+    "foco": [
+      0.51,
+      0.48
+    ],
+    "zoom": 1.12,
+    "tema": "vinho",
+    "modo": "passe"
+  },
+  {
+    "fala": "Em alguns relatos",
+    "titulo": "Uma cor por saia?",
+    "imagem": 3,
+    "foco": [
+      0.53,
+      0.67
+    ],
+    "zoom": 1.3,
+    "tema": "papel",
+    "modo": "mesa"
+  },
+  {
+    "fala": "nas sequências de contas coloridas",
+    "titulo": "As contas coloridas",
+    "imagem": 4,
+    "foco": [
+      0.42,
+      0.79
+    ],
+    "zoom": 1.77,
+    "tema": "vinho",
+    "modo": "macro"
+  },
+  {
+    "fala": "E as duas rosas vermelhas",
+    "titulo": "Duas rosas vermelhas",
+    "imagem": 3,
+    "foco": [
+      0.57,
+      0.55
+    ],
+    "zoom": 1.62,
+    "tema": "noite",
+    "modo": "corte"
+  },
+  {
+    "fala": "O vermelho e o preto são cores",
+    "titulo": "Vermelho e preto",
+    "imagem": 4,
+    "foco": [
+      0.67,
+      0.53
+    ],
+    "zoom": 2.02,
+    "tema": "papel",
+    "modo": "macro"
+  },
+  {
+    "fala": "Aqui, o dourado faz contraste",
+    "titulo": "Detalhes dourados",
+    "imagem": 2,
+    "foco": [
+      0.24,
+      0.58
+    ],
+    "zoom": 1.91,
+    "tema": "papel",
+    "modo": "macro"
+  },
+  {
+    "fala": "na chave",
+    "titulo": "A chave",
+    "imagem": 1,
+    "foco": [
+      0.66,
+      0.23
+    ],
+    "zoom": 2.47,
+    "tema": "vinho",
+    "modo": "corte"
+  },
+  {
+    "fala": "e no tridente com rosa",
+    "titulo": "Tridente com rosa",
+    "imagem": 4,
+    "foco": [
+      0.16,
+      0.78
+    ],
+    "zoom": 2.16,
+    "tema": "noite",
+    "modo": "macro"
+  },
+  {
+    "fala": "Na ponta, uma roda dourada",
+    "titulo": "Roda e laço vermelho",
+    "imagem": 4,
+    "foco": [
+      0.53,
+      0.89
+    ],
+    "zoom": 2.13,
+    "tema": "papel",
+    "modo": "macro"
+  },
+  {
+    "fala": "Essa é a Guia Luxo de três fios",
+    "titulo": "Guia Luxo 3 Fios\nCigana Sete Saias",
+    "imagem": 1,
+    "foco": [
+      0.5,
+      0.5
+    ],
+    "zoom": 1.0,
+    "tema": "vinho",
+    "modo": "inteira"
+  },
+  {
+    "fala": "Na Contas de Ijexá, você pode personalizar",
+    "titulo": "Personalize sua guia",
+    "imagem": 7,
+    "foco": [
+      0.52,
+      0.7
+    ],
+    "zoom": 1.2,
+    "tema": "papel",
+    "modo": "mesa"
+  },
+  {
+    "fala": "das cores e dos materiais",
+    "titulo": "Cores, materiais,\nmedida e pingentes",
+    "imagem": 5,
+    "foco": [
+      0.52,
+      0.51
+    ],
+    "zoom": 1.0,
+    "tema": "noite",
+    "modo": "inteira"
+  },
+  {
+    "fala": "Quer uma guia feita do seu jeito",
+    "titulo": "Mande um direct\ne personalize sua guia",
+    "imagem": 1,
+    "foco": [
+      0.5,
+      0.5
+    ],
+    "zoom": 1.0,
+    "tema": "vinho",
+    "modo": "final"
+  }
+]

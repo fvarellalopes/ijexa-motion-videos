@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1030" height="1287" viewBox="0 0 1030 1287">
+  <title>navalha piece 5</title>
+  <desc>Reconstrução vetorial sem imagem embutida; grupos class="piece" separados para animação.</desc>
+  
+<defs>
+  <radialGradient id="red" cx="30%" cy="22%" r="90%"><stop stop-color="#ff6062"/><stop offset=".35" stop-color="#ef1830"/><stop offset=".78" stop-color="#b8001b"/><stop offset="1" stop-color="#65000e"/></radialGradient>
+  <radialGradient id="white" cx="28%" cy="20%" r="92%"><stop stop-color="#ffffff"/><stop offset=".55" stop-color="#f5f5f1"/><stop offset=".86" stop-color="#c8cbd0"/><stop offset="1" stop-color="#7f858c"/></radialGradient>
+  <radialGradient id="purple" cx="28%" cy="20%" r="90%"><stop stop-color="#e595ff"/><stop offset=".35" stop-color="#9b26c7"/><stop offset=".78" stop-color="#541071"/><stop offset="1" stop-color="#210729"/></radialGradient>
+  <radialGradient id="black" cx="28%" cy="18%" r="95%"><stop stop-color="#5e5e64"/><stop offset=".38" stop-color="#18181e"/><stop offset=".82" stop-color="#050509"/><stop offset="1" stop-color="#000000"/></radialGradient>
+  <radialGradient id="silver" cx="30%" cy="18%" r="95%"><stop stop-color="#ffffff"/><stop offset=".3" stop-color="#d9dce2"/><stop offset=".62" stop-color="#6b707a"/><stop offset=".82" stop-color="#e6e7ea"/><stop offset="1" stop-color="#353942"/></radialGradient>
+  <linearGradient id="gold" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#fff1a6"/><stop offset=".23" stop-color="#e4a927"/><stop offset=".55" stop-color="#fff0a0"/><stop offset=".8" stop-color="#9c5a09"/><stop offset="1" stop-color="#f3c944"/></linearGradient>
+  <linearGradient id="metal-red" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#ffffff"/><stop offset=".28" stop-color="#ef263d"/><stop offset=".52" stop-color="#fff5f2"/><stop offset=".77" stop-color="#b4041b"/><stop offset="1" stop-color="#ffffff"/></linearGradient>
+  <filter id="softShadow" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="3"/></filter>
+</defs>
+
+  <g id="navalha-piece-05" data-kind="guide" data-source="photo-reference" aria-label="navalha piece 5">
+    <g id="navalha-central-rose" class="piece pendant" data-kind="rose" data-piece="navalha-central-rose">
+<ellipse cx="541.5" cy="820.0" rx="30.2" ry="19.5" transform="rotate(0 541.5 820.0)" fill="url(#red)" stroke="#7a0014" stroke-width="2"/><ellipse cx="533.7" cy="838.7" rx="30.2" ry="19.5" transform="rotate(45 533.7 838.7)" fill="url(#red)" stroke="#7a0014" stroke-width="2"/><ellipse cx="515.0" cy="846.5" rx="30.2" ry="19.5" transform="rotate(90 515.0 846.5)" fill="url(#red)" stroke="#7a0014" stroke-width="2"/><ellipse cx="496.3" cy="838.7" rx="30.2" ry="19.5" transform="rotate(135 496.3 838.7)" fill="url(#red)" stroke="#7a0014" stroke-width="2"/><ellipse cx="488.5" cy="820.0" rx="30.2" ry="19.5" transform="rotate(180 488.5 820.0)" fill="url(#red)" stroke="#7a0014" stroke-width="2"/><ellipse cx="496.3" cy="801.3" rx="30.2" ry="19.5" transform="rotate(225 496.3 801.3)" fill="url(#red)" stroke="#7a0014" stroke-width="2"/><ellipse cx="515.0" cy="793.5" rx="30.2" ry="19.5" transform="rotate(270 515.0 793.5)" fill="url(#red)" stroke="#7a0014" stroke-width="2"/><ellipse cx="533.7" cy="801.3" rx="30.2" ry="19.5" transform="rotate(315 533.7 801.3)" fill="url(#red)" stroke="#7a0014" stroke-width="2"/><circle cx="515" cy="820" r="26.5" fill="url(#red)" stroke="#7a0014" stroke-width="2"/><path d="M501.1,820.0 q13.9,-17.6 29.0,0 q-13.9,18.9 -29.0,0" fill="none" stroke="#ffb0b1" stroke-opacity=".65" stroke-width="3"/></g>
+  </g>
+</svg>

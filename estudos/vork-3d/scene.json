@@ -1,0 +1,1226 @@
+{
+  "$schema": "https://raw.githubusercontent.com/voyager-so/vork/v0.6.3/packages/ts/scene.schema.json",
+  "version": 2,
+  "materials": {
+    "backdrop": {
+      "inputs": {
+        "base_color": [
+          0.035,
+          0.008,
+          0.02
+        ],
+        "base_metalness": 0.0,
+        "specular_roughness": 0.58,
+        "coat_weight": 0.0,
+        "coat_roughness": 0.18
+      }
+    },
+    "floor": {
+      "inputs": {
+        "base_color": [
+          0.018,
+          0.012,
+          0.02
+        ],
+        "base_metalness": 0.0,
+        "specular_roughness": 0.68,
+        "coat_weight": 0.0,
+        "coat_roughness": 0.18
+      }
+    },
+    "gold": {
+      "inputs": {
+        "base_color": [
+          0.72,
+          0.34,
+          0.045
+        ],
+        "base_metalness": 0.9,
+        "specular_roughness": 0.2,
+        "coat_weight": 0.25,
+        "coat_roughness": 0.18
+      }
+    },
+    "gold-soft": {
+      "inputs": {
+        "base_color": [
+          0.54,
+          0.19,
+          0.025
+        ],
+        "base_metalness": 0.78,
+        "specular_roughness": 0.28,
+        "coat_weight": 0.2,
+        "coat_roughness": 0.18
+      }
+    },
+    "red": {
+      "inputs": {
+        "base_color": [
+          0.58,
+          0.012,
+          0.02
+        ],
+        "base_metalness": 0.18,
+        "specular_roughness": 0.22,
+        "coat_weight": 0.35,
+        "coat_roughness": 0.18
+      }
+    },
+    "wine": {
+      "inputs": {
+        "base_color": [
+          0.18,
+          0.006,
+          0.035
+        ],
+        "base_metalness": 0.25,
+        "specular_roughness": 0.3,
+        "coat_weight": 0.2,
+        "coat_roughness": 0.18
+      }
+    },
+    "cream": {
+      "inputs": {
+        "base_color": [
+          0.76,
+          0.48,
+          0.23
+        ],
+        "base_metalness": 0.05,
+        "specular_roughness": 0.24,
+        "coat_weight": 0.3,
+        "coat_roughness": 0.18
+      }
+    },
+    "black": {
+      "inputs": {
+        "base_color": [
+          0.01,
+          0.008,
+          0.01
+        ],
+        "base_metalness": 0.2,
+        "specular_roughness": 0.36,
+        "coat_weight": 0.18,
+        "coat_roughness": 0.18
+      }
+    }
+  },
+  "nodes": [
+    {
+      "name": "backdrop",
+      "type": "mesh",
+      "geometry": {
+        "std": "rounded_box",
+        "size": [
+          6.8,
+          8.8,
+          0.18
+        ],
+        "radius": 0.22,
+        "segments": 8
+      },
+      "materials": [
+        "backdrop"
+      ],
+      "translation": [
+        0,
+        0.25,
+        -1.55
+      ],
+      "visible_shadow": false
+    },
+    {
+      "name": "floor",
+      "type": "mesh",
+      "geometry": {
+        "std": "grid",
+        "size": [
+          14,
+          14
+        ],
+        "segments": [
+          2,
+          2
+        ]
+      },
+      "materials": [
+        "floor"
+      ],
+      "translation": [
+        0,
+        -3.95,
+        0
+      ]
+    },
+    {
+      "name": "brand",
+      "type": "mesh",
+      "geometry": {
+        "std": "text",
+        "body": "CONTAS DE IJEX\u00c1",
+        "font": "assets/DejaVuSans-Bold.ttf",
+        "size": 0.22,
+        "extrude": 0.025,
+        "bevel_depth": 0.012,
+        "bevel_resolution": 3,
+        "align_x": "center",
+        "align_y": "center"
+      },
+      "materials": [
+        "gold"
+      ],
+      "translation": [
+        0,
+        3.48,
+        -0.05
+      ]
+    },
+    {
+      "name": "cta-top",
+      "type": "mesh",
+      "geometry": {
+        "std": "text",
+        "body": "PERSONALIZE SUA GUIA",
+        "font": "assets/DejaVuSans-Bold.ttf",
+        "size": 0.3,
+        "extrude": 0.03,
+        "bevel_depth": 0.01,
+        "bevel_resolution": 3,
+        "align_x": "center",
+        "align_y": "center"
+      },
+      "materials": [
+        "cream"
+      ],
+      "translation": [
+        0,
+        -3.25,
+        0.02
+      ],
+      "visible_shadow": false
+    },
+    {
+      "name": "pendant-disc",
+      "type": "mesh",
+      "geometry": {
+        "std": "cylinder",
+        "radius": 0.42,
+        "height": 0.11,
+        "segments": 48
+      },
+      "materials": [
+        "gold"
+      ],
+      "translation": [
+        0,
+        -1.55,
+        0.28
+      ],
+      "rotation": {
+        "euler": [
+          1.5707963267948966,
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "name": "pendant-inset",
+      "type": "mesh",
+      "geometry": {
+        "std": "cylinder",
+        "radius": 0.29,
+        "height": 0.13,
+        "segments": 48
+      },
+      "materials": [
+        "red"
+      ],
+      "translation": [
+        0,
+        -1.55,
+        0.35
+      ],
+      "rotation": {
+        "euler": [
+          1.5707963267948966,
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "name": "pendant-ring",
+      "type": "mesh",
+      "geometry": {
+        "std": "torus",
+        "radius": 0.5,
+        "tube": 0.04,
+        "segments": 40,
+        "rings": 12
+      },
+      "materials": [
+        "gold-soft"
+      ],
+      "translation": [
+        0,
+        -1.55,
+        0.39
+      ],
+      "rotation": {
+        "euler": [
+          1.5707963267948966,
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "name": "guide",
+      "type": "node",
+      "children": [
+        {
+          "name": "outer-string",
+          "type": "mesh",
+          "geometry": {
+            "std": "torus",
+            "radius": 2.08,
+            "tube": 0.035,
+            "segments": 72,
+            "rings": 16
+          },
+          "materials": [
+            "gold-soft"
+          ],
+          "translation": [
+            0,
+            0.18,
+            0
+          ],
+          "rotation": {
+            "euler": [
+              1.5707963267948966,
+              0,
+              0
+            ]
+          }
+        },
+        {
+          "name": "inner-string",
+          "type": "mesh",
+          "geometry": {
+            "std": "torus",
+            "radius": 1.63,
+            "tube": 0.025,
+            "segments": 64,
+            "rings": 12
+          },
+          "materials": [
+            "wine"
+          ],
+          "translation": [
+            0,
+            0.18,
+            0.12
+          ],
+          "rotation": {
+            "euler": [
+              1.5707963267948966,
+              0,
+              0
+            ]
+          }
+        },
+        {
+          "name": "outer-bead-00",
+          "type": "mesh",
+          "geometry": {
+            "std": "sphere",
+            "radius": 0.16,
+            "segments": 20,
+            "rings": 12
+          },
+          "materials": [
+            "red"
+          ],
+          "translation": [
+            2.08,
+            0.18,
+            0.27
+          ]
+        },
+        {
+          "name": "outer-bead-01",
+          "type": "mesh",
+          "geometry": {
+            "std": "sphere",
+            "radius": 0.16,
+            "segments": 20,
+            "rings": 12
+          },
+          "materials": [
+            "cream"
+          ],
+          "translation": [
+            1.9781975538939194,
+            0.8227553482998906,
+            0.2547213595499958
+          ]
+        },
+        {
+          "name": "outer-bead-02",
+          "type": "mesh",
+          "geometry": {
+            "std": "sphere",
+            "radius": 0.16,
+            "segments": 20,
+            "rings": 12
+          },
+          "materials": [
+            "gold"
+          ],
+          "translation": [
+            1.6827553482998907,
+            1.4025933247683442,
+            0.2147213595499958
+          ]
+        },
+        {
+          "name": "outer-bead-03",
+          "type": "mesh",
+          "geometry": {
+            "std": "sphere",
+            "radius": 0.16,
+            "segments": 20,
+            "rings": 12
+          },
+          "materials": [
+            "wine"
+          ],
+          "translation": [
+            1.2225933247683443,
+            1.8627553482998906,
+            0.1652786404500042
+          ]
+        },
+        {
+          "name": "outer-bead-04",
+          "type": "mesh",
+          "geometry": {
+            "std": "sphere",
+            "radius": 0.16,
+            "segments": 20,
+            "rings": 12
+          },
+          "materials": [
+            "red"
+          ],
+          "translation": [
+            0.6427553482998907,
+            2.1581975538939195,
+            0.1252786404500042
+          ]
+        },
+        {
+          "name": "outer-bead-05",
+          "type": "mesh",
+          "geometry": {
+            "std": "sphere",
+            "radius": 0.16,
+            "segments": 20,
+            "rings": 12
+          },
+          "materials": [
+            "cream"
+          ],
+          "translation": [
+            1.2736326711132475e-16,
+            2.2600000000000002,
+            0.11
+          ]
+        },
+        {
+          "name": "outer-bead-06",
+          "type": "mesh",
+          "geometry": {
+            "std": "sphere",
+            "radius": 0.16,
+            "segments": 20,
+            "rings": 12
+          },
+          "materials": [
+            "gold"
+          ],
+          "translation": [
+            -0.6427553482998904,
+            2.1581975538939195,
+            0.1252786404500042
+          ]
+        },
+        {
+          "name": "outer-bead-07",
+          "type": "mesh",
+          "geometry": {
+            "std": "sphere",
+            "radius": 0.16,
+            "segments": 20,
+            "rings": 12
+          },
+          "materials": [
+            "wine"
+          ],
+          "translation": [
+            -1.222593324768344,
+            1.8627553482998906,
+            0.1652786404500042
+          ]
+        },
+        {
+          "name": "outer-bead-08",
+          "type": "mesh",
+          "geometry": {
+            "std": "sphere",
+            "radius": 0.16,
+            "segments": 20,
+            "rings": 12
+          },
+          "materials": [
+            "red"
+          ],
+          "translation": [
+            -1.6827553482998905,
+            1.4025933247683444,
+            0.21472135954999577
+          ]
+        },
+        {
+          "name": "outer-bead-09",
+          "type": "mesh",
+          "geometry": {
+            "std": "sphere",
+            "radius": 0.16,
+            "segments": 20,
+            "rings": 12
+          },
+          "materials": [
+            "cream"
+          ],
+          "translation": [
+            -1.9781975538939194,
+            0.8227553482998908,
+            0.2547213595499958
+          ]
+        },
+        {
+          "name": "outer-bead-10",
+          "type": "mesh",
+          "geometry": {
+            "std": "sphere",
+            "radius": 0.16,
+            "segments": 20,
+            "rings": 12
+          },
+          "materials": [
+            "gold"
+          ],
+          "translation": [
+            -2.08,
+            0.18000000000000024,
+            0.27
+          ]
+        },
+        {
+          "name": "outer-bead-11",
+          "type": "mesh",
+          "geometry": {
+            "std": "sphere",
+            "radius": 0.16,
+            "segments": 20,
+            "rings": 12
+          },
+          "materials": [
+            "wine"
+          ],
+          "translation": [
+            -1.9781975538939198,
+            -0.46275534829988957,
+            0.25472135954999586
+          ]
+        },
+        {
+          "name": "outer-bead-12",
+          "type": "mesh",
+          "geometry": {
+            "std": "sphere",
+            "radius": 0.16,
+            "segments": 20,
+            "rings": 12
+          },
+          "materials": [
+            "red"
+          ],
+          "translation": [
+            -1.682755348299891,
+            -1.042593324768344,
+            0.21472135954999583
+          ]
+        },
+        {
+          "name": "outer-bead-13",
+          "type": "mesh",
+          "geometry": {
+            "std": "sphere",
+            "radius": 0.16,
+            "segments": 20,
+            "rings": 12
+          },
+          "materials": [
+            "cream"
+          ],
+          "translation": [
+            -1.2225933247683445,
+            -1.5027553482998905,
+            0.16527864045000423
+          ]
+        },
+        {
+          "name": "outer-bead-14",
+          "type": "mesh",
+          "geometry": {
+            "std": "sphere",
+            "radius": 0.16,
+            "segments": 20,
+            "rings": 12
+          },
+          "materials": [
+            "gold"
+          ],
+          "translation": [
+            -0.642755348299891,
+            -1.7981975538939194,
+            0.12527864045000422
+          ]
+        },
+        {
+          "name": "outer-bead-15",
+          "type": "mesh",
+          "geometry": {
+            "std": "sphere",
+            "radius": 0.16,
+            "segments": 20,
+            "rings": 12
+          },
+          "materials": [
+            "wine"
+          ],
+          "translation": [
+            -3.820898013339742e-16,
+            -1.9000000000000001,
+            0.11
+          ]
+        },
+        {
+          "name": "outer-bead-16",
+          "type": "mesh",
+          "geometry": {
+            "std": "sphere",
+            "radius": 0.16,
+            "segments": 20,
+            "rings": 12
+          },
+          "materials": [
+            "red"
+          ],
+          "translation": [
+            0.6427553482998902,
+            -1.7981975538939197,
+            0.1252786404500042
+          ]
+        },
+        {
+          "name": "outer-bead-17",
+          "type": "mesh",
+          "geometry": {
+            "std": "sphere",
+            "radius": 0.16,
+            "segments": 20,
+            "rings": 12
+          },
+          "materials": [
+            "cream"
+          ],
+          "translation": [
+            1.2225933247683438,
+            -1.502755348299891,
+            0.16527864045000418
+          ]
+        },
+        {
+          "name": "outer-bead-18",
+          "type": "mesh",
+          "geometry": {
+            "std": "sphere",
+            "radius": 0.16,
+            "segments": 20,
+            "rings": 12
+          },
+          "materials": [
+            "gold"
+          ],
+          "translation": [
+            1.6827553482998905,
+            -1.0425933247683448,
+            0.21472135954999577
+          ]
+        },
+        {
+          "name": "outer-bead-19",
+          "type": "mesh",
+          "geometry": {
+            "std": "sphere",
+            "radius": 0.16,
+            "segments": 20,
+            "rings": 12
+          },
+          "materials": [
+            "wine"
+          ],
+          "translation": [
+            1.9781975538939194,
+            -0.4627553482998911,
+            0.25472135954999575
+          ]
+        },
+        {
+          "name": "inner-bead-00",
+          "type": "mesh",
+          "geometry": {
+            "std": "sphere",
+            "radius": 0.125,
+            "segments": 18,
+            "rings": 10
+          },
+          "materials": [
+            "cream"
+          ],
+          "translation": [
+            1.5986800070572655,
+            0.497997224886289,
+            0.3777785116509801
+          ]
+        },
+        {
+          "name": "inner-bead-01",
+          "type": "mesh",
+          "geometry": {
+            "std": "sphere",
+            "radius": 0.125,
+            "segments": 18,
+            "rings": 10
+          },
+          "materials": [
+            "red"
+          ],
+          "translation": [
+            1.3552954680531486,
+            1.0855794798219516,
+            0.3990392640201615
+          ]
+        },
+        {
+          "name": "inner-bead-02",
+          "type": "mesh",
+          "geometry": {
+            "std": "sphere",
+            "radius": 0.125,
+            "segments": 18,
+            "rings": 10
+          },
+          "materials": [
+            "wine"
+          ],
+          "translation": [
+            0.9055794798219516,
+            1.5352954680531485,
+            0.3597545161008064
+          ]
+        },
+        {
+          "name": "inner-bead-03",
+          "type": "mesh",
+          "geometry": {
+            "std": "sphere",
+            "radius": 0.125,
+            "segments": 18,
+            "rings": 10
+          },
+          "materials": [
+            "gold-soft"
+          ],
+          "translation": [
+            0.3179972248862892,
+            1.7786800070572655,
+            0.3084265193848727
+          ]
+        },
+        {
+          "name": "inner-bead-04",
+          "type": "mesh",
+          "geometry": {
+            "std": "sphere",
+            "radius": 0.125,
+            "segments": 18,
+            "rings": 10
+          },
+          "materials": [
+            "cream"
+          ],
+          "translation": [
+            -0.31799722488628895,
+            1.7786800070572655,
+            0.3084265193848727
+          ]
+        },
+        {
+          "name": "inner-bead-05",
+          "type": "mesh",
+          "geometry": {
+            "std": "sphere",
+            "radius": 0.125,
+            "segments": 18,
+            "rings": 10
+          },
+          "materials": [
+            "red"
+          ],
+          "translation": [
+            -0.9055794798219511,
+            1.535295468053149,
+            0.35975451610080633
+          ]
+        },
+        {
+          "name": "inner-bead-06",
+          "type": "mesh",
+          "geometry": {
+            "std": "sphere",
+            "radius": 0.125,
+            "segments": 18,
+            "rings": 10
+          },
+          "materials": [
+            "wine"
+          ],
+          "translation": [
+            -1.3552954680531488,
+            1.0855794798219516,
+            0.3990392640201615
+          ]
+        },
+        {
+          "name": "inner-bead-07",
+          "type": "mesh",
+          "geometry": {
+            "std": "sphere",
+            "radius": 0.125,
+            "segments": 18,
+            "rings": 10
+          },
+          "materials": [
+            "gold-soft"
+          ],
+          "translation": [
+            -1.5986800070572655,
+            0.4979972248862896,
+            0.3777785116509802
+          ]
+        },
+        {
+          "name": "inner-bead-08",
+          "type": "mesh",
+          "geometry": {
+            "std": "sphere",
+            "radius": 0.125,
+            "segments": 18,
+            "rings": 10
+          },
+          "materials": [
+            "cream"
+          ],
+          "translation": [
+            -1.5986800070572655,
+            -0.13799722488628924,
+            0.3222214883490198
+          ]
+        },
+        {
+          "name": "inner-bead-09",
+          "type": "mesh",
+          "geometry": {
+            "std": "sphere",
+            "radius": 0.125,
+            "segments": 18,
+            "rings": 10
+          },
+          "materials": [
+            "red"
+          ],
+          "translation": [
+            -1.355295468053149,
+            -0.725579479821951,
+            0.3009607359798384
+          ]
+        },
+        {
+          "name": "inner-bead-10",
+          "type": "mesh",
+          "geometry": {
+            "std": "sphere",
+            "radius": 0.125,
+            "segments": 18,
+            "rings": 10
+          },
+          "materials": [
+            "wine"
+          ],
+          "translation": [
+            -0.9055794798219515,
+            -1.1752954680531487,
+            0.34024548389919357
+          ]
+        },
+        {
+          "name": "inner-bead-11",
+          "type": "mesh",
+          "geometry": {
+            "std": "sphere",
+            "radius": 0.125,
+            "segments": 18,
+            "rings": 10
+          },
+          "materials": [
+            "gold-soft"
+          ],
+          "translation": [
+            -0.3179972248862897,
+            -1.4186800070572654,
+            0.3915734806151272
+          ]
+        },
+        {
+          "name": "inner-bead-12",
+          "type": "mesh",
+          "geometry": {
+            "std": "sphere",
+            "radius": 0.125,
+            "segments": 18,
+            "rings": 10
+          },
+          "materials": [
+            "cream"
+          ],
+          "translation": [
+            0.3179972248862891,
+            -1.4186800070572656,
+            0.39157348061512726
+          ]
+        },
+        {
+          "name": "inner-bead-13",
+          "type": "mesh",
+          "geometry": {
+            "std": "sphere",
+            "radius": 0.125,
+            "segments": 18,
+            "rings": 10
+          },
+          "materials": [
+            "red"
+          ],
+          "translation": [
+            0.9055794798219522,
+            -1.1752954680531484,
+            0.34024548389919346
+          ]
+        },
+        {
+          "name": "inner-bead-14",
+          "type": "mesh",
+          "geometry": {
+            "std": "sphere",
+            "radius": 0.125,
+            "segments": 18,
+            "rings": 10
+          },
+          "materials": [
+            "wine"
+          ],
+          "translation": [
+            1.3552954680531486,
+            -0.7255794798219515,
+            0.30096073597983847
+          ]
+        },
+        {
+          "name": "inner-bead-15",
+          "type": "mesh",
+          "geometry": {
+            "std": "sphere",
+            "radius": 0.125,
+            "segments": 18,
+            "rings": 10
+          },
+          "materials": [
+            "gold-soft"
+          ],
+          "translation": [
+            1.5986800070572653,
+            -0.1379972248862898,
+            0.32222148834901976
+          ]
+        },
+        {
+          "name": "pendant-bead-0",
+          "type": "mesh",
+          "geometry": {
+            "std": "sphere",
+            "radius": 0.14,
+            "segments": 20,
+            "rings": 12
+          },
+          "materials": [
+            "red"
+          ],
+          "translation": [
+            -0.32,
+            -1.04,
+            0.32
+          ]
+        },
+        {
+          "name": "pendant-bead-1",
+          "type": "mesh",
+          "geometry": {
+            "std": "sphere",
+            "radius": 0.14,
+            "segments": 20,
+            "rings": 12
+          },
+          "materials": [
+            "cream"
+          ],
+          "translation": [
+            0,
+            -1.04,
+            0.32
+          ]
+        },
+        {
+          "name": "pendant-bead-2",
+          "type": "mesh",
+          "geometry": {
+            "std": "sphere",
+            "radius": 0.14,
+            "segments": 20,
+            "rings": 12
+          },
+          "materials": [
+            "gold"
+          ],
+          "translation": [
+            0.32,
+            -1.04,
+            0.32
+          ]
+        }
+      ]
+    },
+    {
+      "name": "camera",
+      "type": "camera",
+      "target": [
+        0,
+        0.15,
+        0
+      ],
+      "translation": [
+        0.45,
+        0.4,
+        13.0
+      ],
+      "material": {
+        "program": "std/camera",
+        "inputs": {
+          "lens": 48,
+          "sensor_width": 36,
+          "sensor_height": 24,
+          "use_dof": true,
+          "focus_distance": 13,
+          "aperture_fstop": 5.6
+        }
+      }
+    },
+    {
+      "name": "key",
+      "type": "light",
+      "shape": "rectangle",
+      "energy": 1150,
+      "size": 4.5,
+      "color": [
+        1.0,
+        0.78,
+        0.52
+      ],
+      "translation": [
+        -3.6,
+        5.0,
+        5.2
+      ],
+      "target": [
+        0,
+        0.4,
+        0
+      ]
+    },
+    {
+      "name": "fill",
+      "type": "light",
+      "shape": "rectangle",
+      "energy": 850,
+      "size": 3.0,
+      "color": [
+        0.65,
+        0.32,
+        0.46
+      ],
+      "translation": [
+        3.4,
+        1.8,
+        3.2
+      ],
+      "target": [
+        0,
+        0.2,
+        0
+      ]
+    },
+    {
+      "name": "rim",
+      "type": "light",
+      "shape": "rectangle",
+      "energy": 950,
+      "size": 2.2,
+      "color": [
+        0.75,
+        0.45,
+        0.18
+      ],
+      "translation": [
+        0,
+        1.0,
+        -2.5
+      ],
+      "target": [
+        0,
+        0.6,
+        0
+      ]
+    }
+  ],
+  "render": {
+    "resolution": [
+      540,
+      960
+    ],
+    "fps": 12,
+    "duration": 4,
+    "camera": "camera",
+    "background": [
+      0.008,
+      0.003,
+      0.008
+    ],
+    "motion_blur": {
+      "shutter": 0.35
+    }
+  },
+  "animation": [
+    {
+      "tracks": [
+        {
+          "path": [
+            "nodes",
+            "camera",
+            "translation"
+          ],
+          "keys": [
+            [
+              0,
+              [
+                0.45,
+                0.4,
+                13.0
+              ]
+            ],
+            [
+              2.0,
+              [
+                2.25,
+                0.85,
+                11.5
+              ]
+            ],
+            [
+              4.0,
+              [
+                -1.55,
+                0.2,
+                10.4
+              ]
+            ]
+          ],
+          "interpolation": "LINEAR"
+        },
+        {
+          "path": [
+            "nodes",
+            "guide",
+            "rotation"
+          ],
+          "keys": [
+            [
+              0,
+              [
+                0,
+                -0.03998933418663416,
+                0,
+                0.9992001066609779
+              ]
+            ],
+            [
+              2.0,
+              [
+                0,
+                0.03998933418663416,
+                0,
+                0.9992001066609779
+              ]
+            ],
+            [
+              4.0,
+              [
+                0,
+                -0.059964006479444595,
+                0,
+                0.9982005399352042
+              ]
+            ]
+          ],
+          "interpolation": "LINEAR"
+        }
+      ]
+    }
+  ]
+}

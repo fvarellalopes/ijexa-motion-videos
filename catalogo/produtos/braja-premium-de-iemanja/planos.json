@@ -1,0 +1,243 @@
+[
+  {
+    "fala": "",
+    "titulo": "Brajá Premium\nIemanjá",
+    "arquivo": "galeria-1.png",
+    "foco": [
+      0.5,
+      0.38
+    ],
+    "zoom": 1.0,
+    "tema": "vinho",
+    "modo": "abertura inteira",
+    "foto_real": true,
+    "start": 0.0,
+    "galeria_indice": 1
+  },
+  {
+    "fala": "",
+    "titulo": "",
+    "arquivo": "galeria-2.jpg",
+    "foco": [
+      0.5,
+      0.52
+    ],
+    "zoom": 1.0,
+    "tema": "papel",
+    "modo": "macro",
+    "foto_real": true,
+    "start": 2.0104761904761905,
+    "galeria_indice": 2
+  },
+  {
+    "fala": "",
+    "titulo": "",
+    "arquivo": "galeria-3.jpg",
+    "foco": [
+      0.5,
+      0.65
+    ],
+    "zoom": 1.0,
+    "tema": "noite",
+    "modo": "inteira",
+    "foto_real": true,
+    "start": 4.020952380952381,
+    "galeria_indice": 3
+  },
+  {
+    "fala": "",
+    "titulo": "",
+    "arquivo": "galeria-4.jpg",
+    "foco": [
+      0.5,
+      0.38
+    ],
+    "zoom": 1.0,
+    "tema": "vinho",
+    "modo": "macro",
+    "foto_real": true,
+    "start": 6.031428571428571,
+    "galeria_indice": 4
+  },
+  {
+    "fala": "",
+    "titulo": "",
+    "arquivo": "galeria-5.jpg",
+    "foco": [
+      0.5,
+      0.52
+    ],
+    "zoom": 1.0,
+    "tema": "papel",
+    "modo": "inteira",
+    "foto_real": true,
+    "start": 8.041904761904762,
+    "galeria_indice": 5
+  },
+  {
+    "fala": "",
+    "titulo": "",
+    "arquivo": "galeria-1.png",
+    "foco": [
+      0.5,
+      0.65
+    ],
+    "zoom": 1.0,
+    "tema": "noite",
+    "modo": "macro",
+    "foto_real": true,
+    "start": 10.052380952380952,
+    "galeria_indice": 1
+  },
+  {
+    "fala": "",
+    "titulo": "",
+    "arquivo": "galeria-2.jpg",
+    "foco": [
+      0.5,
+      0.38
+    ],
+    "zoom": 1.0,
+    "tema": "vinho",
+    "modo": "inteira",
+    "foto_real": true,
+    "start": 12.062857142857142,
+    "galeria_indice": 2
+  },
+  {
+    "fala": "",
+    "titulo": "",
+    "arquivo": "galeria-3.jpg",
+    "foco": [
+      0.5,
+      0.52
+    ],
+    "zoom": 1.0,
+    "tema": "papel",
+    "modo": "macro",
+    "foto_real": true,
+    "start": 14.073333333333334,
+    "galeria_indice": 3
+  },
+  {
+    "fala": "",
+    "titulo": "",
+    "arquivo": "galeria-4.jpg",
+    "foco": [
+      0.5,
+      0.65
+    ],
+    "zoom": 1.0,
+    "tema": "noite",
+    "modo": "inteira",
+    "foto_real": true,
+    "start": 16.083809523809524,
+    "galeria_indice": 4
+  },
+  {
+    "fala": "",
+    "titulo": "",
+    "arquivo": "galeria-5.jpg",
+    "foco": [
+      0.5,
+      0.38
+    ],
+    "zoom": 1.0,
+    "tema": "vinho",
+    "modo": "macro",
+    "foto_real": true,
+    "start": 18.094285714285714,
+    "galeria_indice": 5
+  },
+  {
+    "fala": "",
+    "titulo": "Vista completa",
+    "arquivo": "galeria-1.png",
+    "foco": [
+      0.5,
+      0.5
+    ],
+    "zoom": 1.0,
+    "tema": "vinho",
+    "modo": "inteira",
+    "foto_real": true,
+    "start": 20.104761904761904,
+    "galeria_indice": 1
+  },
+  {
+    "fala": "Quer uma peça feita do seu jeito? Chama a gente no direct do Instagram ou no WhatsApp e conta como você quer a sua, seguindo a orientação da sua casa.",
+    "titulo": "Mande um direct\nou WhatsApp",
+    "arquivo": "galeria-1.png",
+    "foco": [
+      0.5,
+      0.5
+    ],
+    "zoom": 1.0,
+    "tema": "noite",
+    "modo": "final",
+    "foto_real": true,
+    "start": 22.115238095238094,
+    "slideshow_catalogo": [
+      {
+        "produto": "Brajá Premium de Oxum — Modelo Imperial | Contas de Ijexá",
+        "preco_publicado_brl": 329.9,
+        "arquivo": "assets/cta-slideshow/slide-01.webp"
+      },
+      {
+        "produto": "Brajá de Exu 7 Fios — Guardião dos Caminhos | Contas de Ijexá",
+        "preco_publicado_brl": 329.0,
+        "arquivo": "assets/cta-slideshow/slide-02.webp"
+      },
+      {
+        "produto": "Brajá de Xangô 7 Fios | Contas de Ijexá",
+        "preco_publicado_brl": 239.0,
+        "arquivo": "assets/cta-slideshow/slide-03.webp"
+      },
+      {
+        "produto": "Brajá Premium de Iansã | Contas de Ijexá",
+        "preco_publicado_brl": 329.9,
+        "arquivo": "assets/cta-slideshow/slide-04.webp"
+      },
+      {
+        "produto": "Brajá Premium Oxumare | Contas de Ijexá",
+        "preco_publicado_brl": 329.9,
+        "arquivo": "assets/cta-slideshow/slide-05.webp"
+      },
+      {
+        "produto": "Brajá Luxo de Pombagira | Contas de Ijexá",
+        "preco_publicado_brl": 239.0,
+        "arquivo": "assets/cta-slideshow/slide-06.webp"
+      },
+      {
+        "produto": "Guia Luxo Iemanjá (Rosa Branca) | Contas de Ijexá",
+        "preco_publicado_brl": 199.0,
+        "arquivo": "assets/cta-slideshow/slide-07.webp"
+      },
+      {
+        "produto": "Guia Luxo Oxum — Dourada e Rosa | Contas de Ijexá",
+        "preco_publicado_brl": 199.0,
+        "arquivo": "assets/cta-slideshow/slide-08.webp"
+      },
+      {
+        "produto": "Guia Luxo Boiadeiro | Contas de Ijexá",
+        "preco_publicado_brl": 199.0,
+        "arquivo": "assets/cta-slideshow/slide-09.webp"
+      },
+      {
+        "produto": "Guia Luxo Oxóssi | Contas de Ijexá",
+        "preco_publicado_brl": 199.0,
+        "arquivo": "assets/cta-slideshow/slide-10.webp"
+      },
+      {
+        "produto": "Guia Luxo Maria Mulambo | Contas de Ijexá",
+        "preco_publicado_brl": 199.0,
+        "arquivo": "assets/cta-slideshow/slide-11.webp"
+      },
+      {
+        "produto": "Guia Premium Maria Padilha | Contas de Ijexá",
+        "preco_publicado_brl": 149.9,
+        "arquivo": "assets/cta-slideshow/slide-12.webp"
+      }
+    ]
+  }
+]

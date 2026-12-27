@@ -1,0 +1,257 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Brajá Premium Exu v2 — Mobile-First</title>
+<style>
+  @font-face{font-family:Bodoni;src:url(assets/marca/BodoniModa.ttf);font-weight:400 900;}
+  @font-face{font-family:Bodoni;src:url(assets/marca/BodoniModa-Italic.ttf);font-weight:400 900;font-style:italic;}
+  @font-face{font-family:Manrope;src:url(assets/marca/manrope.ttf);font-weight:200 800;}
+  *{box-sizing:border-box;}
+  html,body{margin:0;width:1080px;height:1920px;overflow:hidden;background:#0f0708;}
+  #palco{position:relative;width:1080px;height:1920px;overflow:hidden;background:#0f0708;
+    --ouro:#dfc074;--ouro-claro:#f7df9f;--vinho:#841b24;--vinho-claro:#bf2732;
+    --escuro:#110709;--texto:#fff8ee;}
+  h1,h2,p,figure{margin:0;}
+
+  /* ---------- estrutura mobile-first full-bleed ---------- */
+  .cena{position:absolute;inset:0;overflow:hidden;opacity:0;color:var(--texto);}
+  .cena.s1{opacity:1;}
+
+  /* Faixa superior compacta de alto impacto (y = 0..248px) */
+  .faixa-topo{position:absolute;left:0;right:0;top:0;height:248px;z-index:8;padding:58px 48px 0;
+    background:linear-gradient(180deg,#260b10 0%,#14080a 100%);
+    border-bottom:2px solid rgba(223,192,116,.78);}
+  .olho{font:800 32px/1 Manrope,sans-serif;letter-spacing:.18em;text-transform:uppercase;color:var(--ouro-claro);margin-bottom:14px;}
+  .titulo{font:600 88px/1.02 Bodoni,serif;letter-spacing:-.015em;color:var(--texto);white-space:nowrap;}
+  .titulo em{font-style:italic;color:var(--ouro-claro);}
+  .titulo.s1-t{font-size:94px;}
+  .titulo.s3-t{font-size:80px;}
+  .mask{display:block;overflow:hidden;padding-bottom:16px;margin-bottom:-16px;}
+  .mask > span{display:block;}
+
+  /* Palco de foto dominante de borda a borda (y = 248..1568px = 1080x1320px = 69% da tela!) */
+  .palco-foto{position:absolute;left:0;right:0;top:248px;height:1320px;overflow:hidden;background:#ffffff;z-index:4;}
+  .palco-foto img{display:block;width:100%;height:100%;object-fit:cover;}
+  .palco-foto.inteira img{object-fit:contain;background:#ffffff;}
+
+  /* Faixa inferior para legendas grandes (y = 1568..1920px) */
+  .faixa-base{position:absolute;left:0;right:0;top:1568px;bottom:0;z-index:8;
+    background:linear-gradient(180deg,#15080b 0%,#0b0506 100%);
+    border-top:2px solid rgba(223,192,116,.72);}
+
+  /* Shimmer sutil sobre a peça na abertura */
+  .brilho{position:absolute;left:0;right:0;top:248px;height:1320px;overflow:hidden;z-index:6;pointer-events:none;}
+  .brilho .luz{position:absolute;top:-20%;left:0;width:54%;height:150%;background:linear-gradient(100deg,transparent,rgba(255,244,214,.42),transparent);transform:rotate(14deg);filter:blur(8px);opacity:0;}
+
+  /* ---------- S2 · 7 Fios Trançados ---------- */
+  .s2-camada{position:absolute;inset:0;}
+  .s2-camada img{display:block;width:100%;height:100%;object-fit:contain;background:#ffffff;}
+  .s2-camada.macro img{object-fit:cover;object-position:44% 38%;}
+  .s2-dock{position:absolute;left:36px;right:36px;bottom:28px;z-index:7;display:flex;justify-content:center;gap:16px;}
+  .cor-pill{display:flex;align-items:center;gap:14px;padding:18px 28px;border-radius:50px;
+    background:rgba(16,7,9,.92);border:2px solid rgba(223,192,116,.72);box-shadow:0 12px 30px rgba(0,0,0,.38);}
+  .cor-pill b{display:block;width:24px;height:24px;border-radius:50%;border:2px solid rgba(255,255,255,.45);}
+  .cor-pill.p b{background:#121012;}
+  .cor-pill.v b{background:#cc232d;}
+  .cor-pill.d b{background:#e2b14a;}
+  .cor-pill span{font:800 32px/1 Manrope,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:#fff8ee;}
+
+  /* ---------- S3 · Chicote, Howlita e Murano ---------- */
+  .s3-cards{position:absolute;left:28px;right:28px;bottom:26px;z-index:7;display:grid;grid-template-columns:repeat(3,1fr);gap:16px;}
+  .mat-card{padding:20px 14px;border-radius:18px;background:rgba(16,7,9,.92);border:2px solid rgba(223,192,116,.7);
+    text-align:center;box-shadow:0 12px 30px rgba(0,0,0,.42);}
+  .mat-card strong{display:block;font:800 34px/1.05 Manrope,sans-serif;letter-spacing:.06em;text-transform:uppercase;color:var(--ouro-claro);}
+  .mat-card span{display:block;margin-top:8px;font:700 28px/1.12 Manrope,sans-serif;color:#fff8ee;}
+
+  /* ---------- S4 · Búzios, Caixão, Punhal e Tridente 5 cm ---------- */
+  .s4-beat{position:absolute;inset:0;opacity:0;}
+  .s4-beat img{display:block;width:100%;height:100%;object-fit:cover;}
+  .s4-beat.b1 img{object-position:50% 42%;}
+  .s4-beat.b3 img{object-position:50% 34%;}
+  .faixa-tag{position:absolute;left:44px;right:44px;top:28px;z-index:7;display:flex;justify-content:center;}
+  .faixa-tag.embaixo{top:auto;bottom:28px;}
+  .faixa-tag span{padding:20px 38px;border-radius:54px;background:rgba(16,7,9,.92);border:2px solid rgba(247,223,159,.82);
+    font:800 38px/1 Manrope,sans-serif;letter-spacing:.1em;text-transform:uppercase;color:var(--ouro-claro);
+    box-shadow:0 14px 36px rgba(0,0,0,.42);}
+
+  .s4-dueto{position:absolute;inset:0;display:grid;grid-template-columns:1fr 1fr;gap:8px;background:#1a0a0d;}
+  .dueto-col{position:relative;overflow:hidden;background:#ffffff;}
+  .dueto-col img{display:block;width:100%;height:100%;object-fit:cover;object-position:50% 48%;}
+  .dueto-col .tag-d{position:absolute;left:44px;right:44px;bottom:34px;text-align:center;padding:20px 16px;border-radius:50px;
+    background:rgba(16,7,9,.92);border:2px solid rgba(247,223,159,.84);
+    font:800 40px/1 Manrope,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:var(--ouro-claro);
+    box-shadow:0 14px 36px rgba(0,0,0,.45);}
+
+  /* ---------- S5 · 120 cm · Peça Inteira ---------- */
+  .s5-ang{position:absolute;inset:0;}
+  .s5-ang img{display:block;width:100%;height:100%;object-fit:contain;background:#ffffff;}
+  .s5-badge{position:absolute;left:50%;top:28px;transform:translateX(-50%);z-index:7;padding:18px 42px;border-radius:54px;
+    background:rgba(16,7,9,.92);border:2px solid rgba(247,223,159,.84);white-space:nowrap;
+    font:800 36px/1 Manrope,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:var(--ouro-claro);
+    box-shadow:0 14px 36px rgba(0,0,0,.42);}
+
+  /* ---------- S6 · Fechamento / CTA TikTok Shop (fontes grandes mobile) ---------- */
+  .s6-fundo{position:absolute;inset:0;background:radial-gradient(ellipse 840px 1040px at 50% 18%,#4b161e 0%,#190a0d 56%,#090405 100%);}
+  .aneis{position:absolute;left:405px;top:128px;width:270px;height:270px;border-radius:50%;border:2px solid rgba(247,223,159,.72);z-index:4;}
+  .marca-final{position:absolute;left:405px;top:128px;width:270px;height:270px;border-radius:50%;z-index:5;
+    box-shadow:0 0 0 3px rgba(247,223,159,.95),0 0 0 18px rgba(223,192,116,.16),0 26px 84px rgba(223,192,116,.24);}
+  .marca-final img{display:block;width:100%;height:100%;object-fit:contain;border-radius:50%;}
+  .s6 .assunto{position:absolute;left:48px;right:48px;top:448px;text-align:center;z-index:6;}
+  .s6 .assunto .kicker{font:800 34px/1.1 Manrope,sans-serif;letter-spacing:.2em;text-transform:uppercase;color:var(--ouro-claro);}
+  .s6 h2{margin-top:20px;font:600 112px/.98 Bodoni,serif;color:var(--texto);}
+  .s6 h2 em{font-style:italic;color:var(--ouro-claro);}
+  .s6 .spec{margin-top:26px;font:700 34px/1.2 Manrope,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:rgba(255,248,238,.88);}
+  .pilula{position:absolute;left:76px;right:76px;top:870px;height:132px;z-index:6;display:flex;align-items:center;justify-content:center;gap:18px;
+    border:2px solid rgba(255,232,175,.95);border-radius:68px;background:linear-gradient(180deg,#a61f29,#661219);
+    box-shadow:0 20px 56px rgba(140,20,28,.48);}
+  .pilula span{font:800 42px/1 Manrope,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:#fff7ea;}
+  .pilula .seta{font-size:42px;color:var(--ouro-claro);}
+  .saudacao{position:absolute;left:48px;right:48px;top:1046px;text-align:center;font:600 72px/1.08 Bodoni,serif;font-style:italic;color:var(--ouro-claro);z-index:6;}
+  .orne{position:absolute;left:186px;top:1158px;width:708px;height:78px;background:url(assets/marca/cartela-ornamentos.png) no-repeat -61px -26px/1536px 1024px;opacity:.68;z-index:5;}
+  .s6 .nota{position:absolute;left:56px;right:56px;top:1264px;text-align:center;font:600 38px/1.36 Manrope,sans-serif;color:rgba(255,248,238,.82);z-index:6;}
+  .s6 .nota strong{display:block;color:#fff8ee;font-weight:800;margin-bottom:6px;}
+
+  /* ---------- camada 3D Three.js ---------- */
+  #cristais3d{position:absolute;inset:0;width:1080px;height:1920px;z-index:11;pointer-events:none;}
+
+  /* ---------- legendas grandes mobile-first (y = 1588..1765px, acima da barra TikTok) ---------- */
+  .legendas{position:absolute;left:42px;right:42px;top:1584px;height:184px;z-index:20;display:grid;place-items:center;pointer-events:none;}
+  .bloco{grid-area:1/1;max-width:996px;padding:18px 30px 20px;background:rgba(14,7,9,.94);border:2px solid rgba(247,223,159,.72);border-radius:20px;
+    font:800 56px/1.14 Manrope,sans-serif;letter-spacing:-.02em;color:#fffaf0;text-align:center;box-shadow:0 14px 36px rgba(0,0,0,.45);opacity:0;}
+  .bloco .p{transition:none;}
+
+  /* ---------- acabamento ---------- */
+  .grao{position:absolute;inset:-60px;z-index:15;pointer-events:none;opacity:.07;mix-blend-mode:overlay;background-image:url(assets/marca/grao.png);background-size:320px 320px;}
+  .lamina{position:absolute;top:-160px;bottom:-160px;left:-760px;width:1520px;z-index:18;
+    background:linear-gradient(96deg,#9e1f29 0%,#3c1015 26%,#0c0607 52%,#2a0e12 78%,#d4a454 100%);
+    border-left:3px solid #f0d394;border-right:3px solid #f0d394;transform:skewX(-10deg);opacity:0;}
+  .fim{position:absolute;inset:0;background:#080405;z-index:22;opacity:0;}
+</style>
+</head>
+<body>
+<main id="palco">
+
+  <!-- ============ S1 · Gancho (0.00 -> 3.99) ============ -->
+  <section class="cena s1" data-start="0" data-dur="3.99">
+    <header class="faixa-topo">
+      <p class="olho">Exu · 7 Fios · 120 cm</p>
+      <h1 class="titulo s1-t"><span class="mask"><span class="l1"><em>Brajá Premium</em> EXU</span></span></h1>
+    </header>
+    <figure class="palco-foto inteira hero"><img src="assets/uso/v2-full-03-frente.png" alt="Brajá Premium Exu frente inteira"></figure>
+    <div class="brilho"><i class="luz"></i></div>
+    <div class="faixa-base"></div>
+  </section>
+
+  <!-- ============ S2 · 7 Fios Trançados (3.99 -> 10.05) ============ -->
+  <section class="cena s2" data-start="3.99" data-dur="6.06">
+    <header class="faixa-topo">
+      <p class="olho">Feito à mão · Contas de Ijexá</p>
+      <h2 class="titulo"><span class="mask"><span class="l1">Sete fios <em>trançados</em></span></span></h2>
+    </header>
+    <div class="palco-foto">
+      <div class="s2-camada inteira"><img src="assets/uso/v2-full-01-esq.png" alt="Brajá Premium Exu ângulo esquerdo inteiro"></div>
+      <div class="s2-camada macro"><img src="assets/uso/v2-macro-7fios.png" alt="Close dos 7 fios trançados em preto, vermelho e dourado"></div>
+      <div class="s2-dock">
+        <div class="cor-pill p"><b></b><span>Preto</span></div>
+        <div class="cor-pill v"><b></b><span>Vermelho</span></div>
+        <div class="cor-pill d"><b></b><span>Dourado</span></div>
+      </div>
+    </div>
+    <div class="faixa-base"></div>
+  </section>
+
+  <!-- ============ S3 · Chicote, Howlita e Murano (10.05 -> 16.08) ============ -->
+  <section class="cena s3" data-start="10.05" data-dur="6.03">
+    <header class="faixa-topo">
+      <p class="olho">No corpo da peça</p>
+      <h2 class="titulo s3-t"><span class="mask"><span class="l1">Cristais, <em>howlita e Murano</em></span></span></h2>
+    </header>
+    <div class="palco-foto s3-foto">
+      <img src="assets/uso/v2-macro-chicote.png" alt="Chicote de cristais facetados, caveiras de howlita natural e firmas de Murano">
+      <div class="s3-cards">
+        <div class="mat-card c1"><strong>Chicote</strong><span>Cristais</span></div>
+        <div class="mat-card c2"><strong>Howlita</strong><span>Caveiras</span></div>
+        <div class="mat-card c3"><strong>Murano</strong><span>Firmas</span></div>
+      </div>
+    </div>
+    <div class="faixa-base"></div>
+  </section>
+
+  <!-- ============ S4 · Búzios, Caixão, Punhal e Tridente 5 cm (16.08 -> 23.28) ============ -->
+  <section class="cena s4" data-start="16.08" data-dur="7.20">
+    <header class="faixa-topo">
+      <p class="olho">Na queda da guia</p>
+      <h2 class="titulo"><span class="mask"><span class="l1">Búzios e <em>pingentes</em></span></span></h2>
+    </header>
+    <div class="palco-foto">
+      <div class="s4-beat b1">
+        <img src="assets/uso/v2-macro-buzios.png" alt="Seis búzios africanos naturais na queda do brajá">
+        <div class="faixa-tag"><span>6 Búzios Africanos Naturais</span></div>
+      </div>
+
+      <div class="s4-beat b2">
+        <div class="s4-dueto">
+          <div class="dueto-col d1">
+            <img src="assets/uso/v2-duet-caixao.png" alt="Pingente lateral de caixão">
+            <span class="tag-d">Caixão</span>
+          </div>
+          <div class="dueto-col d2">
+            <img src="assets/uso/v2-duet-punhal.png" alt="Pingente lateral de punhal">
+            <span class="tag-d">Punhal</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="s4-beat b3">
+        <img src="assets/uso/v2-macro-tridente.png" alt="Tridente dourado de 5 cm">
+        <div class="faixa-tag"><span>Tridente Dourado · 5 cm</span></div>
+      </div>
+    </div>
+    <div class="faixa-base"></div>
+  </section>
+
+  <!-- ============ S5 · 120 cm · Peça Inteira (23.28 -> 26.82) ============ -->
+  <section class="cena s5" data-start="23.28" data-dur="3.54">
+    <header class="faixa-topo">
+      <p class="olho">120 cm · Acabamento Premium</p>
+      <h2 class="titulo"><span class="mask"><span class="l1">Presença <em>em cada fio</em></span></span></h2>
+    </header>
+    <div class="palco-foto">
+      <div class="s5-ang a1"><img src="assets/uso/v2-full-02-frente.png" alt="Brajá Premium Exu frente inteira"></div>
+      <div class="s5-ang a2"><img src="assets/uso/v2-full-04-dir.png" alt="Brajá Premium Exu ângulo direito inteiro"></div>
+    </div>
+    <div class="faixa-base"></div>
+  </section>
+
+  <!-- ============ S6 · Fechamento TikTok Shop (26.82 -> 34.00) ============ -->
+  <section class="cena s6" data-start="26.82" data-dur="7.18">
+    <div class="s6-fundo"></div>
+    <div class="aneis"></div>
+    <figure class="marca-final"><img src="assets/marca/logo.png" alt="Logo Contas de Ijexá"></figure>
+    <div class="assunto">
+      <p class="kicker">Contas de Ijexá · Linha Premium</p>
+      <h2><span class="mask"><span class="l1">Brajá Premium</span></span><span class="mask"><span class="l2"><em>Exu</em></span></span></h2>
+      <p class="spec">7 Fios Trançados · 120 cm · Artesanal</p>
+    </div>
+    <div class="pilula"><span>Disponível no TikTok Shop</span><span class="seta">↗</span></div>
+    <p class="saudacao">Laroyê Exu!</p>
+    <div class="orne"></div>
+    <p class="nota"><strong>Entregue sem cruzamento ou consagração.</strong>Respeitando os fundamentos de cada casa.</p>
+  </section>
+
+  <canvas id="cristais3d" width="1080" height="1920"></canvas>
+  <div class="legendas"><div class="bloco" id="bloco"></div></div>
+  <div class="grao"></div>
+  <div class="lamina"></div>
+  <div class="fim"></div>
+</main>
+
+<script src="assets/marca/gsap.min.js"></script>
+<script src="assets/marca/three.min.js"></script>
+<script src="assets/marca/cortes-browser.js"></script>
+<script src="crystals3d.js"></script>
+<script src="legendas.js"></script>
+<script src="anim.js"></script>
+</body>
+</html>

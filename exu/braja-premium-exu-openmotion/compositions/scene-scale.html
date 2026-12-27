@@ -1,0 +1,46 @@
+<template>
+<style>
+  #root { position:relative; width:1080px; height:1920px; overflow:hidden; background:radial-gradient(circle at 50% 42%, #fffcf5 0%, #faf2e2 65%, #f1e3c8 100%); font-family:'Plus Jakarta Sans',sans-serif; color:#1e1711; }
+  .s5-head { position:absolute; top:66px; left:52px; right:52px; text-align:center; z-index:6; }
+  .s5-title { font-family:'Cinzel',serif; font-size:76px; font-weight:700; line-height:1.05; color:#1e1711; margin:0; }
+  .s5-title span { color:#a61c1c; }
+  .s5-ruler { position:absolute; left:34px; top:235px; width:60px; height:1220px; display:flex; flex-direction:column; align-items:center; justify-content:space-between; z-index:6; }
+  .ruler-cap { width:44px; height:6px; background:#a61c1c; border-radius:3px; }
+  .ruler-line { width:6px; flex:1; background:linear-gradient(180deg,#a61c1c,#764e04,#a61c1c); transform-origin:top center; }
+  .ruler-label { position:absolute; top:50%; left:-26px; transform:translateY(-50%) rotate(-90deg); background:#faf2e2; padding:8px 20px; border:3px solid #a61c1c; border-radius:999px; font-size:36px; font-weight:800; color:#a61c1c; white-space:nowrap; }
+  .s5-stage { position:absolute; left:112px; right:36px; top:225px; height:1245px; border-radius:34px; background:#ffffff; overflow:hidden; box-shadow:0 24px 60px rgba(30,23,17,0.16), 0 0 0 3px rgba(118,78,4,0.24); margin:0; }
+  .s5-img { position:absolute; left:0; right:0; top:14px; width:100%; height:1060px; object-fit:contain; display:block; }
+  .s5-f2 { opacity:0; }
+  .s5-trust { position:absolute; opacity:0; left:28px; right:28px; bottom:20px; padding:22px 28px; border-radius:22px; background:rgba(16,11,9,0.94); border:3px solid #c99738; color:#fff8eb; font-size:35px; font-weight:700; line-height:1.22; text-align:center; z-index:7; }
+  .s5-trust strong { color:#f2cf7e; }
+</style>
+<div id="root" data-hf-id="s5-root" data-composition-id="scene-scale" data-width="1080" data-height="1920" data-duration="7.30">
+  <header class="s5-head" data-hf-id="s5-head">
+    <h2 class="s5-title" data-hf-id="s5-title"><span>120 cm</span> de presença real</h2>
+  </header>
+  <div class="s5-ruler" data-hf-id="s5-ruler">
+    <span class="ruler-cap" data-hf-id="rcap-top"></span>
+    <span class="ruler-line" data-hf-id="rline"></span>
+    <span class="ruler-cap" data-hf-id="rcap-bot"></span>
+    <span class="ruler-label" data-hf-id="rlabel">120 CM</span>
+  </div>
+  <figure class="s5-stage" data-hf-id="s5-stage">
+    <img class="s5-img s5-f1" src="assets/fotos/v2-full-02-frente.png" alt="Brajá Premium Exu frente inteira" data-hf-id="s5-img1">
+    <img class="s5-img s5-f2" src="assets/fotos/v2-full-04-dir.png" alt="Brajá Premium Exu ângulo lateral inteiro" data-hf-id="s5-img2">
+    <div class="s5-trust" data-hf-id="s5-trust"><strong>Entregue sem consagração</strong> · Respeitando o fundamento da sua casa religiosa.</div>
+  </figure>
+</div>
+<script>
+(function(){
+  const tl = gsap.timeline({ paused: true });
+  tl.fromTo("#scene-scale .s5-title", { y: 26, opacity: 0 }, { y: 0, opacity: 1, duration: 0.42, ease: "power3.out" }, 0.06);
+  tl.fromTo("#scene-scale .ruler-line", { scaleY: 0 }, { scaleY: 1, duration: 0.72, ease: "power3.out" }, 0.12);
+  tl.fromTo("#scene-scale .ruler-label", { scale: 0.8, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.35, ease: "back.out(1.6)" }, 0.38);
+  tl.fromTo("#scene-scale .s5-f1", { scale: 1.05 }, { scale: 1.0, duration: 3.1, ease: "sine.out" }, 0);
+  tl.fromTo("#scene-scale .s5-f2", { opacity: 0, scale: 1.05 }, { opacity: 1, scale: 1.0, duration: 0.55, ease: "power2.inOut" }, 3.05);
+  tl.fromTo("#scene-scale .s5-trust", { y: 34, opacity: 0 }, { y: 0, opacity: 1, duration: 0.42, ease: "power3.out" }, 2.95);
+  window.__timelines = window.__timelines || {};
+  window.__timelines["scene-scale"] = tl;
+})();
+</script>
+</template>

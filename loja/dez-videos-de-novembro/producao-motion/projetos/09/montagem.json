@@ -1,0 +1,176 @@
+{
+  "id": "09",
+  "titulo": "Oxum em amarelo e dourado, rosa e dourado",
+  "duracao": 21.0,
+  "fim_inicio": 16.8,
+  "cta": {
+    "tela": "Personalize sua peça",
+    "locucao": "Personalize sua peça pelo site.",
+    "link": "https://personalizar.contasdeijexa.com.br/v/guia-luxo",
+    "rodape": "personalizar.contasdeijexa.com.br"
+  },
+  "planos": [
+    {
+      "fonte": "assets/guia-luxo-oxum/05.webp",
+      "original": [
+        965,
+        1287
+      ],
+      "recorte_px": [
+        174,
+        274,
+        917,
+        859
+      ],
+      "fundo": "#fdfdfc",
+      "proporcao_tela": [
+        1080,
+        850
+      ],
+      "inicio": 0.0,
+      "fim": 2.52,
+      "produto": "Guia Luxo Oxum",
+      "slug": "guia-luxo-oxum",
+      "url": "https://contasdeijexa.com.br/product/guia-luxo-oxum/",
+      "origem_imagem": "https://cdn.zyrosite.com/cdn-ecommerce/store_01M658G6K1N35NEMR7VWGT2291/assets/142b6eb9-06af-4b1e-b6c7-d164ddf7fb1b.webp",
+      "tipo": "detail",
+      "arquivo": "foto-01.jpg"
+    },
+    {
+      "fonte": "assets/guia-luxo-oxum/05.webp",
+      "original": [
+        965,
+        1287
+      ],
+      "recorte_px": [
+        5,
+        490,
+        951,
+        1235
+      ],
+      "fundo": "#211a16",
+      "proporcao_tela": [
+        1080,
+        850
+      ],
+      "inicio": 2.52,
+      "fim": 5.21,
+      "produto": "Guia Luxo Oxum",
+      "slug": "guia-luxo-oxum",
+      "url": "https://contasdeijexa.com.br/product/guia-luxo-oxum/",
+      "origem_imagem": "https://cdn.zyrosite.com/cdn-ecommerce/store_01M658G6K1N35NEMR7VWGT2291/assets/142b6eb9-06af-4b1e-b6c7-d164ddf7fb1b.webp",
+      "tipo": "detail",
+      "arquivo": "foto-02.jpg"
+    },
+    {
+      "fonte": "assets/guia-luxo-oxum/01.webp",
+      "original": [
+        1030,
+        1287
+      ],
+      "recorte_px": [
+        0,
+        0,
+        1030,
+        1287
+      ],
+      "fundo": "#fdfdfc",
+      "proporcao_tela": [
+        1080,
+        850
+      ],
+      "inicio": 5.21,
+      "fim": 8.4,
+      "produto": "Guia Luxo Oxum",
+      "slug": "guia-luxo-oxum",
+      "url": "https://contasdeijexa.com.br/product/guia-luxo-oxum/",
+      "origem_imagem": "https://cdn.zyrosite.com/cdn-ecommerce/store_01M658G6K1N35NEMR7VWGT2291/assets/6f1af01c-7f30-4021-a15e-b68ce54a23b0.webp",
+      "tipo": "whole",
+      "arquivo": "foto-03.jpg"
+    },
+    {
+      "fonte": "assets/guia-luxo-oxum-dourada-e-rosa/01.webp",
+      "original": [
+        1030,
+        1287
+      ],
+      "recorte_px": [
+        0,
+        0,
+        1030,
+        1287
+      ],
+      "fundo": "#fdfdfc",
+      "proporcao_tela": [
+        1080,
+        850
+      ],
+      "inicio": 8.4,
+      "fim": 12.6,
+      "produto": "Guia Luxo Oxum — Dourada e Rosa",
+      "slug": "guia-luxo-oxum-dourada-e-rosa",
+      "url": "https://contasdeijexa.com.br/product/guia-luxo-oxum-dourada-e-rosa/",
+      "origem_imagem": "https://cdn.zyrosite.com/cdn-ecommerce/store_01M658G6K1N35NEMR7VWGT2291/assets/3e0587bd-344e-4da3-9b3f-fcdb53f6dccb.webp",
+      "tipo": "whole",
+      "arquivo": "foto-04.jpg"
+    },
+    {
+      "fonte": "assets/guia-luxo-oxum-dourada-e-rosa/05.webp",
+      "original": [
+        1030,
+        1287
+      ],
+      "recorte_px": [
+        47,
+        461,
+        1025,
+        1231
+      ],
+      "fundo": "#211a16",
+      "proporcao_tela": [
+        1080,
+        850
+      ],
+      "inicio": 12.6,
+      "fim": 16.8,
+      "produto": "Guia Luxo Oxum — Dourada e Rosa",
+      "slug": "guia-luxo-oxum-dourada-e-rosa",
+      "url": "https://contasdeijexa.com.br/product/guia-luxo-oxum-dourada-e-rosa/",
+      "origem_imagem": "https://cdn.zyrosite.com/cdn-ecommerce/store_01M658G6K1N35NEMR7VWGT2291/assets/94d5b786-f6c6-4248-bc0a-ed4636a4b547.webp",
+      "tipo": "detail",
+      "arquivo": "foto-05.jpg"
+    }
+  ],
+  "legendas": [
+    [
+      0.28,
+      2.769,
+      [
+        "A Guia Luxo Oxum em amarelo e",
+        "dourado"
+      ]
+    ],
+    [
+      2.769,
+      5.015,
+      [
+        "traz uma rosa e contas facetadas."
+      ]
+    ],
+    [
+      8.68,
+      12.477,
+      [
+        "Na versão dourada e rosa, olhe de",
+        "perto a abelha e o coração."
+      ]
+    ],
+    [
+      17.14,
+      19.593,
+      [
+        "Personalize sua peça pelo site."
+      ]
+    ]
+  ]
+}

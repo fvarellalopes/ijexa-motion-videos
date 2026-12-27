@@ -1,0 +1,184 @@
+{
+  "id": "06",
+  "titulo": "Duas guias de Exu",
+  "duracao": 21.0,
+  "fim_inicio": 16.8,
+  "cta": {
+    "tela": "Fale no WhatsApp",
+    "locucao": "Fale com a Contas de Ijexá pelo WhatsApp.",
+    "link": "https://wa.me/5546920002084",
+    "rodape": "(46) 92000-2084"
+  },
+  "planos": [
+    {
+      "fonte": "assets/guia-premium-exu-em-porcelana/03.webp",
+      "original": [
+        1030,
+        1287
+      ],
+      "recorte_px": [
+        21,
+        224,
+        989,
+        986
+      ],
+      "fundo": "#fdfdfc",
+      "proporcao_tela": [
+        1080,
+        850
+      ],
+      "inicio": 0.0,
+      "fim": 2.94,
+      "produto": "Guia Premium Exu (Em Porcelana)",
+      "slug": "guia-premium-exu-em-porcelana",
+      "url": "https://contasdeijexa.com.br/product/guia-premium-exu-em-porcelana/",
+      "origem_imagem": "https://cdn.zyrosite.com/cdn-ecommerce/store_01M658G6K1N35NEMR7VWGT2291/assets/a2d68b74-31ee-4917-a549-4f290512387d.webp",
+      "tipo": "detail",
+      "arquivo": "foto-01.jpg"
+    },
+    {
+      "fonte": "assets/guia-premium-exu-em-porcelana/02.webp",
+      "original": [
+        1030,
+        1287
+      ],
+      "recorte_px": [
+        56,
+        593,
+        870,
+        1234
+      ],
+      "fundo": "#211a16",
+      "proporcao_tela": [
+        1080,
+        850
+      ],
+      "inicio": 2.94,
+      "fim": 5.54,
+      "produto": "Guia Premium Exu (Em Porcelana)",
+      "slug": "guia-premium-exu-em-porcelana",
+      "url": "https://contasdeijexa.com.br/product/guia-premium-exu-em-porcelana/",
+      "origem_imagem": "https://cdn.zyrosite.com/cdn-ecommerce/store_01M658G6K1N35NEMR7VWGT2291/assets/f5877733-4f7d-4bf5-8609-e7fdef29629d.webp",
+      "tipo": "detail",
+      "arquivo": "foto-02.jpg"
+    },
+    {
+      "fonte": "assets/guia-premium-exu-em-porcelana/01.webp",
+      "original": [
+        1030,
+        1287
+      ],
+      "recorte_px": [
+        0,
+        0,
+        1030,
+        1287
+      ],
+      "fundo": "#fdfdfc",
+      "proporcao_tela": [
+        1080,
+        850
+      ],
+      "inicio": 5.54,
+      "fim": 8.4,
+      "produto": "Guia Premium Exu (Em Porcelana)",
+      "slug": "guia-premium-exu-em-porcelana",
+      "url": "https://contasdeijexa.com.br/product/guia-premium-exu-em-porcelana/",
+      "origem_imagem": "https://cdn.zyrosite.com/cdn-ecommerce/store_01M658G6K1N35NEMR7VWGT2291/assets/d2998344-d451-4509-8764-0597cf13d8f9.webp",
+      "tipo": "whole",
+      "arquivo": "foto-03.jpg"
+    },
+    {
+      "fonte": "assets/guia-luxo-exu/01.webp",
+      "original": [
+        1030,
+        1287
+      ],
+      "recorte_px": [
+        0,
+        0,
+        1030,
+        1287
+      ],
+      "fundo": "#fdfdfc",
+      "proporcao_tela": [
+        1080,
+        850
+      ],
+      "inicio": 8.4,
+      "fim": 12.6,
+      "produto": "Guia Luxo Exu",
+      "slug": "guia-luxo-exu",
+      "url": "https://contasdeijexa.com.br/product/guia-luxo-exu/",
+      "origem_imagem": "https://cdn.zyrosite.com/cdn-ecommerce/store_01M658G6K1N35NEMR7VWGT2291/assets/c62ca5b2-6a6d-412d-bdae-08e2df2a26a7.webp",
+      "tipo": "whole",
+      "arquivo": "foto-04.jpg"
+    },
+    {
+      "fonte": "assets/guia-luxo-exu/03.webp",
+      "original": [
+        1030,
+        1287
+      ],
+      "recorte_px": [
+        0,
+        371,
+        999,
+        1157
+      ],
+      "fundo": "#fdfdfc",
+      "proporcao_tela": [
+        1080,
+        850
+      ],
+      "inicio": 12.6,
+      "fim": 16.8,
+      "produto": "Guia Luxo Exu",
+      "slug": "guia-luxo-exu",
+      "url": "https://contasdeijexa.com.br/product/guia-luxo-exu/",
+      "origem_imagem": "https://cdn.zyrosite.com/cdn-ecommerce/store_01M658G6K1N35NEMR7VWGT2291/assets/e32ee44a-d578-4e1a-9fb3-6d8adf067c41.webp",
+      "tipo": "detail",
+      "arquivo": "foto-05.jpg"
+    }
+  ],
+  "legendas": [
+    [
+      0.28,
+      2.831,
+      [
+        "Na Guia Premium de Exu, veja a",
+        "porcelana"
+      ]
+    ],
+    [
+      2.831,
+      4.951,
+      [
+        "preta e os pingentes prateados."
+      ]
+    ],
+    [
+      8.68,
+      10.075,
+      [
+        "Na Guia Luxo de Exu,"
+      ]
+    ],
+    [
+      10.075,
+      13.33,
+      [
+        "o vermelho e o preto acompanham",
+        "os pingentes dourados."
+      ]
+    ],
+    [
+      17.14,
+      19.913,
+      [
+        "Fale com a Contas de Ijexá pelo",
+        "WhatsApp."
+      ]
+    ]
+  ]
+}

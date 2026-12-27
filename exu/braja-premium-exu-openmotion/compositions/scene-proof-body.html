@@ -1,0 +1,49 @@
+<template>
+<style>
+  #root { position:relative; width:1080px; height:1920px; overflow:hidden; background:#120c0a; font-family:'Plus Jakarta Sans',sans-serif; color:#fffaf0; }
+  .s3-b { opacity:0; }
+  .s3-layer { position:absolute; left:0; right:0; top:0; height:1520px; overflow:hidden; }
+  .s3-layer img { width:100%; height:100%; object-fit:cover; object-position:center; display:block; }
+  .s3-vig { position:absolute; inset:0; background:linear-gradient(180deg, rgba(16,11,9,0.82) 0%, rgba(16,11,9,0.06) 24%, rgba(16,11,9,0.08) 62%, rgba(16,11,9,0.92) 82%, #100b09 100%); pointer-events:none; z-index:3; }
+  .s3-top { position:absolute; top:72px; left:56px; right:56px; z-index:5; display:flex; flex-direction:column; gap:10px; }
+  .s3-kicker { font-size:34px; font-weight:800; letter-spacing:0.08em; text-transform:uppercase; color:#f2cf7e; }
+  .s3-h2 { font-family:'Cinzel',serif; font-size:74px; font-weight:700; line-height:1.04; color:#fffaf0; text-shadow:0 8px 26px rgba(0,0,0,0.75); margin:0; }
+  .s3-dock { position:absolute; left:52px; right:52px; top:1320px; z-index:6; height:130px; }
+  .proof-pill { position:absolute; inset:0; display:flex; align-items:center; justify-content:center; gap:20px; padding:20px 32px; background:rgba(16,11,9,0.92); border:3px solid #c99738; border-radius:26px; box-shadow:0 16px 40px rgba(0,0,0,0.55); font-size:42px; font-weight:800; color:#fff9ee; text-align:center; opacity:0; }
+  .proof-dot { width:22px; height:22px; border-radius:50%; background:#f2cf7e; box-shadow:0 0 16px #f2cf7e; flex-shrink:0; }
+</style>
+<div id="root" data-hf-id="s3-root" data-composition-id="scene-proof-body" data-width="1080" data-height="1920" data-duration="8.17">
+  <div class="s3-layer s3-a" data-hf-id="s3-a"><img src="assets/fotos/v2-macro-7fios.png" alt="Sete fios de vidro trançados" data-hf-id="s3-img-a"></div>
+  <div class="s3-layer s3-b" data-hf-id="s3-b"><img src="assets/fotos/v2-macro-chicote.png" alt="Chicote de cristais, howlita e Murano" data-hf-id="s3-img-b"></div>
+  <div class="s3-vig" data-hf-id="s3-vig"></div>
+  <header class="s3-top" data-hf-id="s3-top">
+    <span class="s3-kicker" data-hf-id="s3-kicker">Materiais reais · Sem plástico</span>
+    <h2 class="s3-h2" data-hf-id="s3-h2">Peso, brilho e detalhe</h2>
+  </header>
+  <div class="s3-dock" data-hf-id="s3-dock">
+    <div class="proof-pill m1" data-hf-id="pill-7fios"><i class="proof-dot" data-hf-id="dot-1"></i><span data-hf-id="txt-7fios">7 Fios de Vidro Trançados</span></div>
+    <div class="proof-pill m2" data-hf-id="pill-chicote"><i class="proof-dot" data-hf-id="dot-2"></i><span data-hf-id="txt-chicote">Chicote de Cristais Facetados</span></div>
+    <div class="proof-pill m3" data-hf-id="pill-howlita"><i class="proof-dot" data-hf-id="dot-3"></i><span data-hf-id="txt-howlita">Caveiras de Howlita Natural</span></div>
+    <div class="proof-pill m4" data-hf-id="pill-murano"><i class="proof-dot" data-hf-id="dot-4"></i><span data-hf-id="txt-murano">Firmas de Murano</span></div>
+  </div>
+</div>
+<script>
+(function(){
+  const tl = gsap.timeline({ paused: true });
+  tl.fromTo("#scene-proof-body .s3-a img", { scale: 1.12, y: 12 }, { scale: 1.02, y: -8, duration: 2.7, ease: "sine.out" }, 0);
+  tl.fromTo("#scene-proof-body .s3-top", { y: 26, opacity: 0 }, { y: 0, opacity: 1, duration: 0.42, ease: "power3.out" }, 0.04);
+  tl.fromTo("#scene-proof-body .proof-pill.m1", { y: 24, opacity: 0 }, { y: 0, opacity: 1, duration: 0.30, ease: "power3.out" }, 0.14);
+  tl.to("#scene-proof-body .proof-pill.m1", { y: -14, opacity: 0, duration: 0.20, ease: "power2.in" }, 2.38);
+
+  tl.fromTo("#scene-proof-body .s3-b", { opacity: 0 }, { opacity: 1, duration: 0.32, ease: "power2.inOut" }, 2.48);
+  tl.fromTo("#scene-proof-body .s3-b img", { scale: 1.12, y: 18 }, { scale: 1.02, y: -16, duration: 5.6, ease: "sine.out" }, 2.48);
+  tl.fromTo("#scene-proof-body .proof-pill.m2", { y: 24, opacity: 0 }, { y: 0, opacity: 1, duration: 0.28, ease: "power3.out" }, 2.62);
+  tl.to("#scene-proof-body .proof-pill.m2", { y: -14, opacity: 0, duration: 0.18, ease: "power2.in" }, 4.56);
+  tl.fromTo("#scene-proof-body .proof-pill.m3", { y: 24, opacity: 0 }, { y: 0, opacity: 1, duration: 0.28, ease: "power3.out" }, 4.76);
+  tl.to("#scene-proof-body .proof-pill.m3", { y: -14, opacity: 0, duration: 0.18, ease: "power2.in" }, 6.54);
+  tl.fromTo("#scene-proof-body .proof-pill.m4", { y: 24, opacity: 0 }, { y: 0, opacity: 1, duration: 0.28, ease: "power3.out" }, 6.70);
+  window.__timelines = window.__timelines || {};
+  window.__timelines["scene-proof-body"] = tl;
+})();
+</script>
+</template>

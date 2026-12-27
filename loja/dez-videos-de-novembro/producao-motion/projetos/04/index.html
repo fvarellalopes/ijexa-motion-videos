@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Acabamentos em foco</title>
+<link rel="stylesheet" href="estilo.css">
+<script src="assets/gsap.min.js"></script>
+</head>
+<body>
+<main id="ijexa" data-composition-id="ijexa" data-start="0" data-duration="21.0" data-width="1080" data-height="1920" data-fps="30">
+<section class="clip shot" id="foto-01" data-start="0.000" data-duration="4.370" data-track-index="0">
+  <header class="title"><p class="line">Brajá Premium</p><h1 class="name">Omolu/Obaluaê</h1></header>
+  <div class="picture whole" style="--backdrop:#211a16">
+    <img src="assets/foto-01.jpg" alt="Brajá Premium de Omolu/Obaluaê">
+  </div>
+  <div class="lower"></div>
+</section>
+<section class="clip shot" id="foto-02" data-start="4.370" data-duration="4.030" data-track-index="0">
+  <header class="title"><p class="line">Brajá Premium</p><h1 class="name">Omolu/Obaluaê</h1></header>
+  <div class="picture detail" style="--backdrop:#211a16">
+    <img src="assets/foto-02.jpg" alt="Brajá Premium de Omolu/Obaluaê">
+  </div>
+  <div class="lower"></div>
+</section>
+<section class="clip shot" id="foto-03" data-start="8.400" data-duration="4.200" data-track-index="0">
+  <header class="title"><p class="line">Guia Premium</p><h1 class="name">Vovó Catarina</h1></header>
+  <div class="picture detail" style="--backdrop:#211a16">
+    <img src="assets/foto-03.jpg" alt="Guia Premium Vovó Catarina">
+  </div>
+  <div class="lower"></div>
+</section>
+<section class="clip shot" id="foto-04" data-start="12.600" data-duration="4.200" data-track-index="0">
+  <header class="title"><p class="line">Guia Premium</p><h1 class="name">Vovó Catarina</h1></header>
+  <div class="picture whole" style="--backdrop:#fdfdfc">
+    <img src="assets/foto-04.jpg" alt="Guia Premium Vovó Catarina">
+  </div>
+  <div class="lower"></div>
+</section>
+<section class="clip end" id="encerramento" data-start="16.800" data-duration="4.200" data-track-index="0">
+  <img class="seal" src="assets/logo.png" alt="Contas de Ijexá">
+  <div class="end-copy">
+    <h2 class="action">Fale no WhatsApp</h2>
+    <p class="destination">(46) 92000-2084</p>
+  </div>
+  <div class="lower"></div>
+</section>
+<p class="clip caption" id="legenda-01" data-start="0.280" data-duration="2.237" data-track-index="2">No Brajá Premium de Omolu e<br>Obaluaê,</p>
+<p class="clip caption" id="legenda-02" data-start="2.517" data-duration="2.157" data-track-index="2">veja os búzios e a palha da costa.</p>
+<p class="clip caption" id="legenda-03" data-start="8.680" data-duration="1.977" data-track-index="2">Na Guia Premium Vovó Catarina,</p>
+<p class="clip caption" id="legenda-04" data-start="10.657" data-duration="3.313" data-track-index="2">rosas brancas contornam a<br>composição com cruz central.</p>
+<p class="clip caption" id="legenda-05" data-start="17.140" data-duration="2.773" data-track-index="2">Fale com a Contas de Ijexá pelo<br>WhatsApp.</p>
+<audio class="clip" id="locucao" data-start="0.000" data-duration="21.000" data-track-index="1" src="assets/locucao.wav" data-volume="1"></audio>
+</main>
+<script>
+window.__timelines = window.__timelines || {};
+const tl = gsap.timeline({paused:true});
+tl.fromTo("#foto-01 img", {scale:0.997}, {scale:1.012, duration:4.37, ease:"sine.out"}, 0.0);
+tl.fromTo("#foto-02 img", {scale:1.018}, {scale:1.064, duration:4.03, ease:"sine.out"}, 4.37);
+tl.fromTo("#foto-03 img", {scale:1.018}, {scale:1.064, duration:4.2, ease:"sine.out"}, 8.4);
+tl.fromTo("#foto-04 img", {scale:0.997}, {scale:1.012, duration:4.2, ease:"sine.out"}, 12.6);
+tl.to({}, {duration:4.2}, 16.8);
+window.__timelines.ijexa = tl;
+</script>
+</body>
+</html>

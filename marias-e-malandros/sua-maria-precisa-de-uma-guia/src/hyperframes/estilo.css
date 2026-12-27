@@ -1,0 +1,122 @@
+@font-face { font-family: Bodoni; src: url(assets/imported/ijexa/BodoniModa.ttf); font-weight: 400 900; }
+@font-face { font-family: Bodoni; src: url(assets/imported/ijexa/BodoniModa-Italic.ttf); font-style: italic; font-weight: 400 900; }
+@font-face { font-family: Manrope; src: url(assets/imported/ijexa/manrope.ttf); font-weight: 200 800; }
+
+* { box-sizing: border-box; }
+html, body { margin: 0; width: 1080px; height: 1920px; overflow: hidden; background: #170b06; }
+#reel, .cena { width: 1080px; height: 1920px; overflow: hidden; }
+#reel { position: relative; background: #170b06; }
+.cena {
+  position: absolute; inset: 0;
+  background:
+    radial-gradient(ellipse 62% 42% at 50% 38%, #4a2413 0%, #2a130b 46%, #170b06 82%);
+}
+.cena::after {
+  content: ""; position: absolute; inset: 0; pointer-events: none;
+  background:
+    radial-gradient(ellipse 90% 60% at 50% 118%, #12070380 0%, transparent 70%),
+    linear-gradient(180deg, #0d060390 0%, transparent 22%, transparent 74%, #0d0603c4 100%);
+}
+h1, h2, p, figure { margin: 0; }
+h1, h2 { font-family: Bodoni, Georgia, serif; font-weight: 600; letter-spacing: -.028em; color: #fbf1e0; }
+em { font-style: italic; font-weight: 500; color: #f6c983; }
+
+/* palco das pecas */
+.palco {
+  position: absolute; left: 0; right: 0;
+  display: flex; align-items: center; justify-content: center;
+}
+.palco img {
+  display: block;
+  filter: drop-shadow(0 34px 46px rgba(0, 0, 0, .62)) drop-shadow(0 0 70px rgba(246, 201, 131, .13));
+}
+.p1 { top: 348px; height: 830px; }
+.p2 { top: 292px; height: 900px; }
+.p2 .padilha-manequim {
+  width: 500px; height: 900px; object-fit: cover; object-position: left center;
+}
+.palco.com-fade::after {
+  content: ""; position: absolute; left: -2px; right: -2px; bottom: -2px; height: 210px;
+  background: linear-gradient(180deg, #170b0600 0%, #170b06e0 62%, #170b06 100%);
+}
+
+/* textos */
+.gancho {
+  position: absolute; left: 74px; right: 74px; top: 1088px;
+  font-size: 86px; line-height: 1.0; text-align: center;
+}
+#entidade .gancho { font-size: 78px; }
+.gancho em { font-size: 1.06em; }
+
+/* stop motion */
+.palco3 { top: 520px; height: 720px; }
+#fio, #pendentes { position: absolute; inset: 0; }
+.fio-svg { position: absolute; inset: 0; width: 1080px; height: 1920px; }
+.fio-linha {
+  fill: none; stroke: #c99a4e; stroke-width: 3.2; stroke-linecap: round;
+  opacity: .5; filter: drop-shadow(0 0 6px rgba(246, 201, 131, .35));
+}
+#fio .conta {
+  position: absolute;
+  display: block;
+  filter: drop-shadow(0 10px 16px rgba(0, 0, 0, .55));
+}
+#pendentes img {
+  position: absolute; left: 540px; top: 1000px;
+  transform: translateX(-50%);
+  transform-origin: 50% 0%;
+  display: block;
+  filter: drop-shadow(0 24px 30px rgba(0, 0, 0, .6));
+}
+.passo {
+  position: absolute; left: 92px; right: 92px; top: 1248px; text-align: center;
+  font-family: Bodoni, Georgia, serif; font-weight: 500; font-size: 60px;
+  line-height: 1.05; color: #fbf1e0;
+}
+.passo span { position: absolute; left: 0; right: 0; top: 0; opacity: 0; }
+.palco3 img { position: absolute; left: 50%; top: 50%; }
+.serie {
+  position: absolute; left: 0; right: 0; top: 300px; text-align: center;
+  font: 800 30px/1 Manrope, sans-serif; letter-spacing: .26em;
+  text-transform: uppercase; color: #d9a862;
+}
+.serie span { position: absolute; left: 0; right: 0; top: 0; opacity: 0; }
+.rodape {
+  position: absolute; left: 92px; right: 92px; top: 1352px; text-align: center;
+  font-family: Bodoni, Georgia, serif; font-weight: 500; font-size: 62px;
+  line-height: 1.06; color: #fbf1e0;
+}
+.rodape em { font-size: 1.04em; }
+
+/* peca inteira */
+.palco4 { top: 350px; height: 980px; }
+.palco4 img { height: 980px; width: auto; }
+.palco4 .padilha-manequim {
+  width: 500px; height: 980px; object-fit: cover; object-position: left center;
+}
+.maria-card { position: absolute; inset: 0; }
+.maria-card img, .maria-card .modelo { opacity: 0; }
+.maria-card .modelo { letter-spacing: .18em; }
+.modelo {
+  position: absolute; left: 0; right: 0; top: 174px; text-align: center;
+  font: 800 32px/1 Manrope, sans-serif; letter-spacing: .3em;
+  text-transform: uppercase; color: #d9a862;
+}
+.legenda {
+  position: absolute; left: 92px; right: 92px; top: 201px; text-align: center;
+  font-family: Bodoni, Georgia, serif; font-weight: 600; font-size: 78px; line-height: 1;
+  color: #fbf1e0;
+}
+
+/* final */
+.marca { position: absolute; left: 92px; right: 92px; top: 452px; text-align: center; }
+.logo {
+  display: block; width: 214px; height: 214px; object-fit: contain;
+  border-radius: 50%; margin: 0 auto 54px;
+}
+.marca h2 { font-size: 118px; line-height: .94; }
+.endereco {
+  width: max-content; max-width: 100%; margin: 66px auto 0;
+  padding: 20px 36px; border: 1px solid #e8b675; border-radius: 60px;
+  color: #fff5e4; font: 700 32px/1.2 Manrope, sans-serif;
+}

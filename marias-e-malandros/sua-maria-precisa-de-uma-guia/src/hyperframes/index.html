@@ -1,0 +1,253 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <title>Guia para sua Maria | Contas de Ijexá</title>
+  <link rel="stylesheet" href="estilo.css">
+  <script src="vendor/gsap.min.js"></script>
+</head>
+<body>
+  <main id="reel" data-composition-id="personalize-sua-guia" data-width="1080"
+    data-height="1920" data-fps="30" data-start="0" data-duration="23.6">
+
+    <section id="pergunta" class="clip cena" data-start="0" data-duration="2.8"
+      data-track-index="0" data-track-kind="graphics">
+      <div class="palco p1 com-fade" data-layout-allow-overflow>
+        <img src="assets/generated/recortes/elemento-maria-rosa-vermelha.png" alt="Rosa vermelha de uma guia de Maria" style="height: 760px">
+      </div>
+      <h1 class="gancho" data-layout-allow-safe-zone>Sua Maria precisa<br><em>de uma guia?</em></h1>
+    </section>
+
+    <section id="entidade" class="clip cena" data-start="2.8" data-duration="3"
+      data-track-index="0" data-track-kind="graphics">
+      <div class="palco p2 com-fade" data-layout-allow-overflow>
+        <img class="padilha-manequim" src="assets/imported/ijexa/maria-padilha-cabare-manequim.png" alt="Guia de Maria Padilha no manequim">
+      </div>
+      <h2 class="gancho" data-layout-allow-safe-zone>Comece pela<br><em>sua referência.</em></h2>
+    </section>
+
+    <section id="montagem" class="clip cena" data-start="5.8" data-duration="6"
+      data-track-index="0" data-track-kind="graphics">
+      <div id="fio" data-layout-allow-overflow></div>
+      <div id="pendentes">
+        <img id="p-tridente" src="assets/generated/recortes/elemento-maria-pingente-tridente.png" alt="Pingente tridente de uma guia de Maria" style="height: 268px">
+        <img id="p-rosa" src="assets/generated/recortes/elemento-maria-rosa-vermelha.png" alt="Rosa vermelha de uma guia de Maria" style="height: 214px">
+        <img id="p-tesoura" src="assets/generated/recortes/elemento-maria-pingente-tesoura.png" alt="Pingente de tesouras de uma guia de Maria" style="height: 268px">
+        <img id="p-cruz" src="assets/generated/recortes/elemento-maria-pingente-cruz.png" alt="Pingente de uma guia de Maria Mulambo" style="height: 280px">
+      </div>
+      <p class="passo" data-layout-allow-safe-zone><span id="cap-conta">miçanga por miçanga</span><span id="cap-cor">troque as cores</span><span id="cap-pingente">pingente por pingente</span><span id="cap-monte">monte a sua</span></p>
+    </section>
+
+    <section id="marias" class="clip cena" data-start="11.8" data-duration="7.8"
+      data-track-index="0" data-track-kind="graphics">
+      <div id="maria-padilha" class="maria-card" data-layout-allow-overflow>
+        <div class="palco palco4">
+          <img class="padilha-manequim" src="assets/imported/ijexa/maria-padilha-cabare-manequim.png" alt="Guia de Maria Padilha no manequim">
+        </div>
+        <p class="modelo" data-layout-allow-safe-zone>Maria Padilha</p>
+      </div>
+      <div id="maria-navalha" class="maria-card" data-layout-allow-overflow>
+        <div class="palco palco4">
+          <img src="assets/generated/recortes/navalha-inteira.png" alt="Guia de Maria Navalha">
+        </div>
+        <p class="modelo" data-layout-allow-safe-zone>Maria Navalha</p>
+      </div>
+      <div id="maria-mulambo" class="maria-card" data-layout-allow-overflow>
+        <div class="palco palco4">
+          <img src="assets/generated/recortes/mulambo-inteira.png" alt="Guia de Maria Mulambo">
+        </div>
+        <p class="modelo" data-layout-allow-safe-zone>Maria Mulambo</p>
+      </div>
+      <div id="maria-padilha-almas" class="maria-card" data-layout-allow-overflow>
+        <div class="palco palco4">
+          <img src="assets/generated/recortes/padilha-almas-inteira.png" alt="Guia de Maria Padilha das Almas">
+        </div>
+        <p class="modelo" data-layout-allow-safe-zone>Maria Padilha das Almas</p>
+      </div>
+    </section>
+
+    <section id="final" class="clip cena" data-start="19.6" data-duration="4"
+      data-track-index="0" data-track-kind="graphics">
+      <div class="marca">
+        <img class="logo" src="assets/imported/ijexa/logo-contas-de-ijexa.png" alt="Contas de Ijexá">
+        <h2 data-layout-allow-safe-zone>Personalize<br><em>a sua guia.</em></h2>
+        <p class="endereco" data-layout-allow-safe-zone>personalizar.contasdeijexa.com.br</p>
+      </div>
+    </section>
+
+    <audio id="trilha" class="clip" src="assets/generated/trilha-v4.m4a" data-start="0"
+      data-duration="23.6" data-track-index="1" data-track-kind="audio"></audio>
+  </main>
+  <script>
+    const R = "assets/generated/recortes/";
+    const timeline = gsap.timeline({ paused: true });
+
+    // ---------- ganchos ----------
+    timeline.fromTo("#pergunta img", { scale: 1.1 }, { scale: 1, duration: 0.5, ease: "power2.out" }, 0);
+    timeline.to("#pergunta img", { scale: 1.05, duration: 2.5, ease: "sine.inOut" }, 0.5);
+    timeline.fromTo("#entidade img", { scale: 1.12, opacity: 0 }, {
+      scale: 1, opacity: 1, duration: 0.4, ease: "power2.out",
+    }, 2.8);
+    timeline.to("#entidade img", { scale: 1.04, duration: 2.6, ease: "sine.inOut" }, 3.2);
+    timeline.fromTo("#entidade .gancho", { y: 22, opacity: 0 }, {
+      y: 0, opacity: 1, duration: 0.34, ease: "power2.out",
+    }, 2.86);
+
+    // ---------- montagem: miçanga por miçanga ----------
+    const CX = 540, CY = 660, RX = 288, RY = 402;
+    const TIPO_A = [
+      { f: "elemento-maria-conta-vermelha.png", h: 66 },
+      { f: "elemento-maria-conta-branca.png", h: 70 },
+      { f: "elemento-maria-conta-vermelha-almas.png", h: 64 },
+    ];
+    const TIPO_B = [
+      { f: "elemento-maria-conta-roxa.png", h: 60 },
+      { f: "elemento-maria-conta-vermelha.png", h: 66 },
+      { f: "elemento-maria-conta-branca-almas.png", h: 62 },
+    ];
+
+    // curva em U: as laterais descem quase retas e fecham no fundo
+    function ponto(t, lado) {
+      return { x: CX + lado * 300 * (1 - Math.pow(t, 2.6)), y: 60 + 980 * t };
+    }
+
+    const pontos = [];
+    for (const lado of [-1, 1]) {
+      const amostras = [];
+      for (let i = 0; i <= 400; i++) {
+        const t = (i / 400) * 0.945;
+        amostras.push(ponto(t, lado));
+      }
+      let acc = 0, alvo = 0;
+      const passo = 66;
+      for (let i = 1; i < amostras.length; i++) {
+        const a = amostras[i - 1], b = amostras[i];
+        acc += Math.hypot(b.x - a.x, b.y - a.y);
+        if (acc >= alvo) {
+          const ang = (Math.atan2(b.y - a.y, b.x - a.x) * 180) / Math.PI - 90;
+          pontos.push({ x: b.x, y: b.y, ang });
+          alvo += passo;
+        }
+      }
+    }
+
+    const fio = document.getElementById("fio");
+    const NS = "http://www.w3.org/2000/svg";
+    const svg = document.createElementNS(NS, "svg");
+    svg.setAttribute("viewBox", "0 0 1080 1920");
+    svg.setAttribute("class", "fio-svg");
+    for (const lado of [-1, 1]) {
+      let d = "";
+      for (let i = 0; i <= 200; i++) {
+        const p = ponto((i / 200) * 0.945, lado);
+        d += (i ? " L" : "M") + p.x.toFixed(1) + " " + p.y.toFixed(1);
+      }
+      const path = document.createElementNS(NS, "path");
+      path.setAttribute("d", d);
+      path.setAttribute("class", "fio-linha");
+      svg.appendChild(path);
+    }
+    fio.appendChild(svg);
+    function criarContas(tipo) {
+      return pontos.map((p, k) => {
+        const cfg = tipo[k % tipo.length];
+        const img = document.createElement("img");
+        img.src = R + cfg.f;
+        img.className = "conta";
+        img.style.height = cfg.h + "px";
+        img.style.left = p.x + "px";
+        img.style.top = p.y + "px";
+        img.style.transform = `translate(-50%, -50%) rotate(${p.ang.toFixed(2)}deg)`;
+        fio.appendChild(img);
+        return img;
+      });
+    }
+
+    const contasA = criarContas(TIPO_A);
+    const contasB = criarContas(TIPO_B);
+    gsap.set(contasA, { opacity: 0, scale: 0.2 });
+    gsap.set(contasB, { opacity: 0, scale: 0.2 });
+
+    const ordem = pontos.map((_, k) => k).sort((a, b) => pontos[a].y - pontos[b].y);
+
+    const linhas = svg.querySelectorAll(".fio-linha");
+    linhas.forEach((linha) => {
+      const comp = linha.getTotalLength();
+      gsap.set(linha, { strokeDasharray: comp, strokeDashoffset: comp });
+      timeline.to(linha, { strokeDashoffset: 0, duration: 0.72, ease: "power1.inOut" }, 5.8);
+    });
+
+    ordem.forEach((k, n) => {
+      timeline.to(contasA[k], {
+        opacity: 1, scale: 1, duration: 0.18, ease: "back.out(2.2)",
+      }, 5.9 + n * 0.045);
+    });
+
+    // Primeiro pingente entra depois da decomposição das miçangas
+    timeline.fromTo("#p-tridente", { y: -46, opacity: 0, scale: 0.9 }, {
+      y: 0, opacity: 1, scale: 1, duration: 0.34, ease: "power2.out",
+    }, 7.35);
+
+    // ---------- troca individual das miçangas entre guias de Marias ----------
+    ordem.forEach((k, n) => {
+      timeline.to(contasA[k], { opacity: 0, scale: 0.4, duration: 0.12, ease: "power1.in" }, 7.75 + n * 0.032);
+      timeline.to(contasB[k], { opacity: 1, scale: 1, duration: 0.16, ease: "back.out(2)" }, 7.87 + n * 0.032);
+    });
+
+    // ---------- troca individual de pingentes ----------
+    function trocarPingente(sai, entra, tempo) {
+      timeline.to(sai, { y: 54, opacity: 0, duration: 0.16, ease: "power1.in" }, tempo);
+      timeline.fromTo(entra, { y: -60, opacity: 0, scale: 0.94 }, {
+        y: 0, opacity: 1, scale: 1, duration: 0.24, ease: "power2.out",
+      }, tempo + 0.1);
+    }
+    trocarPingente("#p-tridente", "#p-rosa", 9.1);
+    trocarPingente("#p-rosa", "#p-tesoura", 10.0);
+    trocarPingente("#p-tesoura", "#p-cruz", 10.85);
+
+    // ---------- legendas do passo ----------
+    const passos = [
+      [5.9, "#cap-conta"],
+      [7.75, "#cap-cor"],
+      [9.1, "#cap-pingente"],
+      [10.85, "#cap-monte"],
+    ];
+    gsap.set(".passo span", { opacity: 0 });
+    passos.forEach(([tempo, id]) => {
+      timeline.set(".passo span", { opacity: 0 }, tempo);
+      timeline.fromTo(id, { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: 0.3, ease: "power2.out" }, tempo);
+    });
+
+    // ---------- troca entre as Marias ----------
+    const marias = [
+      ["#maria-padilha", 11.8],
+      ["#maria-navalha", 13.75],
+      ["#maria-mulambo", 15.7],
+      ["#maria-padilha-almas", 17.65],
+    ];
+    marias.forEach(([id, tempo], index) => {
+      timeline.fromTo(`${id} img`, { y: 42, opacity: 0, scale: 1.045 }, {
+        y: 0, opacity: 1, scale: 1, duration: 0.28, ease: "power2.out",
+      }, tempo);
+      timeline.fromTo(`${id} .modelo`, { y: 18, opacity: 0 }, {
+        y: 0, opacity: 1, duration: 0.24, ease: "power2.out",
+      }, tempo + 0.12);
+      timeline.to(`${id} img`, { scale: 1.025, duration: 1.35, ease: "sine.inOut" }, tempo + 0.28);
+      if (index < marias.length - 1) {
+        timeline.to(`${id} img, ${id} .modelo`, {
+          y: -20, opacity: 0, duration: 0.18, ease: "power2.in",
+        }, tempo + 1.72);
+      }
+    });
+
+    // ---------- encerramento ----------
+    timeline.fromTo("#final .marca", { y: 30, opacity: 0 }, {
+      y: 0, opacity: 1, duration: 0.55, ease: "power3.out",
+    }, 19.6);
+    timeline.to("#final .logo", { scale: 1.03, duration: 3.9, ease: "sine.inOut" }, 19.7);
+
+    window.__timelines = window.__timelines || {};
+    window.__timelines["personalize-sua-guia"] = timeline;
+  </script>
+</body>
+</html>

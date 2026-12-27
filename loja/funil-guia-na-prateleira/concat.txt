@@ -1,0 +1,5 @@
+file 'seg-01-hook.mp4'
+file 'seg-02-problema.mp4'
+file 'seg-03-conversa.mp4'
+file 'seg-04-confere.mp4'
+file 'seg-05-cta.mp4'

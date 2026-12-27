@@ -1,0 +1,15 @@
+@font-face { font-family: 'DejaVu Local'; src: url('assets/DejaVuSans.ttf'); }
+@font-face { font-family: 'DejaVu Local'; src: url('assets/DejaVuSans-Bold.ttf'); font-weight: 700; }
+* { box-sizing: border-box; }
+html, body { margin: 0; width: 1080px; height: 1920px; overflow: hidden; background: #100d12; }
+#root { position: relative; width: 1080px; height: 1920px; overflow: hidden; font-family: 'DejaVu Local', sans-serif; color: #fff; }
+.scene { position: absolute; inset: 0; padding: 124px 72px 160px; }
+.scene-red { background: radial-gradient(circle at 50% 38%, #49241d 0%, #190f12 42%, #0d0b10 100%); }
+.scene-purple { background: radial-gradient(circle at 50% 38%, #3d2145 0%, #160d1c 42%, #0d0b10 100%); }
+.frame { position: absolute; left: 90px; top: 250px; width: 900px; height: 820px; display: grid; place-items: center; border: 2px solid rgba(255,255,255,.35); background: rgba(0,0,0,.22); box-shadow: 0 36px 100px rgba(0,0,0,.45); transform-origin: 50% 50%; overflow: hidden; }
+.frame::after { content: ''; position: absolute; inset: 0; border: 18px solid rgba(255,255,255,.04); pointer-events: none; }
+.frame img { width: 760px; height: 760px; object-fit: contain; }
+.eyebrow { position: absolute; top: 204px; left: 78px; margin: 0; letter-spacing: .18em; font-size: 28px; font-weight: 700; color: #f2bd7b; }
+h1 { position: absolute; top: 1100px; left: 78px; margin: 0; font-size: 72px; line-height: .98; letter-spacing: -.04em; }
+h1 em { color: #f2bd7b; font-style: normal; }
+.caption { position: absolute; left: 80px; top: 1270px; margin: 0; font-size: 30px; letter-spacing: .03em; color: rgba(255,255,255,.72); }

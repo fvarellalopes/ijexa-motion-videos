@@ -1,0 +1,60 @@
+[
+  {
+    "text": "Este é o Brajá Imperial de Oxum.",
+    "file": "01.wav",
+    "duration": 2.112,
+    "cues": [
+      {
+        "at": 0,
+        "end": 2.112,
+        "lines": [
+          "Este é o Brajá Imperial de Oxum."
+        ]
+      }
+    ]
+  },
+  {
+    "text": "Cristais âmbar e pérolas douradas no chicote.",
+    "file": "02.wav",
+    "duration": 2.8373333333333335,
+    "cues": [
+      {
+        "at": 0,
+        "end": 2.8373333333333335,
+        "lines": [
+          "Cristais âmbar e pérolas douradas",
+          "no chicote."
+        ]
+      }
+    ]
+  },
+  {
+    "text": "Nove fios com detalhes em búzios naturais.",
+    "file": "03.wav",
+    "duration": 2.7306666666666666,
+    "cues": [
+      {
+        "at": 0,
+        "end": 2.7306666666666666,
+        "lines": [
+          "Nove fios com detalhes em búzios",
+          "naturais."
+        ]
+      }
+    ]
+  },
+  {
+    "text": "Personalize sua peça pelo site.",
+    "file": "04.wav",
+    "duration": 2.2826666666666666,
+    "cues": [
+      {
+        "at": 0,
+        "end": 2.2826666666666666,
+        "lines": [
+          "Personalize sua peça pelo site."
+        ]
+      }
+    ]
+  }
+]
