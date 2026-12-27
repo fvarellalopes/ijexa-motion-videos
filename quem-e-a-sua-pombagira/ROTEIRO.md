@@ -32,7 +32,7 @@ Ordem: Maria Padilha, Maria Mulambo, Pombagira da Praia, Rosa Caveira, Pombagira
 ## Revisão do Design Critic (27/12) e fotos novas
 - Bloqueios corrigidos: Figueira agora é a foto real da peça (sem roxo); a foto cortada da Mulambo saiu e entrou a foto nova, inteira.
 - Melhorias feitas: fotos novas em "Essas guias existem" (3, sem aumentar o vídeo; Figueira e Cigana já aparecem na lista); Cigana pela foto real; legenda da Farrapo; final com a foto real da Padilha, grande; rosa de perto de frente e menor.
-- Fotos originais: pasta do Motion Ijexá, `troca-3d-2612/fotos-diego-2712/` (Google Fotos da equipe, 27/12).
+- Fotos originais: pasta do Motion Ijexá, `troca-3d-2612/fotos-novas-2712/` (Google Fotos da equipe, 27/12).
 - Gravação: 3 partes por vez no desktop; com 8 juntas a placa de vídeo largava cenas e a guia sumia.
 
 ## Regras seguidas
