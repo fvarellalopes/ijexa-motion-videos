@@ -285,15 +285,18 @@
 "ents": [
 [
 0.433,
-"con-cruz-clara"
+"con-cruz-clara",
+9
 ],
 [
 0.62,
-"con-cruz-clara"
+"con-cruz-clara",
+9
 ],
 [
 0.807,
-"con-cruz-clara"
+"con-cruz-clara",
+9
 ]
 ],
 "firma": "fir-preta-branca-vidro",
@@ -321,19 +324,27 @@
 "ents": [
 [
 0.41,
-"con-lava"
+"con-lava",
+null,
+"cri-vermelho-laranja"
 ],
 [
 0.55,
-"con-lava"
+"con-lava",
+null,
+"cri-vermelho-laranja"
 ],
 [
 0.69,
-"con-lava"
+"con-lava",
+null,
+"cri-vermelho-laranja"
 ],
 [
 0.83,
-"con-lava"
+"con-lava",
+null,
+"cri-vermelho-laranja"
 ]
 ],
 "firma": "fir-vermelha-rajada-pr",

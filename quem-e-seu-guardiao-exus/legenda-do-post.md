@@ -29,7 +29,7 @@ Quem é seu guardião? Se ele não apareceu, escreve o nome que a gente mostra n
 ## Antes de postar
 
 - A voz é feita com IA e as guias de exemplo são em 3D. Liguem a marcação de conteúdo de IA.
-- Voz do locutor no modelo gratuito: não usar em anúncio pago até confirmar a licença.
+- voz do locutor no modelo gratuito: não usar em anúncio pago até confirmar a licença.
 - Das 22 guias, 3 são peças reais da loja (Tranca Ruas, Caveira, Sete Encruzilhadas). As outras 19 são exemplos montados com peças que existem em guias nossas; não são produtos à venda com esses nomes. O dente da Pantera Negra e o morcego são desenhos, não peças do catálogo.
 - Não existe cor oficial por Exu. Alguém de terreiro deveria olhar as 22 antes de publicar; qualquer uma pode ser trocada ou tirada.
 - Nenhum preço aparece no vídeo.

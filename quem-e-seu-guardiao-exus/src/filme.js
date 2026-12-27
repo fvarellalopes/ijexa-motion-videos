@@ -117,11 +117,12 @@ function trilho(t, ks) { if (t <= ks[0][0]) return ks[0][1]; for (let i = 0; i <
 
 // ---------- roteiro: conexão + personalização. Tempos fixos no pulso (120 bpm). tempos em linha.py ----------
 let E;
-const NOMES = [], NX = EXUS.length, DM = 2, NA = 12, TA = 5, TI1 = TA + NA * DM, TB = TI1 + 15, TZ = TB + (NX - NA) * DM, TF = TZ + 7, TG = TF + 5, DUR = TG + 5;
+const NOMES = [], NX = EXUS.length, DM = 2, NA = 12, TA = 5, TI1 = TA + NA * DM, TB = TI1 + 15, TZ = TB + (NX - NA) * DM, TF = TZ + 8, TX5 = 3.5, EXTRA = ['Exu do Mar', 'Gira Mundo', 'Veludo', 'Sete Catacumbas', 'Exu das Matas'].map(n => EXUS.findIndex(x => x.nome === n)), TG = TF + 5, DUR = TG + 5;
 // 0 a TA: a pergunta. TA a TI1: os 12 primeiros Exus, um a cada DM segundos. TI1 a TB: a personalização de perto. TB a TZ: os outros Exus. TZ a TF: a guia inteira e "Personalize a sua". TF a TG: fotos reais. TG ao fim: a pergunta e o botão.
 // a personalização, as fotos e o final usam os tempos da versão anterior: novo -> antigo
-const velho = t => t < TB ? 19 + (t - TI1) : t < TF ? 34 + (t - TZ) / (TF - TZ) * .999 : t < TG ? 35 + (t - TF) : 44.5 + (t - TG);
+const velho = t => t < TB ? 19 + (t - TI1) : t < TF ? 34 + Math.max(0, t - TZ - TX5) / (TF - TZ - TX5) * .999 : t < TG ? 35 + (t - TF) : 44.5 + (t - TG);
 const noExu = t => t < TI1 || (t >= TB && t < TZ);
+const extra = t => t >= TZ && t < TZ + TX5 ? Math.min(4, Math.floor((t - TZ) / (TX5 / 5))) : -1; // qual das 5 guias de "E muitos outros"
 const onde = t => { const b = t >= TB, k = b ? cl(NA + Math.floor((t - TB) / DM), NA, NX - 1) : cl(Math.floor((t - TA) / DM), 0, NA - 1), a = b ? TB + (k - NA) * DM : TA + k * DM; return { k, a, u: t - a, prim: k === 0 || k === NA, ult: k === NA - 1 }; };
 const COR = ['cri-amarelo', 'cri-branco', 'x-verde', O], RAP = .10;
 const ESCURO = [[19, 31]], esc = t => ESCURO.some(([a, z]) => t >= a && t < z) ? 1 : 0;
@@ -179,17 +180,18 @@ async function poeModelo(c, k) {
   c.g.updateMatrixWorld(true); const cx = new THREE.Box3(); for (const q of Object.values(c.pings)) if (q?.g) { cx.setFromObject(q.g); if (isFinite(cx.min.x)) { a = Math.min(a, cx.min.x); b = Math.max(b, cx.max.x); e = Math.min(e, cx.min.y); f = Math.max(f, cx.max.y); } }
   const es = Math.min(980 / (f - e), (W - 140) / (b - a)); c.alvo = { x: (a + b) / 2, y: (e + f) / 2 - (H / 2 + 105 - 1060) / es, w: W / es }; manda('/log', `modelo ${k} ${EXUS[k].nome} caixa x ${a.toFixed(0)}..${b.toFixed(0)} y ${e.toFixed(0)}..${f.toFixed(0)} largura ${c.alvo.w.toFixed(0)} pecas ${c.B.length}`); c.atual = k;
 }
-async function prepara(t) { if (!noExu(t) && !(t >= TB - .1 && t < TB)) return; if (!MC.length) MC.push(novaCena(), novaCena()); const { k, u, prim } = onde(t); await poeModelo(MC[k % 2], k); if (!prim && u < .34) await poeModelo(MC[(k - 1) % 2], k - 1); }
+async function prepara(t) { if (!MC.length) MC.push(novaCena(), novaCena()); const j = extra(t); if (j >= 0) { await poeModelo(MC[j % 2], EXTRA[j]); return; } if (!noExu(t) && !(t >= TB - .1 && t < TB)) return; if (!MC.length) MC.push(novaCena(), novaCena()); const { k, u, prim } = onde(t); await poeModelo(MC[k % 2], k); if (!prim && u < .34) await poeModelo(MC[(k - 1) % 2], k - 1); }
 function tira(k, u, mergulho = 0) { const c = MC[k % 2], a = c.alvo, w = a.w * Math.exp(-mergulho * 3.2) * (1.03 - .03 * su(u / DM)); for (let i = 0; i < 2; i++) c.passo(16, true); camera({ x: a.x, y: a.y, z: 0, w, yaw: lerp(-.12, .10, cl(u / (DM + .3))), pit: .04, dy: 105 * (1 - mergulho) }); c.r.render(c.s, cam); return w; }
 function modelos(t) {
   const { k, u, prim, ult } = onde(t), cf = (q, v) => EXUS[q].fundo ? [EXUS[q].fundo, v] : 0, mel = cf(k, 1), tr = !prim && u < .30 ? su(u / .30) : 1;
   if (tr < 1) { fundo(0, cf(k - 1, 1)); sombra(MC[(k - 1) % 2].canvas, tira(k - 1, DM + u), 0); const x = lerp(-420, W + 420, tr); x2.save(); x2.beginPath(); x2.moveTo(-10, -10); x2.lineTo(x + 260, -10); x2.lineTo(x - 260, H + 10); x2.lineTo(-10, H + 10); x2.closePath(); x2.clip(); fundo(0, mel); sombra(MC[k % 2].canvas, tira(k, u), 0); x2.restore();
     x2.save(); x2.strokeStyle = 'rgba(242,193,78,.85)'; x2.lineWidth = 7; x2.shadowColor = 'rgba(255,217,160,.9)'; x2.shadowBlur = 30; x2.beginPath(); x2.moveTo(x + 260, -10); x2.lineTo(x - 260, H + 10); x2.stroke(); x2.restore(); }
-  else { fundo(0, mel); sombra(MC[k % 2].canvas, tira(k, u, ult ? su((t - TI1 + .5) / .5) : t < TA ? .07 * (1 - su(t / 4.6)) : 0), 0); }
+  else { fundo(0, mel); sombra(MC[k % 2].canvas, tira(k, u, ult ? su((t - TI1 + .5) / .5) : t < TA ? .018 * (1 - su(t / 3.2)) : 0), 0); }
 }
 const CLAROES = [[19.0, '#a50f1c', .14, 1], [35.0, '#fffaf0', .133, 1, 1], [44.5, '#fffaf0', .133, .9, 1]]; // 19 s esconde a troca do mergulho; 35 e 44,5 s começam na batida
 const clarao = T => { for (const x of [TB, TZ]) { const u = (T - x) / .14; if (u >= 0 && u < 1) { x2.save(); x2.globalAlpha = (1 - u) ** 1.5; x2.fillStyle = '#fffaf0'; x2.fillRect(0, 0, W, H); x2.restore(); } } };
 function desenha(T) {
+  { const j = extra(T); if (j >= 0) { ESC_U.value = 0; s.environmentIntensity = 1; rimA.intensity = rimB.intensity = 0; const c = MC[j % 2], a = c.alvo, u = (T - TZ) / (TX5 / 5) - j, w = a.w * (1.04 - .04 * su(u)); for (let i = 0; i < 2; i++) c.passo(16, true); fundo(0, 0); camera({ x: a.x, y: a.y, z: 0, w, yaw: lerp(-.10, .08, u), pit: .04, dy: 105 }); c.r.render(c.s, cam); sombra(c.canvas, w, 0); bate(T, TZ + .1, 99, 'E muitos outros', 232 + 190, Math.min(150, cabe('E muitos outros', 150, 's', 900)), TI(0)); rodape('as cores variam de casa para casa'); { const q = (T - TZ - j * TX5 / 5) / .1; if (q < 1) { x2.save(); x2.globalAlpha = .55 * (1 - q); x2.fillStyle = '#fffaf0'; x2.fillRect(0, 0, W, H); x2.restore(); } } return; } }
   if (noExu(T)) { ESC_U.value = 0; s.environmentIntensity = 1; rimA.intensity = rimB.intensity = 0; modelos(T); textosExu(T); clarao(T); return; }
   const t = velho(T), e = E, d = esc(t), noBra = t >= e.bra && t < 34, noMod = false; ESC_U.value = d; s.environmentIntensity = d ? .5 : 1; rimA.intensity = rimB.intensity = d ? 2.4 : 0;
   if (noMod) modelos(t); else fundo(d);
@@ -201,7 +203,8 @@ function desenha(T) {
   if (t >= 19.25 && t < 34) { const a = su((t - 19.25) / .2), q = x2.createLinearGradient(0, 500, 0, 800), c = d ? '26,8,12' : '255,253,246'; q.addColorStop(0, `rgba(${c},${.96 * a})`); q.addColorStop(1, `rgba(${c},0)`); x2.fillStyle = `rgba(${c},${.96 * a})`; x2.fillRect(0, 0, W, 500); x2.fillStyle = q; x2.fillRect(0, 500, W, 300); }
   for (const [x, cor, dur, mx, so] of CLAROES) { const u = Math.abs(t - x) / dur; if (u < 1 && !(so && t < x)) { x2.save(); x2.globalAlpha = mx * (1 - u) ** 1.5; x2.fillStyle = cor; x2.fillRect(0, 0, W, H); x2.restore(); } }
   textos(t, d);
-  if (T >= TZ && T < TF) { bate(T, TZ + .15, TZ + 2.05, 'E muitos outros', 232 + 124 * .76, 124, TI(0)); bate(T, TZ + 2.2, 99, 'Personalize a sua', 232 + 124 * .76, 124, TI(0)); bate(T, TZ + 2.7, 99, 'com a orientação da sua casa', 430, 56, TX(0), { f: 'n' }); bate(T, TZ + 3.2, 99, 'Enviada sem cruzamento ou consagração.', 492, 44, '#6b4a1f', { f: 'n' }); }
+  if (T >= TZ && T < TF) { bate(T, TZ + TX5 + .1, 99, 'Personalize a sua', 232 + 124 * .76, 124, TI(0)); bate(T, TZ + TX5 + .6, 99, 'com a orientação da sua casa', 430, 56, TX(0), { f: 'n' }); bate(T, TZ + TX5 + 1.1, 99, 'Enviada sem cruzamento ou consagração.', 492, 44, '#6b4a1f', { f: 'n' }); const q = (T - TZ - TX5) / .14; if (q >= 0 && q < 1) { x2.save(); x2.globalAlpha = (1 - q) ** 1.5; x2.fillStyle = '#fffaf0'; x2.fillRect(0, 0, W, H); x2.restore(); } }
+  clarao(T);
   clarao(T);
 }
 // ---------- texto: entra em 4 quadros (1,12 → 1), sai em corte ----------
@@ -210,14 +213,14 @@ const cabe = (txt, max = 220, n = 's', larg = 900) => { x2.font = F(n, 100); ret
 function bate(t, a, z, txt, y, tam, cor, o = {}) { if (t < a || t >= z) return; const u = cl((t - a) / .133), e = lerp(1.12, 1, sai(u)); x2.save(); x2.globalAlpha = cl(u * 2.5); x2.translate(o.x ?? W / 2, y); x2.scale(e, e); x2.font = F(o.f || 's', tam); x2.fillStyle = cor; x2.textAlign = 'center'; x2.textBaseline = 'alphabetic'; txt.split('\n').forEach((l, i) => x2.fillText(l, 0, i * tam * 1.02)); x2.restore(); }
 function tit(t, a, z, txt, d, max = 220) { const tam = cabe(txt, max), n = txt.split('\n').length, y = 232 + tam * .76; bate(t, a, z, txt, y, tam, TI(d)); return y + (n - 1) * tam * 1.02 + 122; }
 const nomes = (t, L, z, y, d) => L.forEach(([a, txt], k) => bate(t, a, k + 1 < L.length ? L[k + 1][0] : z, txt, y, Math.min(90, cabe(txt, 90)), TX(d)));
-function pilula(t, a, z, txt, y, d, tam = 46) { if (t < a || t >= z) return; x2.save(); x2.font = F('n', tam); x2.globalAlpha = cl((t - a) / .2); x2.fillStyle = d ? '#F2C14E' : '#8a6534'; x2.textAlign = 'center'; x2.fillText(txt.toUpperCase().split('').join('\u200a'), W / 2, y); x2.restore(); }
+function pilula(t, a, z, txt, y, d, tam = 46, cor = null) { if (t < a || t >= z) return; x2.save(); x2.font = F('n', tam); x2.globalAlpha = cl((t - a) / .2); x2.fillStyle = cor || (d ? '#F2C14E' : '#8a6534'); x2.textAlign = 'center'; x2.fillText(txt.toUpperCase().split('').join('\u200a'), W / 2, y); x2.restore(); }
 function rodape(txt) { x2.save(); x2.font = F('n', 44); x2.textAlign = 'center'; const w = x2.measureText(txt).width + 56; x2.fillStyle = 'rgba(255,253,246,.90)'; x2.beginPath(); x2.roundRect(500 - w / 2, 1584, w, 68, 34); x2.fill(); x2.fillStyle = '#6b4a1f'; x2.fillText(txt, 500, 1632); x2.restore(); }
 function textosExu(t) {
   if (!(t < TI1 && t >= TI1 - .45)) rodape('as cores variam de casa para casa');
   if (t < TA) { bate(t, -1, TA, 'Quem é seu\nguardião?', 326, 132, TI(0)); bate(t, 3, TA, 'Vê se ele está aqui', 540, 58, TX(0)); pilula(t, -1, TA, 'guias de Exu: alguns exemplos', 196, 0); return; }
   const { k, a, ult } = onde(t), z = ult ? TI1 - .45 : a + DM, x = EXUS[k], cor = x.fundo ? '#FFF6E6' : null; if (ult && t >= z) return;
-  pilula(t, -1, 999, 'guias de Exu: alguns exemplos', 196, x.fundo ? 1 : 0);
-  bate(t, a, z, x.nome, 232 + 190, Math.min(170, cabe(x.nome, 170, 's', 900)), cor || TI(0)); bate(t, a + .12, z, x.leg, 506, Math.min(48, cabe(x.leg, 48, 'n', 900)), cor || '#6b4a1f', { f: 'n' });
+  pilula(t, -1, 999, 'guias de Exu: alguns exemplos', 196, 0, 46, x.fundo ? '#2A1208' : null);
+  bate(t, a, z, x.nome, 232 + 190, Math.min(170, cabe(x.nome, 170, 's', 900)), cor || TI(0)); bate(t, a + .12, z, x.leg, 506, Math.min(48, cabe(x.leg, 48, 'n', 900)), x.fundo ? '#2A1208' : '#6b4a1f', { f: 'n' });
 }
 function textos(t, d) {
   const c = TT.c, A = id => c[id].a; let y;
@@ -228,11 +231,11 @@ function textos(t, d) {
   y = tit(t, 31, 34, 'Fios', d); nomes(t, [[31, 'Quantos você quiser']], 34, y, d); bate(t, 33.3, 34, 'Exemplo: Brajá de Exu 7 Fios', y + 74, 44, TX(d), { f: 'n' });
   pilula(t, 19.25, 34, 'alguns exemplos', 196, d);
   if (t >= 35 && t < 40) { tit(t, 35, 40, 'Essas guias existem', 0, 118); const k = t < 36.6 ? 0 : t < 38.2 ? 1 : 2; bate(t, [35.15, 36.6, 38.2][k], [36.6, 38.2, 40][k], ['Guia de Proteção de Exu Sete Encruzilhadas', 'Guia Premium Exu Caveira', 'Guia Premium Exu Tranca Ruas'][k] + ', feita à mão', 384, [34, 42, 42][k], TX(0), { f: 'n' });
-    x2.save(); x2.fillStyle = 'rgba(255,253,246,.90)'; x2.beginPath(); x2.roundRect(70, 1556, 860, 104, 26); x2.fill(); x2.restore(); bate(t, 35.3, 40, 'A medida também pode mudar.', 1600, 42, TX(0), { f: 'n', x: 500 }); bate(t, 35.3, 40, 'Mudanças podem alterar valor e prazo.', 1646, 42, TX(0), { f: 'n', x: 500 }); }
+    bate(t, 35.3, 40, 'A medida também pode mudar.', 1600, 42, TX(0), { f: 'n', x: 500 }); bate(t, 35.3, 40, 'Mudanças podem alterar valor e prazo.', 1646, 42, TX(0), { f: 'n', x: 500 }); }
   bate(t, 44.5, 99, 'Quem é seu\nguardião?', 236, 104, TX(0));
   const a = 48.0; bate(t, 46.8, a, 'Comenta aqui', 1575, 96, TI(0), { x: 500 });
   if (t >= a) { const k = quica((t - a) / .4), txt = VER === 'loja' ? 'Toca no link aqui embaixo' : 'WhatsApp (46) 92000-2084'; x2.save(); x2.translate(500, 1545); x2.scale(k, k); x2.fillStyle = '#8E0B22'; x2.beginPath(); x2.roundRect(-410, -58, 820, 116, 58); x2.fill(); x2.fillStyle = '#fff'; x2.font = F('n', 56); x2.textAlign = 'center'; x2.fillText(txt, 0, 20); x2.restore(); }
-  if (VER !== 'loja') bate(t, a + .3, 99, 'contasdeijexa.com.br', 1644, 48, TX(0), { x: 500, f: 'n' });
+  if (VER !== 'loja') bate(t, a + .08, 99, 'contasdeijexa.com.br', 1644, 48, TX(0), { x: 500, f: 'n' });
 }
 
 async function monta() {
@@ -252,14 +255,14 @@ async function monta() {
   eventos(); cameras();
 }
 // trechos rápidos: a imagem é a média de 7 instantes, como numa câmera
-const rapido = T => { if (noExu(T)) { const { u, prim, ult } = onde(T); return (!prim && u < .32) || (ult && T >= TI1 - .5); } if (T >= TZ && T < TF) return false; const t = velho(T); return E.rap.some(([a, z]) => t >= a - .02 && t <= z); };
+const rapido = T => { if (noExu(T)) { const { u, prim, ult } = onde(T); return ult && T >= TI1 - .5 ? 2 : !prim && u < .32; } if (T >= TZ && T < TF) return false; const t = velho(T); return E.rap.some(([a, z]) => t >= a - .02 && t <= z); };
 const manda = (u, b) => fetch(u, { method: 'POST', body: b });
 (async () => {
   try {
     await monta(); const q = new URLSearchParams(location.search), i = r.getContext(), dbg = i.getExtension('WEBGL_debug_renderer_info'); await manda('/log', 'placa: ' + (dbg ? i.getParameter(dbg.UNMASKED_RENDERER_WEBGL) : '?') + ' eventos ' + JSON.stringify(E));
     if (q.get('q')) for (const t of q.get('q').split(',').map(Number)) { await prepara(t); desenha(t); desenha(t); const b = await new Promise(r => cv.toBlob(r, 'image/png')); await manda(`/png?n=${VER}-${t.toFixed(2)}`, b); }
     else { const n = Math.round(E.dur * 30), a = +(q.get('a') || 0), z = Math.min(n, +(q.get('z') || n)); const ac = new OffscreenCanvas(W, H).getContext('2d', { willReadFrequently: true });
-      let fila = Promise.resolve(); for (let f = a; f < z; f++) { await prepara(f / 30); const sub = rapido(f / 30) ? SUB : 1; for (let k = 0; k < sub; k++) { desenha(f / 30 + k / sub / 55); ac.globalAlpha = 1 / (k + 1); ac.drawImage(cv, 0, 0); } const dd = ac.getImageData(0, 0, W, H).data; await fila; fila = manda('/quadro', dd); if (f % 60 === 0) manda('/log', `quadro ${f}/${n}`); } await fila; }
+      let fila = Promise.resolve(); for (let f = a; f < z; f++) { await prepara(f / 30); const rp = rapido(f / 30), sub = rp === 2 ? SUB * 2 : rp ? SUB : 1; for (let k = 0; k < sub; k++) { desenha(f / 30 + k / sub / 55); ac.globalAlpha = 1 / (k + 1); ac.drawImage(cv, 0, 0); } const dd = ac.getImageData(0, 0, W, H).data; await fila; fila = manda('/quadro', dd); if (f % 60 === 0) manda('/log', `quadro ${f}/${n}`); } await fila; }
   } catch (e) { await manda('/log', 'ERRO ' + (e.stack || e)); }
   await manda('/fim', 'x');
 })();

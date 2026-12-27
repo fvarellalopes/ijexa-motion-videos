@@ -50,6 +50,8 @@ for k,t in enumerate(INIC):
     poe(f'cristal-{k%3+1}',t+.04,.75,[1,1.06,.94,1.12,.9,1.03,1.09,.97][k%8]); poe(f'firma-{k%2+1}',t+1.0,.35,[1.05,.95][k%2],[-.3,.3][k%2])
     if k%4==0 and k not in (0,NA): grave(t,.6)
 subida(TB,.5,1.); grave(TB,1.); subida(TZ,.5,1.); grave(TZ,.8)
+for i in range(5): poe(f'cristal-{i%3+1}',TZ+i*.7+.03,.7,[1,1.06,.94,1.12,.9][i]); corre(TZ+i*.7-.02,.2,6,.3,.5) if i else None
+grave(TZ+3.5,.6)
 TP=TI1
 subida(TP,.5); grave(TP,1.)
 for k in range(4): corre(S+18.95+k*.5,.34,8,.34,.56); poe(f'cristal-{k%3+1}',S+19.02+k*.5,.5,[1,1.06,.95,1.03][k])
@@ -67,7 +69,7 @@ grave(S+31.0,.5)
 for t in (31.5,32.0,32.5): corre(S+t-.08,.30,9,.42,.62)
 corre(S+32.96,.6,30,.4,.7,.01); poe('firma-2',S+33.02,.8)
 # a guia inteira e a frase "Personalize a sua" (TZ a TF): nota grave contínua, percussão baixa
-poe('cristal-1',TZ+.08,.45,.9); nota(TZ,TF,.9)
+nota(TZ+3.5,TF,.9)
 subida(SF+35.0,.7,1.2); grave(SF+35.0,1.15); poe('guia-pronta',SF+35.0,.9)
 for t in (36.6,38.2): grave(SF+t,.4); poe('cristal-2',SF+t,.5)
 grave(SZ+44.5,.8)
@@ -76,7 +78,7 @@ poe('cristal-1',SZ+47.98,.6)
 fx=fx[:N]
 # toque: samba de cabula contínuo a 120 bpm; começa no impacto de 8 s, para de 34 a 35 s e fica baixo com as mãos (40 a 43 s)
 m=toques.toca('cabula',dur+.2,24,dict(frase=1.,segundo=.34,agogo=.15,caxixi=.10,palma=.20),True,entra=dict(segundo=TA,agogo=TA,palma=TI1),pulso=.125)[:N]; m=m/np.sqrt(np.mean(m**2))*.070
-P=[(0,.55),(TA-.01,.55),(TA,.70),(TA+6*DM,.70),(TA+6*DM+.01,.80),(TI1,.80),(TI1+.01,.95),(TI1+12,.98),(TI1+12.01,1.1),(TB-.02,1.15),(TB,.85),(TB+5*DM,.85),(TB+5*DM+.01,.95),(TZ-.02,.95),(TZ,.42),(TF-.02,.42),(TF,.98),(TG-.02,.98),(TG,1.1),(dur-.62,1.1),(dur-.6,0)]
+P=[(0,.55),(TA-.01,.55),(TA,.70),(TA+6*DM,.70),(TA+6*DM+.01,.80),(TI1,.80),(TI1+.01,.95),(TI1+12,.98),(TI1+12.01,1.1),(TB-.02,1.15),(TB,.85),(TB+5*DM,.85),(TB+5*DM+.01,.95),(TZ+3.48,.95),(TZ+3.5,.42),(TF-.02,.42),(TF,.98),(TG-.02,.98),(TG,1.1),(dur-.62,1.1),(dur-.6,0)]
 m*=np.interp(q,[a for a,_ in P],[b for _,b in P])[:,None]
 h=tum; i=int((dur-.6)*SR); tb=np.zeros((N+SR,2)); tb[i:i+len(h)]+=np.outer(h,[1,1])[:N+SR-i]*.42; tb=tb[:N]; f=int(.35*SR); tb[-f:]*=np.cos(np.linspace(0,np.pi/2,f))[:,None]; m+=tb
 # abre espaço para a voz

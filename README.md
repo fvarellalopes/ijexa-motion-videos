@@ -6,7 +6,7 @@ Código dos vídeos 3D feitos em navegador (three.js) e gravados quadro a quadro
 |---|---|---|
 | `personalize-a-sua-guia/v1` a `v4` | "Personalize a sua guia": as peças da guia sendo trocadas | 46,5 s (v4) |
 | `conexao-e-personalizacao/` | Mãos do médium e da entidade + oito guias de exemplo + personalização | 49,5 s |
-| `quem-e-seu-guardiao-exus/` | 22 guias de exemplo para Exus + personalização | 81 s |
+| `quem-e-seu-guardiao-exus/` | 22 guias de exemplo para Exus + personalização | 82 s |
 
 ## O que tem em cada projeto
 - `src/filme.js`: cenas, câmera e textos. `src/cena.js`, `formas.js`, `estado.js`, `feixe.js`, `caminho.js`: motor do montador 3D de guias.
