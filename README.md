@@ -8,6 +8,7 @@ Código dos vídeos 3D feitos em navegador (three.js) e gravados quadro a quadro
 | `conexao-e-personalizacao/` | Mãos do médium e da entidade + oito guias de exemplo + personalização | 49,5 s |
 | `quem-e-seu-guardiao-exus/` | 22 guias de exemplo para Exus + personalização | 82 s |
 | `quem-e-a-sua-pombagira/` | 19 guias de Pombagira (8 modelos da loja, 2 fotos reais, 9 exemplos) + personalização | 76 s |
+| `a-guia-do-joao-teste-10s/` | Teste de estilo: boneco feito por código com a guia do montador vestida | 10 s |
 
 ## Projetos anteriores (novembro e dezembro de 2026)
 Um nome por pasta. Versões do mesmo vídeo terminam em `v1`, `v2`...
