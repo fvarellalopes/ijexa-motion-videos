@@ -15,4 +15,4 @@ Usa o motor do montador e o servidor de gravação da pasta `quem-e-a-sua-pombag
 `npx esbuild src/historia.js --bundle --format=esm --outfile=site/historia.js`, depois `node servidor.mjs hj pg=historia.html q=10,40,80` para imagens paradas ou `bash grava-joao.sh` para gravar.
 
 ## Limites conhecidos
-O boneco não dobra as pernas, os fios soltos não balançam e vestir a guia é um corte. A mão de luz da cena 11 é desenho em duas dimensões.
+O boneco não dobra as pernas, os fios soltos não balançam e vestir a guia é um corte. Na cena 11, a silhueta do Veludo com brilho vermelho é desenho em duas dimensões.
