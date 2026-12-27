@@ -17,7 +17,7 @@ Um nome por pasta. Versões do mesmo vídeo terminam em `v1`, `v2`...
 | `exu/` | Brajá de Exu 7 Fios (3 montagens), Brajá Premium Exu (4 montagens e 2 vozes), Brajá 3 Fios e Guia Luxo Exu, "Exu: força", Exu usando a guia, Exus e Pombagiras |
 | `marias-e-malandros/` | Maria Navalha (lançamento, anúncio, curiosidade, reel), Sete Saias, "Sua Maria precisa de uma guia?", "Qual Maria é a sua?", "Qual seu Zé é o seu?", Marias em SVG |
 | `loja/` | Imperial, entidade, movimento, cristais 10 mm, lançamentos de dezembro, dez vídeos de novembro, guias Luxo e Premium, funil, Reel da Virada 2027, reel 223 contas |
-| `explicativos/` | Como encomendar, guias personalizadas, como fechar a guia (3D), "Personalize sua guia" em 2D |
+| `explicativos/` | Como encomendar, guias personalizadas, como fechar a guia (3D e a primeira versão em 2D), "Personalize sua guia" em 2D |
 | `catalogo/` | Um projeto por produto (164) em `produtos/` e os programas que montam o lote |
 | `estudos/` | Testes de câmera 3D, cristais e comparação de ferramentas |
 | `motores/` | Peças para reaproveitar: Motion Studio (efeitos e transições), toques de atabaque, sons |
