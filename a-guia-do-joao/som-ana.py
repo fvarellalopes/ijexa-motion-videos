@@ -50,9 +50,9 @@ for k,gg in ((8,.8),(9,.9),(10,1.)): toque_tela(A(k)+.25,gg); toque_tela(A(k)+.4
 toque_tela(A(8)+.9,.8); poe('cristal-3',A(13)-.05,.6,1.1)
 for k in (15,16,17,18): conta(A(k)-.02,.6,.3*(k%2*2-1)); conta(A(k)+.10,.4,-.3*(k%2*2-1))
 poe('pingente-1',A(17)+.05,.55,1.05)
-for i,k in enumerate((20,21,22,23,24)): poe(f'cristal-{i%3+1}',A(k)-.04,.6,[1,1.06,.94,1.12,.9][i]); [conta(A(k)+.06+j*.07,.34,.4*(j%2*2-1)) for j in range(4)]
-poe('pingente-1',A(22),.6,1.); poe('firma-1',A(23)+.5,.8,1.05); poe('guia-pronta',A(25)-.05,.5); grave(A(25)-.03,.3)
-CAIXA=S[9]+3.5; poe('cristal-2',S[9]+.65,.4,1.1); sopro(CAIXA,.55,1.); sopro(CAIXA+.5,.4,.7); TAMPA=A(27)+1.2; sopro(TAMPA,1.6,.9,300,2200); grave(TAMPA+1.62,.45)
+for i,k in enumerate((20,21,22,23,24,25)): poe(f'cristal-{i%3+1}',A(k)-.04,.6,[1,1.06,.94,1.12,.9,1.][i]); [conta(A(k)+.06+j*.07,.34,.4*(j%2*2-1)) for j in range(4)]
+poe('pingente-1',A(24),.6,1.); poe('guia-pronta',A(26)-.05,.5); grave(A(26)-.03,.3)
+CAIXA=S[9]+3.5; poe('cristal-2',S[9]+.65,.4,1.1); sopro(CAIXA,.55,1.); sopro(CAIXA+.5,.4,.7); TAMPA=A(28)+1.2; sopro(TAMPA,1.6,.9,300,2200); grave(TAMPA+1.62,.45)
 nota(S[10],S[11]-.5,1.,55.); nota(S[10]+1.0,S[11]-.5,.6,82.5); poe('cristal-1',S[10]+1.0,.5)
 # cena 11: trilha calma baixa, aura, selo na união (o golpe cai 0,03 s depois do começo do arquivo), trilha forte depois
 T11=S[11]; D11=S[12]-S[11]
@@ -61,11 +61,11 @@ faixa('sons/aura.wav',T11+2.0,0,6.0,[(0,0),(1.5,.9),(3.4,.9),(4.6,.45),(5.6,0)])
 y=ler('sons/selo-1.wav'); y=y/abs(y).max()*.5; i=int((T11+4.97)*SR); fx[i:i+len(y)]+=np.outer(y,[.85,1.])
 faixa('sons/terreiro-forte.wav',T11,1.707,D11+.6,[(0,0),(6.6,0),(8.1,.95),(8.4,.95),(8.9,.5),(D11-1.6,.5),(D11+.5,0)])
 # cena 12 e 13: silêncio curto na troca para a foto, última batida
-FOTO=A(33)-.2; grave(FOTO,.7); poe('cristal-2',FOTO+.02,.5); grave(S[13],.5)
+FOTO=A(34)-.2; grave(FOTO,.7); poe('cristal-2',FOTO+.02,.5); grave(S[13],.5)
 fx=fx[:N]
 # toque: samba de cabula leve; entra na cena 2, para na pergunta, volta mais cheio, termina antes do terreiro e volta baixo na foto
 m=toques.toca('cabula',dur+.2,24,dict(frase=1.,segundo=.34,agogo=.15,caxixi=.10,palma=.16),True,entra=dict(segundo=S[4],agogo=S[7],palma=S[8]),pulso=.125)[:N]; m=m/np.sqrt(np.mean(m**2))*.070
-P=[(0,0),(S[2]-.02,0),(S[2],.50),(S[4],.50),(S[4]+.01,.58),(A(13)-.25,.58),(A(13)-.15,0),(B(13)+.25,0),(B(13)+.3,.80),(S[8],.80),(S[8]+.01,.90),(A(25)+.9,.90),(A(25)+1.0,.55),(S[9],.55),(S[10]-.3,.5),(S[10],.42),(S[11]-1.4,.42),(S[11]-.5,0),(FOTO+.5,0),(FOTO+.6,.42),(dur-.62,.5),(dur-.6,0)]
+P=[(0,0),(S[2]-.02,0),(S[2],.50),(S[4],.50),(S[4]+.01,.58),(A(13)-.25,.58),(A(13)-.15,0),(B(13)+.25,0),(B(13)+.3,.80),(S[8],.80),(S[8]+.01,.90),(A(26)+.9,.90),(A(26)+1.0,.55),(S[9],.55),(S[10]-.3,.5),(S[10],.42),(S[11]-1.4,.42),(S[11]-.5,0),(FOTO+.5,0),(FOTO+.6,.42),(dur-.62,.5),(dur-.6,0)]
 m*=np.interp(q,[a for a,_ in P],[b for _,b in P])[:,None]
 i=int((dur-.6)*SR); tb=np.zeros((N+SR,2)); tb[i:i+len(tum)]+=np.outer(tum,[1,1])[:N+SR-i]*.42; tb=tb[:N]; f=int(.35*SR); tb[-f:]*=np.cos(np.linspace(0,np.pi/2,f))[:,None]; m+=tb
 # abre espaço para a voz
