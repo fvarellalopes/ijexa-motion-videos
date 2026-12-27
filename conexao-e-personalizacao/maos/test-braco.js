@@ -1,0 +1,11 @@
+import * as THREE from 'three';
+import { loadBraco, makeRig, setPose } from './braco.js'; 
+const q = new URLSearchParams(location.search), R = new THREE.WebGLRenderer({ antialias: true, preserveDrawingBuffer: true }); R.setSize(innerWidth, innerHeight); document.body.append(R.domElement); R.toneMapping = THREE.ACESFilmicToneMapping;
+const S = new THREE.Scene(); S.background = new THREE.Color(0xfffdf6); const g = await loadBraco('/assets/prototipo/braco.bin', +(q.get('n') || 2));
+S.add(new THREE.HemisphereLight(0xffffff, 0xcaa77a, 2)); const l = new THREE.DirectionalLight(0xfff0d8, 3); l.position.set(1, 2, 2); S.add(l);
+const tx = q.get('tx') ? await new THREE.TextureLoader().loadAsync('/t/' + q.get('tx')) : null; if (tx) tx.colorSpace = THREE.SRGBColorSpace;
+const views = [[0, 0, 1], [0, 0, -1], [1, 0, 0], [0, 1, 0]], C = new THREE.PerspectiveCamera(30, innerWidth / 4 / innerHeight, .01, 10);
+const rig = makeRig(), m = new THREE.SkinnedMesh(g, new THREE.MeshStandardMaterial({ color: tx ? 0xffffff : 0xa0603c, map: tx, roughness: .55 })); m.frustumCulled = false; m.add(rig.bones[0]); m.bind(rig.skeleton, new THREE.Matrix4()); S.add(m);
+const P = JSON.parse(q.get('p') || '{}'); setPose(rig, i => P[i] || [0, 0, 0]); m.updateMatrixWorld(true);
+const w = rig.bones[13].getWorldPosition(new THREE.Vector3()), b = rig.bones[2], X = new THREE.Vector3(), Y = new THREE.Vector3(), Z = new THREE.Vector3(); rig.bones[4].matrixWorld.extractBasis(X, Y, Z);
+R.autoClear = false; R.clear(); [[Z, 1], [Z, -1], [X, 1], [X, -1]].forEach(([d, s], i) => { C.position.copy(w).addScaledVector(d, s * +(q.get('d') || .5)); C.up.copy(Y); C.lookAt(w); R.setViewport(i * innerWidth / 4, 0, innerWidth / 4, innerHeight); R.setScissor(i * innerWidth / 4, 0, innerWidth / 4, innerHeight); R.setScissorTest(true); R.render(S, C); }); window.ok = g.attributes.position.count;

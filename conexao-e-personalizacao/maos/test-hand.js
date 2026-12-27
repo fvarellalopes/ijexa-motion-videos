@@ -1,0 +1,11 @@
+import * as THREE from 'three';
+import { loadHandData, makeRig, setPose } from './hand.js'; import { studioEnv } from './env.js';
+const r = new THREE.WebGLRenderer({ antialias: true, preserveDrawingBuffer: true }); r.setSize(1260, 700); document.body.append(r.domElement); r.toneMapping = THREE.ACESFilmicToneMapping;
+const sc = new THREE.Scene(); sc.background = new THREE.Color(0xf7f1e5); sc.environment = studioEnv(r);
+const cam = new THREE.PerspectiveCamera(30, 1.8, .01, 10); cam.position.set(0, 0, 1.15); 
+const l = new THREE.DirectionalLight(0xfff0d8, 2); l.position.set(1, 2, 2); sc.add(l);
+const g = await loadHandData('/assets/prototipo/mao.bin');
+window.show = (poses, rots, off=[0,0,0]) => { sc.children.filter(c => c.userData.h).forEach(c => sc.remove(c));
+  poses.forEach((p, i) => { const rig = makeRig(); const m = new THREE.SkinnedMesh(g, new THREE.MeshStandardMaterial({ color: i % 2 ? 0xd9a441 : 0x7a4729, metalness: i % 2 ? 1 : 0, roughness: i % 2 ? .3 : .5 })); m.frustumCulled = false; m.add(rig.bones[0]); m.bind(rig.skeleton, new THREE.Matrix4()); setPose(rig, p, p, 0);
+    const G = new THREE.Group(); G.userData.h = 1; const inn = new THREE.Group(); inn.add(m); inn.position.set(-.03, .03, 0); G.add(inn); G.rotation.set(...rots[i]); G.position.x = (i - (poses.length - 1) / 2) * .27; sc.add(G); }); r.render(sc, cam); };
+show([{}, {}, {}, {}], [[0, 0, 0], [0, Math.PI / 2, 0], [0, -Math.PI / 2, 0], [0, Math.PI, 0]]); window.ok = 1;

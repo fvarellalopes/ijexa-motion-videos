@@ -1,0 +1,12 @@
+import * as THREE from 'three';
+import { loadBraco, makeRig, setPose, handFrame } from './braco.js';
+const q = new URLSearchParams(location.search), R = new THREE.WebGLRenderer({ antialias: true, preserveDrawingBuffer: true }); R.setSize(innerWidth, innerHeight); document.body.append(R.domElement); R.toneMapping = THREE.ACESFilmicToneMapping;
+const S = new THREE.Scene(); S.background = new THREE.Color(0xfffdf6);
+const [g, tx, J] = await Promise.all([loadBraco('/assets/prototipo/braco.bin', 2), new THREE.TextureLoader().loadAsync('/t/tx_m.jpg'), fetch('/t/' + (q.get('j') || 'pose.json') + '?' + Math.random()).then(r => r.json())]); tx.colorSpace = THREE.SRGBColorSpace; tx.anisotropy = 8;
+S.add(new THREE.HemisphereLight(0xffffff, 0xcaa77a, 2)); const l = new THREE.DirectionalLight(0xfff0d8, 3); l.position.set(1, 2, 2); S.add(l);
+const H = [0, 1].map(k => { const rig = makeRig(), m = new THREE.SkinnedMesh(g, new THREE.MeshStandardMaterial(k ? { color: q.get('ouro') ? 0xdda63e : 0xc8b49a, roughness: .5 } : { map: tx, roughness: .5 })); m.frustumCulled = false; m.add(rig.bones[0]); m.bind(rig.skeleton, new THREE.Matrix4()); const G = new THREE.Group(); G.matrixAutoUpdate = false; G.add(m); S.add(G); return { rig, G }; });
+const F = new THREE.Matrix4(), MX = new THREE.Matrix4().makeScale(-1, 1, 1);
+const put = f => H.forEach((h, k) => { const p = f[k]; setPose(h.rig, i => p.a[i]); const M = new THREE.Matrix4().set(...p.m); h.G.matrix.copy(M).multiply(handFrame(h.rig, F).invert()); if (k) h.G.matrix.premultiply(MX); h.G.updateMatrixWorld(true); });
+const fr = J.frames, idx = (q.get('f') || '0').split(',').map(Number), vs = (q.get('v') || 'f,b,t,p').split(','), D = { s: [0, .354, 1], f: [0, .12, 1], b: [0, .12, -1], t: [.15, 1, .35], p: [-.7, .25, .7], q: [.7, .25, .7], z: [.35, .6, .75], u: [0, -.8, .6] };
+const cols = +(q.get('c') || 4), rows = Math.ceil(idx.length * vs.length / cols), w = innerWidth / cols, h = innerHeight / rows, C = new THREE.PerspectiveCamera(30, w / h, .01, 10), d = +(q.get('d') || .5), o = new THREE.Vector3(0, +(q.get('y') || 0), 0);
+R.autoClear = false; R.setScissorTest(true); let n = 0; idx.forEach(i => { put(fr[i]); vs.forEach(v => { const x = (n % cols) * w, y = innerHeight - h - Math.floor(n / cols) * h; n++; C.position.set(...D[v]).normalize().multiplyScalar(d).add(o); C.lookAt(o); R.setViewport(x, y, w, h); R.setScissor(x, y, w, h); R.clear(); R.render(S, C); }); }); window.ok = 1;

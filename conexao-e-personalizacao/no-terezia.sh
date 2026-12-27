@@ -1,0 +1,4 @@
+#!/bin/bash
+# manda o projeto ao servidor reserva e roda lá, dentro de um contêiner próprio (sem instalar nada no servidor; no máximo 3 dos 4 núcleos). uso: bash no-servidor.sh "comando"
+cd "$(dirname "$0")"; H=USUARIO@SERVIDOR; R=/caminho/no/servidor/motion-ijexa/troca-3d-2612
+ssh -n -o BatchMode=yes $H "mkdir -p $R/projeto-v5/provas $R/entrega-v5/whatsapp $R/entrega-v5/tiktok-shop $R/entrega-v5/legendas" && rsync -a --exclude provas --exclude __pycache__ --exclude node_modules --exclude loja-fotos ./ $H:$R/projeto-v5/ && ssh -n -o BatchMode=yes $H "rm -rf /caminho/no/servidor/motion-ijexa/tmp/chrome-troca-*; docker run --rm --init --cpus=3 --memory=9g --shm-size=1g -e SEM_PLACA=1 -e OMP_NUM_THREADS=2 -v $R:/w -v /caminho/no/servidor/motion-ijexa/tmp:/var/tmp -w /w/projeto-v5 motion-ijexa:1 nice -n 10 bash -c '$1'"

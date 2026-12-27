@@ -1,0 +1,13 @@
+node_modules/
+provas/
+__pycache__/
+*.mp4
+*.mkv
+*.wav
+*.mp3
+site/filme.js
+site/maos.js
+site/assets/
+site/fotos/
+loja-fotos/
+audio/voz*/

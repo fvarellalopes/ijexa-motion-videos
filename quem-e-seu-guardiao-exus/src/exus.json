@@ -1,0 +1,706 @@
+[
+{
+"nome": "Tranca Ruas",
+"real": "guia-premium-exu-tranca-ruas",
+"leg": "1 firma · 2 medalhas de Exu"
+},
+{
+"nome": "Exu das Matas",
+"pad": [
+[
+"cri-verde",
+8,
+7
+],
+[
+"cri-preto",
+8,
+3
+]
+],
+"ents": [
+[
+0.41,
+"con-madeira-escura"
+],
+[
+0.55,
+"con-madeira-escura"
+],
+[
+0.69,
+"con-madeira-escura"
+],
+[
+0.83,
+"con-madeira-escura"
+]
+],
+"firma": "fir-verde-garrafa",
+"nf": 3,
+"ping": {
+"c": "pin-tridente-reto-prata"
+},
+"leg": "3 firmas · 8 entremeios"
+},
+{
+"nome": "Caveira",
+"real": "guia-premium-exu-caveira",
+"leg": "1 firma · 2 caveiras e 2 caixões"
+},
+{
+"nome": "Pinga Fogo",
+"pad": [
+[
+"cri-preto",
+8,
+3
+],
+[
+"cri-vermelho-tr",
+8,
+3
+],
+[
+"cri-laranja-tr",
+8,
+3
+],
+[
+"cri-amarelo-tr",
+8,
+3
+]
+],
+"ents": [
+[
+0.62,
+"con-bola-velha-trab"
+]
+],
+"firma": "fir-preta",
+"nf": 1,
+"ping": {
+"c": "pin-chama"
+},
+"leg": "1 firma · 2 entremeios"
+},
+{
+"nome": "Tiriri",
+"pad": [
+[
+"cri-vermelho-tr",
+8,
+4
+],
+[
+"cri-preto",
+8,
+4
+],
+[
+"cri-branco",
+8,
+3
+]
+],
+"ents": [
+[
+0.48,
+"con-caveira-branca"
+],
+[
+0.76,
+"con-caveira-branca"
+]
+],
+"firma": "fir-verm-preta-branca",
+"nf": 1,
+"ping": {
+"c": "pin-tridente-reto-prata"
+},
+"leg": "1 firma · 4 entremeios"
+},
+{
+"nome": "Exu do Ouro",
+"pad": [
+[
+"cri-dourado",
+8,
+8
+],
+[
+"cri-preto",
+8,
+1
+]
+],
+"ents": [
+[
+0.48,
+"con-moeda-pendurada"
+],
+[
+0.76,
+"con-moeda-pendurada"
+]
+],
+"firma": "fir-dourada-metalizada",
+"nf": 5,
+"ping": {
+"c": "pin-moeda-cigana"
+},
+"leg": "5 firmas · 4 entremeios"
+},
+{
+"nome": "Exu do Mar",
+"pad": [
+[
+"cri-azul-royal-tr",
+8,
+7
+],
+[
+"cri-preto",
+8,
+3
+]
+],
+"ents": [
+[
+0.41,
+"con-buzio"
+],
+[
+0.55,
+"con-buzio"
+],
+[
+0.69,
+"con-buzio"
+],
+[
+0.83,
+"con-buzio"
+]
+],
+"firma": "fir-azul-craquelada",
+"nf": 3,
+"ping": {
+"c": "pin-tridente-reto-pedra",
+"e": "pin-ancora-prata"
+},
+"leg": "3 firmas · 8 entremeios"
+},
+{
+"nome": "Sete Encruzilhadas",
+"real": "guia-de-protecao-de-exu-sete-encruzilhadas",
+"leg": "1 firma · 7 caveiras · 14 sementes"
+},
+{
+"nome": "Gira Mundo",
+"pad": [
+[
+"cri-amarelo",
+8,
+5
+],
+[
+"cri-preto",
+8,
+5
+]
+],
+"ents": [
+[
+0.433,
+"con-cruz-preta"
+],
+[
+0.62,
+"con-cruz-preta"
+],
+[
+0.807,
+"con-cruz-preta"
+]
+],
+"firma": "fir-preta-faixa-amarela",
+"nf": 1,
+"ping": {
+"c": "pin-tridente-reto-dourado",
+"e": "pin-chave"
+},
+"leg": "1 firma · 6 entremeios"
+},
+{
+"nome": "Veludo",
+"pad": [
+[
+"cri-vinho",
+8,
+7
+],
+[
+"con-preta-fosca",
+8,
+3
+]
+],
+"ents": [
+[
+0.433,
+"con-buzio-preto-vermelho"
+],
+[
+0.62,
+"con-buzio-preto-vermelho"
+],
+[
+0.807,
+"con-buzio-preto-vermelho"
+]
+],
+"firma": "fir-preta-vermelho",
+"nf": 1,
+"ping": {
+"c": "pin-cartola-vermelha"
+},
+"leg": "1 firma · 6 entremeios"
+},
+{
+"nome": "Exu das Almas",
+"pad": [
+[
+"cri-branco",
+8,
+7
+],
+[
+"cri-preto",
+8,
+3
+]
+],
+"ents": [
+[
+0.433,
+"con-cruz-clara"
+],
+[
+0.62,
+"con-cruz-clara"
+],
+[
+0.807,
+"con-cruz-clara"
+]
+],
+"firma": "fir-preta-branca-vidro",
+"nf": 3,
+"ping": {
+"c": "pin-cruz-madeira-escura"
+},
+"leg": "3 firmas · 6 entremeios",
+"fundo": "#A9794A"
+},
+{
+"nome": "Exu Brasa",
+"pad": [
+[
+"cri-vermelho-laranja",
+8,
+5
+],
+[
+"cri-preto",
+8,
+5
+]
+],
+"ents": [
+[
+0.41,
+"con-lava"
+],
+[
+0.55,
+"con-lava"
+],
+[
+0.69,
+"con-lava"
+],
+[
+0.83,
+"con-lava"
+]
+],
+"firma": "fir-vermelha-rajada-pr",
+"nf": 3,
+"ping": {
+"c": "pin-tridente-pedra-vermelha"
+},
+"leg": "3 firmas · 8 entremeios"
+},
+{
+"nome": "Exu do Lodo",
+"pad": [
+[
+"cri-verde-petroleo",
+8,
+6
+],
+[
+"cri-preto",
+8,
+3
+]
+],
+"ents": [
+[
+0.41,
+"con-caveira-clara"
+],
+[
+0.55,
+"con-caveira-clara"
+],
+[
+0.69,
+"con-caveira-clara"
+],
+[
+0.83,
+"con-caveira-clara"
+]
+],
+"firma": "fir-preta-torcida",
+"nf": 1,
+"ping": {
+"c": "pin-tridente-setas-prata"
+},
+"leg": "1 firma · 8 entremeios"
+},
+{
+"nome": "Tatá Caveira",
+"pad": [
+[
+"mic-preta",
+4,
+10
+],
+[
+"mic-vermelha",
+4,
+10
+]
+],
+"ents": [
+[
+0.433,
+"con-caveira-clara"
+],
+[
+0.62,
+"con-caveira-clara"
+],
+[
+0.807,
+"con-caveira-clara"
+]
+],
+"firma": "fir-preta-borda-vermelha",
+"nf": 1,
+"ping": {
+"c": "pin-caveira-tridente"
+},
+"leg": "3 fios · 1 firma · 6 entremeios",
+"fios": 3,
+"jeito": "t"
+},
+{
+"nome": "Marabô",
+"pad": [
+[
+"cri-preto",
+8,
+7
+],
+[
+"cri-dourado",
+8,
+2
+]
+],
+"ents": [
+[
+0.433,
+"con-medalha-exu"
+],
+[
+0.62,
+"con-medalha-exu"
+],
+[
+0.807,
+"con-medalha-exu"
+]
+],
+"firma": "fir-preta",
+"nf": 3,
+"ping": {
+"c": "pin-medalhao-tridentes",
+"e": "pin-cartola-vermelha"
+},
+"leg": "3 firmas · 6 entremeios"
+},
+{
+"nome": "Sete Catacumbas",
+"pad": [
+[
+"cri-roxo-tr",
+8,
+6
+],
+[
+"cri-preto",
+8,
+3
+]
+],
+"ents": [
+[
+0.433,
+"con-caixao-preto"
+],
+[
+0.62,
+"con-caixao-preto"
+],
+[
+0.807,
+"con-caixao-preto"
+]
+],
+"firma": "fir-roxa-marmorizada",
+"nf": 7,
+"ping": {
+"c": "pin-caixao-prata"
+},
+"leg": "7 firmas · 6 entremeios"
+},
+{
+"nome": "Capa Preta",
+"pad": [
+[
+"cri-preto",
+8,
+9
+]
+],
+"ents": [
+[
+0.433,
+"con-gomos-preta"
+],
+[
+0.62,
+"con-gomos-preta"
+],
+[
+0.807,
+"con-gomos-preta"
+]
+],
+"firma": "fir-preta-risco-vermelho",
+"nf": 1,
+"ping": {
+"c": "pin-cartola-prata"
+},
+"leg": "1 firma · 6 entremeios"
+},
+{
+"nome": "Sete Facadas",
+"pad": [
+[
+"cri-vermelho",
+8,
+10
+],
+[
+"cri-preto",
+8,
+2
+]
+],
+"ents": [
+[
+0.433,
+"con-preta-riscos-verm"
+],
+[
+0.62,
+"con-preta-riscos-verm"
+],
+[
+0.807,
+"con-preta-riscos-verm"
+]
+],
+"firma": "fir-preta-risco-vermelho",
+"nf": 7,
+"ping": {
+"c": "pin-punhal-prata"
+},
+"leg": "7 firmas · 6 entremeios"
+},
+{
+"nome": "Pantera Negra",
+"pad": [
+[
+"cri-preto",
+8,
+6
+],
+[
+"cri-verde-tr",
+8,
+3
+],
+[
+"cri-caramelo-tr",
+8,
+2
+]
+],
+"ents": [
+[
+0.48,
+"con-madeira-rajada"
+],
+[
+0.76,
+"con-madeira-rajada"
+]
+],
+"firma": "fir-madeira-onca",
+"nf": 3,
+"ping": {
+"e": "pin-dente",
+"d": "pin-dente",
+"a": "pin-dente",
+"b": "pin-dente"
+},
+"leg": "3 firmas · 4 entremeios"
+},
+{
+"nome": "Exu Mangueira",
+"pad": [
+[
+"cri-verde",
+8,
+5
+],
+[
+"cri-preto",
+8,
+2
+],
+[
+"cri-vermelho",
+8,
+5
+]
+],
+"ents": [
+[
+0.48,
+"con-frisada-verde"
+],
+[
+0.76,
+"con-frisada-verde"
+]
+],
+"firma": "fir-verde-murano",
+"nf": 1,
+"ping": {
+"c": "pin-tridente-reto-dourado"
+},
+"leg": "1 firma · 4 entremeios"
+},
+{
+"nome": "Exu Morcego",
+"pad": [
+[
+"cri-grafite",
+8,
+6
+],
+[
+"cri-vermelho-tr",
+8,
+1
+],
+[
+"cri-preto",
+8,
+2
+],
+[
+"cri-vermelho-tr",
+8,
+1
+]
+],
+"ents": [
+[
+0.48,
+"con-preta-aro-prata"
+],
+[
+0.76,
+"con-preta-aro-prata"
+]
+],
+"firma": "fir-prata-trabalhada",
+"nf": 3,
+"ping": {
+"c": "pin-morcego"
+},
+"leg": "3 firmas · 4 entremeios"
+},
+{
+"nome": "Sete Porteiras",
+"pad": [
+[
+"cri-preto",
+8,
+6
+],
+[
+"cri-vermelho-tr",
+8,
+4
+]
+],
+"ents": [
+[
+0.48,
+"con-barril-dourado"
+],
+[
+0.76,
+"con-barril-dourado"
+]
+],
+"firma": "fir-preta-riscos-verm",
+"nf": 5,
+"ping": {
+"c": "pin-cadeado",
+"e": "pin-chave"
+},
+"leg": "5 firmas · 4 entremeios"
+}
+]

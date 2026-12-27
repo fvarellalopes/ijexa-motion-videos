@@ -1,0 +1,211 @@
+// Filme "Personalize a sua guia": cada quadro é função só do tempo. As peças vêm do montador 3D do site; o fio segue a foto da loja.
+import * as THREE from 'three';
+import { FORMAS, material, estudio, giro } from './formas.js';
+import { Cena, relevo, matPing, rgb } from './cena.js';
+import { carrega, porId, espessura, usaFormas, vazio, seqDe, CATALOGO, hFirma, fixo } from './estado.js';
+import { FEIXE } from './feixe.js';
+import FOTO5 from './foto5.json';
+import MARCAS from './marcas5.json';
+const V = (x = 0, y = 0, z = 0) => new THREE.Vector3(x, y, z), cl = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x)), lerp = (a, b, t) => a + (b - a) * t;
+const su = u => { u = cl(u); return u * u * u * (u * (6 * u - 15) + 10); }, sai = u => 1 - (1 - cl(u)) ** 3, ent = u => cl(u) ** 2.2, passa = (t, a, d) => cl((t - a) / d);
+const quica = u => { u = cl(u); const c = 1.7; return 1 + (c + 1) * (u - 1) ** 3 + c * (u - 1) ** 2; };
+const acaso = (i, k = 0) => { const x = Math.sin(i * 127.1 + k * 311.7) * 43758.5453; return x - Math.floor(x); };
+const W = 1080, H = 1920, Y = V(0, 1, 0), CREME = '#fffdf8', TINTA = '#3a2210', VERM = '#ad1520', BASE = '/assets/montador/';
+
+// ---------- a guia: 201 lugares no fio; cada lugar passa por quatro estados ----------
+const O = 'cri-dourado', T_ = 'cri-vermelho-tr', P_ = 'cri-preto', R_ = 'cri-vermelho', MED = 'con-medalha-exu', BOL = 'con-metal-dourada';
+const meiaD = () => { const l = []; for (let i = 0; i < 6; i++) l.push(O, P_, P_, P_, T_, P_, P_, P_); l.push(O, MED); for (let i = 0; i < 5; i++) l.push(O, P_, P_, P_, T_, P_, P_, P_); l.push(O, BOL, O, P_, P_, P_, P_, O); return l; };
+const LUG = []; { const m = meiaD(), D = [...m, BOL, ...m.slice().reverse()]; for (const d of D) if (d === MED) { LUG.push({ c: P_, d: null, med: 1 }, { c: T_, d: MED, med: 1 }, { c: P_, d: null, med: 1 }); } else if (d === BOL) LUG.push({ c: T_, d: BOL, bol: 1 }); else LUG.push({ c: d, d }); }
+const NL = LUG.length, MEIO = (NL - 1) / 2; LUG.forEach((x, i) => { const g = Math.abs(Math.floor((i - MEIO + 3) / 7)); x.a = g % 2 ? P_ : R_; x.b = [T_, P_, O][g % 3]; }); 
+const HERO = 4; // a conta que troca na abertura
+LUG.slice(0, 9).forEach((x, i) => { x.a = i < 8 ? R_ : P_; });
+const MEDS = LUG.map((x, i) => x.d === MED ? i : -1).filter(i => i >= 0), BOLS = LUG.map((x, i) => x.bol ? i : -1).filter(i => i >= 0);
+
+// ---------- caminho do fio ----------
+const NP = FOTO5.p.length, HF = 20.8; let Lf = 0;
+const pxmm = () => Lf / FOTO5.L, cx0 = 516, cy0 = 640;
+function em(s, o, t = V()) { const m = FOTO5.meio, f = ((s / LA) % 1 + 1) % 1, u = f < .5 ? f * 2 * m : m + (f - .5) * 2 * (NP - m), at = u => { const i = Math.floor(u) % NP, a = FOTO5.p[(i + NP) % NP], b = FOTO5.p[(i + 1 + NP) % NP], k = u - Math.floor(u); return [(a[0] + (b[0] - a[0]) * k - cx0) * K, -(a[1] + (b[1] - a[1]) * k - cy0) * K]; }; const p = at(u), a = at(u + 3 + NP), b = at(u - 2 + NP); o.set(p[0], p[1], 0); t.set(a[0] - b[0], a[1] - b[1], 0).normalize(); return t; }
+let LA = 1, K = 1;
+
+// ---------- cena ----------
+let r, s, cam, luz, g, malhas = new Map(), fotos = {}, linha, ping = {}, gl, cv, x2, IMG = {}, C, TT, VER, bra;
+const SS = 2, WT = 230, DT = 150, ESC = { 'pin-tridente-setas': .87, 'pin-cadeado': .84, 'pin-exu-figura': .95, 'pin-medalhao-tridentes': .92 };
+function malha(forma, acab) { const k = forma + '/' + acab; let m = malhas.get(k); if (!m) { const geo = FORMAS[forma].geo(); geo.setAttribute('aColor', new THREE.InstancedBufferAttribute(new Float32Array(1200 * 3), 3)); m = new THREE.InstancedMesh(geo, material(acab, forma, false), 1200); m.frustumCulled = false; m.count = 0; g.add(m); malhas.set(k, m); } return m; }
+async function molde(id) { const P = porId.get(id), [d, tex] = await Promise.all([fetch(`${BASE}pin/${id}.json`).then(r => r.json()), new THREE.TextureLoader().loadAsync(`${BASE}pin/${id}.webp`)]); tex.colorSpace = THREE.SRGBColorSpace; tex.anisotropy = 16; return { P, d, tex }; }
+async function pecaFoto(id) { const { P, d, tex } = await molde(id), ge = d.giro ? giro(d.giro, P.prop) : relevo({ ...d, a: [d.t[0] / 2, d.t[1] / 2] }, P); if (!d.giro) ge.scale(1 / P.mm, 1 / P.mm, 1 / P.mm); const m = new THREE.InstancedMesh(ge, matPing(tex, P), 40); m.frustumCulled = false; m.count = 0; m.foto = 1; g.add(m); malhas.set(id, m); }
+const OURO = { color: 0xe2ad4a, metalness: 1, roughness: .25 };
+async function pingente(id) { const { P, d, tex } = await molde(id), G = new THREE.Group(), c = new THREE.MeshStandardMaterial(OURO), ge = relevo(d, P), mt = Object.assign(matPing(tex, P), { emissiveIntensity: .19, metalness: .72, roughness: .30, envMapIntensity: 1.25 }), corpo = new THREE.Mesh(ge, mt), alca = new THREE.Mesh(new THREE.TorusGeometry(4.6, 1.15, 16, 48), c), elo = new THREE.Mesh(new THREE.TorusGeometry(2.5, .55, 12, 36), c); alca.rotation.order = 'ZYX'; alca.scale.z = 1.4; G.add(alca, elo, corpo); corpo.rotation.z = ge.userData.prumo; G.userData = { alca, elo, corpo, alto: ge.userData.alto, prumo: ge.userData.prumo }; G.visible = false; g.add(G); ping[id] = G; }
+
+const M4 = new THREE.Matrix4(), Q = new THREE.Quaternion(), Q2 = new THREE.Quaternion(), S = V(), a_ = V(), b_ = V(), e_ = V(), p_ = V(), c_ = V(), d_ = V();
+const claro = new Map(); const corDe = id => { if (!claro.has(id)) { const c = rgb(porId.get(id)).clone(); if (id === O) c.setRGB(230 / 255, 160 / 255, 50 / 255, THREE.SRGBColorSpace); if (id === P_ || id === 'fir-preta') c.setRGB(.0034, .0036, .0052); claro.set(id, c); } return claro.get(id); };
+function bota(id, mm, pos, q, esc = 1) { const p = porId.get(id), ft = p.forma === 'foto' || p.forma === 'giro', m = ft ? malhas.get(id) : malha(p.forma, p.acab); if (esc <= .005) return; const j = m.count++; m.setMatrixAt(j, M4.compose(pos, q, S.setScalar(mm * esc))); if (!ft) corDe(id).toArray(m.geometry.attributes.aColor.array, j * 3); }
+const deFrente = (tan, o, inv) => { a_.copy(tan); if (inv) a_.negate(); e_.set(0, 0, 1); b_.crossVectors(a_, e_).normalize(); e_.crossVectors(b_, a_); M4.makeBasis(b_, a_, e_); return o.setFromRotationMatrix(M4); };
+const larg = id => id ? espessura(id, id === MED ? 16 : 8) : 0, mmDe = id => id === MED ? 16 : 8;
+
+// estado da guia em t: p = { hero, cor, seq, med, fir, pc, pe, pd, fios, foto }
+function guia(t, p) {
+  for (const m of malhas.values()) m.count = 0;
+  // 1. largura de cada lugar e posição no fio
+  const L = [], fios = p.fios || 0; let soma = HF;
+  LUG.forEach((x, i) => { const c = larg(x.c); let w = c; if (x.med) { const ab = su(p.med / .45), fe = su((p.med - .62) / .3), meio = x.d ? 1 : 0; w = meio ? lerp(lerp(c, 23, ab), larg(MED), fe) : lerp(c, 0, ab); } else if (x.bol) w = lerp(c, larg(BOL), su(p.med)); L.push(w); soma += w; });
+  LA = soma; K = (LFIM / FOTO5.L); const esc = soma / LFIM; // o desenho do fio fica parado; a folga some no conjunto
+  let q = HF / 2; const s0 = L.map(w => { const c = q + w / 2; q += w; return c; });
+  // 2. encaixe na foto: puxa cada conta para o lugar que ela tem na peça da loja
+  const kf = p.foto || 0; if (kf > 0) s0.forEach((s, i) => { s0[i] = lerp(s, WARP(s / soma) * soma, kf); });
+  const pancada = (i0, k, amp = 1) => { if (k <= 0 || k >= 1) return () => 0; const o = Math.sin(k * 16) * Math.exp(-k * 5) * amp; return i => { const d = i - i0; return d ? Math.sign(d) * o * Math.exp(-Math.abs(d) / 4) : 0; }; };
+  const ph = pancada(HERO, p.heroBate, 1.3), pm = pancada(MEDS[0], p.medBate, 1.6), pf = pancada(-1, p.firBate, 1.4);
+  const tan = V();
+  for (let i = 0; i < NL; i++) {
+    const x = LUG[i], u = i / (NL - 1); let id = x.a, hop = 0, gira = i * .8, ds = 0, lado = 0, e = 1;
+    if (i === HERO && p.hero > 0) id = O;
+    const onda = (w, d) => cl((w * (1 + d) - u) / d);
+    const w1 = onda(p.cor, .10), w2 = onda(p.seq, .22);
+    if (w1 > 0) { if (w1 > .5) id = x.b; hop = Math.sin(Math.PI * w1) * 11; gira += su(w1) * Math.PI * 2; e = 1 - .22 * Math.sin(Math.PI * w1); }
+    if (w2 > 0) { const h = Math.sin(Math.PI * w2); if (w2 > .5) id = x.c; hop = h * (15 + 14 * acaso(i, 1)); lado = h * (acaso(i, 2) - .5) * 26; ds = h * (acaso(i, 3) - .5) * 44; gira += su(w2) * Math.PI * (2 + 2 * Math.floor(acaso(i, 4) * 2)); e = 1 - .12 * h; }
+    if (w2 >= 1) id = x.c; 
+    let s = s0[i] + ds + ph(i) + pm(i) + pf(i) - (i > NL / 2 ? pf(i - NL) * 0 : 0); em(s, p_, tan); a_.copy(tan);
+    b_.set(-tan.y, tan.x, 0); p_.addScaledVector(b_, lado); p_.z += hop;
+    if (i === HERO && p.hero >= 0 && p.hero < 1 && w1 <= 0) { // a vermelha salta, a dourada chega
+      const o = p.hero0, n = p.hero; Q.setFromUnitVectors(Y, tan); Q2.setFromAxisAngle(Y, gira); Q.multiply(Q2);
+      if (o < 1) { c_.copy(p_); const k = ent(o); c_.x += 34 * o + 10 * k; c_.y += 18 * Math.sin(o * 2.2) - 46 * k; c_.z += 46 * sai(o); Q2.setFromAxisAngle(d_.set(.4, .7, .3).normalize(), o * 7); d_.copy(c_); bota(R_, 8, d_, Q.clone().premultiply(Q2)); }
+      if (n > 0) { const k = 1 - sai(n); c_.copy(p_); c_.x += 60 * k; c_.y += 26 * k; c_.z += 70 * k; Q.setFromUnitVectors(Y, tan); Q2.setFromAxisAngle(d_.set(.2, .9, .4).normalize(), k * 6); bota(O, 8, c_, Q.premultiply(Q2)); }
+      continue;
+    }
+    if (x.med && p.med > 0) { // as três contas do meio saem e entra a medalha
+      const so = passa(p.med, 0, .5); if (so < 1) { c_.copy(p_); const k = sai(so), v = (i - (x.d ? i : i)) ; c_.addScaledVector(b_.set(-tan.y, tan.x, 0), (acaso(i, 5) - .5) * 60 * k + 14 * k); c_.y -= 40 * so * so; c_.z += 60 * k; Q.setFromAxisAngle(d_.set(acaso(i, 6), .6, acaso(i, 7)).normalize(), so * 6 + i); bota(x.c, 8, c_, Q, 1 - ent(so)); }
+      if (x.d) { const n = passa(p.med, .42, .5), k = 1 - sai(n); if (n > 0) { deFrente(tan, Q, tan.y < 0); Q2.setFromAxisAngle(d_.copy(tan), k * Math.PI * 2.0); c_.copy(p_); c_.z += 85 * k; c_.addScaledVector(b_.set(-tan.y, tan.x, 0), 18 * k); bota(MED, 16, c_, Q.premultiply(Q2)); } } continue;
+    }
+    if (x.bol && p.med > .5) id = BOL; const mm = mmDe(id), rr = fios > 0 && id !== BOL ? fios : 0;
+    if (rr) { const F = FEIXE[3], Rr = mm * F[0] * rr, w = Math.PI * 2 / (mm * 12); b_.set(-tan.y, tan.x, 0); for (let k = 0; k < 3; k++) { const a = k / 3 * Math.PI * 2 + s * w; c_.copy(p_).addScaledVector(b_, Math.cos(a) * Rr); c_.z += Math.sin(a) * Rr; c_.addScaledVector(tan, ((k * .382) % 1 - .5) * L[i] * rr); d_.copy(tan).addScaledVector(b_, -Math.sin(a) * Rr * w); d_.z += Math.cos(a) * Rr * w; d_.normalize(); Q.setFromUnitVectors(Y, d_); Q2.setFromAxisAngle(Y, gira + k); bota(id, mm, c_, Q.multiply(Q2)); } continue; }
+    Q.setFromUnitVectors(Y, tan); Q2.setFromAxisAngle(Y, gira); bota(id, mm, p_, Q.multiply(Q2), e);
+  }
+  // firma
+  em(0, p_, tan); const fo = p.fir0, fn = p.fir; if (fo < 1) { const k = sai(fo); c_.copy(p_); c_.y -= 40 * k + 60 * ent(fo); c_.z += 50 * k; c_.x -= 6 * k; Q.setFromUnitVectors(Y, tan); Q2.setFromAxisAngle(d_.set(.3, .4, 1).normalize(), k * 1.7); bota('fir-preta', 10.8, c_, Q.premultiply(Q2), 1 - ent(fo) * .999); }
+  if (fn > 0) { const k = 1 - sai(fn); c_.copy(p_); c_.y -= 52 * k; c_.x += 26 * k; c_.z += 60 * k; deFrente(tan, Q, 1); Q2.setFromAxisAngle(d_.copy(tan), k * Math.PI * 2.4); Q.premultiply(Q2); Q2.setFromAxisAngle(d_.set(0, 0, 1), -k * 1.1); bota('fir-preta-vermelho', 11.2, c_, Q.premultiply(Q2)); }
+  for (const m of malhas.values()) { m.visible = m.count > 0; m.instanceMatrix.needsUpdate = true; if (!m.foto) m.geometry.attributes.aColor.needsUpdate = true; }
+  // pingentes
+  for (const G of Object.values(ping)) G.visible = false;
+  const pende = (id, i, chega, sair, lado, repouso, tl, raio = 4.3) => {
+    if (chega <= 0 || sair >= 1) return; const G = ping[id], u = G.userData; G.visible = true; em(s0[i], p_, tan); const k = 1 - sai(chega), rg = lerp(raio, 8.6, fios), bal = Math.exp(-Math.max(0, t - tl) * 2.1) * Math.sin((t - tl) * 8.5) * (t > tl ? .42 : 0) + .012 * Math.sin(t * 1.7 + i);
+    G.position.copy(p_); G.position.x += (lado * 70 + 20) * k; G.position.y -= 70 * k; G.position.z += 90 * k + (lado ? 2.5 : 0); G.rotation.set(k * .5, lado * 1.3 * k + k * 1.6, repouso + bal - k * .5);
+    if (sair > 0) { G.position.y -= 210 * ent(sair) - 8 * Math.sin(Math.min(1, sair * 4) * Math.PI); G.position.z += 40 * sai(sair); G.rotation.z += sair * 1.3; G.rotation.y += sair * 1.2; }
+    const a = Math.atan2(tan.y, tan.x) - G.rotation.z; u.alca.rotation.set(0, Math.PI / 2, a); u.alca.scale.set(rg / 4.6, rg / 4.6, 1.4); u.elo.position.y = -rg - 2.2; u.elo.rotation.y = Math.PI / 2.4; u.corpo.position.y = -rg - 3.4; u.corpo.scale.setScalar(ESC[id]);
+  };
+  pende('pin-medalhao-tridentes', MEIO, 1, p.mo, 0, 0, -9);
+  pende('pin-tridente-setas', MEIO, p.pc, 0, 0, 0, p.tc); pende('pin-exu-figura', BOLS[0], p.pd, 0, 1, .10, p.td); pende('pin-cadeado', BOLS[2], p.pe, 0, -1, -.10, p.te);
+}
+let LFIM = 1, WARP = f => f;
+function fazWarp() { // posição de cada dourada e vermelha: no modelo e na foto
+  let q = HF / 2; const m = { O: [], V: [] }; const D = LUG.filter(x => x.d); for (const x of D) { const w = larg(x.d); if (x.d === O) m.O.push(q + w / 2); if (x.d === T_) m.V.push(q + w / 2); q += w; } LFIM = q + HF / 2; q = LFIM;
+  const mm = [...m.O.map(v => v / q), ...m.V.map(v => v / q)].sort((a, b) => a - b), ff = [...MARCAS.O, ...MARCAS.V], pares = [[0, 0]]; const meio = FOTO5.meio / NP; const nor = f => f < meio ? f / meio / 2 : .5 + (f - meio) / (1 - meio) / 2; // mesmo parâmetro de em()
+  const fv = MARCAS.V.map(nor).sort((a, b) => a - b), mv = m.V.map(v => v / q); if (fv.length === mv.length) mv.forEach((v, i) => pares.push([v, fv[i]])); else console.log('vermelhas', fv.length, mv.length);
+  pares.push([1, 1]); const c = pares.length; const xs = pares.map(p => p[0]), ys = pares.map(p => p[1]); WARP = f => { f = ((f % 1) + 1) % 1; let i = 0; while (i < c - 2 && xs[i + 1] < f) i++; return lerp(ys[i], ys[i + 1], (f - xs[i]) / (xs[i + 1] - xs[i])); };
+}
+
+// ---------- câmera: enquadra um ponto (mm) com largura w (mm); dy = onde o ponto cai na tela, em px a partir do centro ----------
+function camera(c) { const D = c.w * (H / W) / 2 / Math.tan(cam.fov * Math.PI / 360), o = V(c.x, c.y, c.z || 0); cam.position.set(o.x + Math.sin(c.yaw) * Math.cos(c.pit) * D, o.y + Math.sin(c.pit) * D, o.z + Math.cos(c.yaw) * Math.cos(c.pit) * D); cam.up.set(Math.sin(c.rol || 0), Math.cos(c.rol || 0), 0); cam.near = Math.max(3, D * .05); cam.far = D + 2500; cam.lookAt(o); cam.setViewOffset(W, H, 0, -(c.dy || 0), W, H); cam.updateProjectionMatrix(); luz.position.set(.5 + Math.sin(c.yaw) * .8, 1, 1.2); }
+const mist = (a, b, u) => { const o = {}; for (const k of ['x', 'y', 'z', 'w', 'yaw', 'pit', 'rol', 'dy']) o[k] = k === 'w' ? Math.exp(lerp(Math.log(a.w), Math.log(b.w), u)) : lerp(a[k] || 0, b[k] || 0, u); return o; };
+function trilho(t, ks) { if (t <= ks[0][0]) return ks[0][1]; for (let i = 0; i < ks.length - 1; i++) if (t < ks[i + 1][0]) return mist(ks[i][1], ks[i + 1][1], su((t - ks[i][0]) / (ks[i + 1][0] - ks[i][0]))); return ks[ks.length - 1][1]; }
+
+// ---------- texto ----------
+const F = (n, t) => `${t}px ${n === 's' ? 'Titulo' : 'Texto'}`;
+function escreve(t, a, z, txt, y, tam, o = {}) { if (t < a || t > z) return; const u = sai((t - a) / .42), v = o.fica ? 0 : ent((t - z + .22) / .22), n = o.f || 's'; x2.save(); x2.globalAlpha = u * (1 - v); x2.font = F(n, tam); x2.fillStyle = o.cor || TINTA; x2.textAlign = o.al || 'center'; x2.textBaseline = 'alphabetic'; const x = o.x ?? W / 2; txt.split('\n').forEach((l, i) => x2.fillText(l, x, y + i * tam * 1.1 + (1 - u) * 34)); x2.restore(); }
+function selo(t, a, z, n) { if (t < a || t > z) return; const e = quica((t - a) / .4) * (1 - ent((t - z + .2) / .2)); if (e <= 0) return; x2.save(); x2.translate(W / 2, 262); x2.scale(e, e); x2.fillStyle = VERM; x2.beginPath(); x2.arc(0, 0, 74, 0, 7); x2.fill(); x2.fillStyle = '#fff'; x2.font = F('s', 104); x2.textAlign = 'center'; x2.fillText(n, 0, 36); x2.restore(); }
+function balao(t, a, z, txt) { if (t < a || t > z) return; const e = quica((t - a) / .4), v = ent((t - z + .2) / .2); x2.save(); x2.globalAlpha = 1 - v; x2.translate(W / 2, 300); x2.scale(e, e); x2.font = F('n', 56); const w = x2.measureText(txt).width / 2 + 46; x2.shadowColor = 'rgba(70,40,15,.20)'; x2.shadowBlur = 34; x2.shadowOffsetY = 12; x2.fillStyle = '#fff'; x2.beginPath(); x2.roundRect(-w, -62, 2 * w, 124, 40); x2.moveTo(-w + 90, 60); x2.lineTo(-w + 96, 108); x2.lineTo(-w + 150, 60); x2.fill(); x2.shadowColor = 'transparent'; x2.fillStyle = TINTA; x2.textAlign = 'center'; x2.fillText(txt, 0, 20); x2.restore(); }
+
+// ---------- roteiro ----------
+let E;
+function eventos() {
+  const c = TT.c, e = { dur: TT.dur }; const A = id => c[id].a, B = id => c[id].b;
+  e.heroSai = A('1a') + .5; e.hero = B('1a') - .28; e.abre = A('1b') - .05; e.cor = B('2a') - .25; e.corD = 1.55; e.seq = A('3b') + .02; e.seqD = 2.0;
+  e.med = A('4b') + .15; e.medD = 1.5; e.medCai = e.med + e.medD * .80; e.firSai = A('5b') - .05; e.fir = A('5b') + .72; e.mo = B('6a') - .62; e.pc = A('6b') + .55; e.pe = A('6b') + 1.2; e.pd = A('6b') + 1.72;
+  e.fios = A('7b') + .56; e.bra = A('7b') + 1.08; e.volta = A('8a') - .22; e.ff = A('8a') + (B('8a') - A('8a')) * .52; e.ffD = 1.15; e.foto = A('8b') + .12; e.perto = A('9a') - .28; e.fim = A('10a') - .30; E = e;
+}
+const chega = (t, x, d = .5) => passa(t, x - d, d); // termina de chegar em x
+function estado(t) {
+  const e = E, p = { hero0: 0, hero: 0, heroBate: 0, cor: 0, seq: 0, med: 0, medBate: 0, fir0: 0, fir: 0, firBate: 0, mo: 0, pc: 0, pe: 0, pd: 0, tc: 1e9, te: 1e9, td: 1e9, fios: 0, foto: 0 };
+  if (t < e.volta) { Object.assign(p, { hero0: passa(t, e.heroSai, .62), hero: t < e.hero - .42 ? (t > e.heroSai ? 1e-6 : 0) : Math.max(1e-6, chega(t, e.hero, .42)), heroBate: passa(t, e.hero, .9), cor: passa(t, e.cor, e.corD), seq: passa(t, e.seq, e.seqD), med: passa(t, e.med, e.medD), medBate: passa(t, e.medCai, .9), fir0: passa(t, e.firSai, .55), fir: chega(t, e.fir, .55), firBate: passa(t, e.fir, .9), mo: passa(t, e.mo, .75), pc: chega(t, e.pc, .5), pe: chega(t, e.pe, .45), pd: chega(t, e.pd, .45), tc: e.pc, te: e.pe, td: e.pd, fios: su((t - e.fios + .1) / .38) }); }
+  else if (t < e.fim) { const q = (t - e.ff) / e.ffD; Object.assign(p, { cor: cl(q / .42), seq: cl((q - .2) / .5), med: cl((q - .42) / .42), fir0: cl((q - .5) / .2), fir: cl((q - .58) / .28), mo: cl((q - .4) / .4), pc: cl((q - .62) / .26), pe: cl((q - .70) / .24), pd: cl((q - .76) / .24), tc: e.ff + e.ffD * .88, te: e.ff + e.ffD * .94, td: e.ff + e.ffD, foto: su((q - .7) / .4), hero: 0 }); }
+  else Object.assign(p, { cor: 1, seq: 1, med: 1, fir0: 1, fir: 1, mo: 1, pc: 1, pe: 1, pd: 1, tc: -9, te: -9, td: -9 });
+  return p;
+}
+const pt = i => { const q = estado(0); let s = HF / 2; for (let j = 0; j < i; j++) s += larg(LUG[j].c); LA = HF + LUG.reduce((a, x) => a + larg(x.c), 0); K = LFIM / FOTO5.L; const o = V(); em(s + larg(LUG[i].c) / 2, o); return o; };
+let KS;
+function cameras() {
+  const e = E, h = pt(HERO), m = pt(MEDS[0]), m0 = pt(MEIO), br = pt(Math.round(NL * .60)); K = LFIM / FOTO5.L; const f = V(); em(0, f);
+  const tudo = (yaw, pit = .02, w = WT, dy = DT) => ({ x: 0, y: 0, w, yaw, pit, dy }); // guia inteira
+  e.br = br;
+  KS = [[0, { x: h.x + 3, y: h.y - 2, w: 66, yaw: -.42, pit: .16, dy: 170 }], [e.hero + .25, { x: h.x + 2, y: h.y - 2, w: 58, yaw: -.12, pit: .10, dy: 170 }], [e.hero + 1.55, tudo(.16)], [e.cor + e.corD + .3, tudo(-.12)], [e.seq + e.seqD + .15, tudo(.14, .05)],
+    [e.med + .1, { x: m.x, y: m.y, w: 92, yaw: .34, pit: .10, dy: 130 }], [e.medCai + .75, { x: m.x, y: m.y, w: 74, yaw: -.10, pit: .04, dy: 130 }], [e.firSai + .02, { x: f.x, y: f.y - 14, w: 96, yaw: -.22, pit: .12, dy: 80 }], [e.fir + .55, { x: f.x, y: f.y - 14, w: 84, yaw: .16, pit: .06, dy: 80 }],
+    [e.mo + .15, { x: m0.x + 1, y: m0.y - 17, w: 128, yaw: -.20, pit: .05, dy: 120 }], [e.pd + .45, { x: m0.x + 1, y: m0.y - 17, w: 122, yaw: .14, pit: .03, dy: 120 }], [e.fios - .12, { x: br.x, y: br.y, w: 104, yaw: .20, pit: .04, dy: 120 }], [e.bra + .4, { x: br.x, y: br.y, w: 96, yaw: .02, pit: .04, dy: 120 }]];
+}
+const limpa = () => { x2.setTransform(1, 0, 0, 1, 0, 0); x2.globalAlpha = 1; x2.filter = 'none'; x2.globalCompositeOperation = 'source-over'; x2.fillStyle = CREME; x2.fillRect(0, 0, W, H); const gr = x2.createRadialGradient(W / 2, 1000, 200, W / 2, 1000, 1150); gr.addColorStop(0, 'rgba(255,255,255,1)'); gr.addColorStop(.55, 'rgba(255,253,248,1)'); gr.addColorStop(1, 'rgba(244,234,216,1)'); x2.fillStyle = gr; x2.fillRect(0, 0, W, H); };
+function sombra(fonte, w, alfa = 1) { const k = cl(150 / w, .45, 2.2); x2.save(); x2.globalAlpha = alfa; x2.imageSmoothingQuality = 'high'; x2.filter = `drop-shadow(${5 * k}px ${13 * k}px ${13 * k}px rgba(74,44,16,.30))`; x2.drawImage(fonte, 0, 0, W, H); x2.restore(); }
+function braja(t) { const u = t - E.bra, c = bra, w = lerp(116, 104, su(u / 1.6)); c.passo(16, true); const B = c.B, i = Math.round(B.length * .60), b = B[Math.min(B.length - 1, i)]; camera({ x: b.x + 4, y: b.y, z: 0, w, yaw: lerp(-.2, .1, su(u / 1.7)), pit: .04, dy: 120 }); c.r.render(c.s, cam); return w; }
+function desenha(t) {
+  limpa(); const e = E, noBra = t >= e.bra && t < e.volta; let c, larga;
+  if (noBra) { larga = braja(t); sombra(bra.canvas, larga); }
+  else if (t < e.perto + .3 || t >= e.fim) {
+    const p = estado(t); guia(t, p);
+    if (t < e.volta) c = trilho(t, KS); else if (t < e.fim) { const u = su((t - e.ff - .2) / 1.1); c = { x: 0, y: 0, w: WT, yaw: lerp(-.16, 0, u), pit: lerp(.03, 0, u), dy: DT }; } else { const u = (t - e.fim) / (e.dur - e.fim); c = { x: 0, y: 0, w: 405, yaw: lerp(-.62, .42, su(u * .9 + .02)), pit: .05, dy: -135 }; }
+    camera(c); larga = c.w; r.render(s, cam); sombra(gl, larga);
+  }
+  const veu = noBra ? 1 : t < e.volta ? su((t - (e.seq + e.seqD + .3)) / .7) : 0; if (veu > 0) { const vb = noBra ? 90 : 0, q = x2.createLinearGradient(0, 430 + vb, 0, 760 + vb); q.addColorStop(0, `rgba(255,253,248,${.97 * veu})`); q.addColorStop(.35, `rgba(255,253,248,${.9 * veu})`); q.addColorStop(1, 'rgba(255,253,248,0)'); x2.fillStyle = q; x2.fillRect(0, 0, W, 860); }
+  // corte rápido com um risco de luz, para o brajá e na volta
+  for (const x of [e.bra, e.volta]) { const u = (t - x) / .2; if (u > -1 && u < 1) { x2.save(); x2.globalAlpha = .9 * (1 - Math.abs(u)); x2.fillStyle = '#fffaf0'; x2.fillRect(0, 0, W, H); x2.restore(); } }
+  if (t >= e.foto && t < e.perto + .3) { // a guia em 3D vira a foto, no mesmo lugar
+    const zo = 1 + .075 * Math.pow(cl((t - e.foto - .85) / 2.2), 1.3), k = K * W / WT * zo, im = IMG.inteira, w = im.width * k, h = im.height * k, x = W / 2 - cx0 * k, y = H / 2 + DT - cy0 * k + 30 * (zo - 1), u = su((t - e.foto) / .85), f = lerp(-250, H + 250, u), a = x2.createLinearGradient(0, f - 190, 0, f + 10); a.addColorStop(0, 'rgba(0,0,0,1)'); a.addColorStop(1, 'rgba(0,0,0,0)');
+    const q = IMG.cv ||= new OffscreenCanvas(W, H), z = q.getContext('2d'); z.globalCompositeOperation = 'source-over'; z.clearRect(0, 0, W, H); z.fillStyle = CREME; z.fillRect(0, 0, W, H); const gr = z.createRadialGradient(W / 2, 1000, 200, W / 2, 1000, 1150); gr.addColorStop(0, '#ffffff'); gr.addColorStop(.55, CREME); gr.addColorStop(1, '#f4ead8'); z.fillStyle = gr; z.fillRect(0, 0, W, H); z.globalCompositeOperation = 'multiply'; z.imageSmoothingQuality = 'high'; z.drawImage(im, x, y, w, h); z.globalCompositeOperation = 'destination-in'; z.fillStyle = a; z.fillRect(0, 0, W, H); x2.drawImage(q, 0, 0);
+    if (u > 0 && u < 1) { const b = x2.createLinearGradient(0, f - 150, 0, f + 40); b.addColorStop(0, 'rgba(255,226,160,0)'); b.addColorStop(.7, 'rgba(255,232,178,.75)'); b.addColorStop(1, 'rgba(255,226,160,0)'); x2.fillStyle = b; x2.fillRect(0, f - 150, W, 190); }
+  }
+  if (t >= e.perto && t < e.fim + .3) { const u = (t - e.perto) / (e.fim - e.perto), a = su((t - e.perto) / .35) * (1 - (t > e.fim ? su((t - e.fim) / .3) : 0)); x2.save(); x2.globalAlpha = a; x2.fillStyle = CREME; x2.fillRect(0, 0, W, H); const im = IMG.perto, z = lerp(1, 1.05, u), w = W * z, h = w * im.height / im.width, y = lerp(-120, -172, u); x2.save(); x2.globalCompositeOperation = 'source-over'; x2.drawImage(im, (W - w) / 2, y, w, h); const b = x2.createLinearGradient(0, 1130, 0, 1225); b.addColorStop(0, 'rgba(255,253,248,0)'); b.addColorStop(1, CREME); x2.fillStyle = b; x2.fillRect(0, 1130, W, H); x2.restore(); x2.restore(); }
+  if (t >= e.fim && t < e.fim + .3) { /* a guia volta por cima da foto que sai */ }
+  textos(t);
+}
+function textos(t) {
+  const e = E, c = TT.c, A = id => c[id].a, B = id => c[id].b;
+  balao(t, -.4, e.hero - .12, 'Dá pra personalizar a minha guia?'); 
+  escreve(t, e.hero - .1, A('1b') - .05, 'Dá!', 330, 170, { cor: VERM }); escreve(t, A('1b') - .02, A('2a') - .12, 'São 6 escolhas', 330, 118, { cor: VERM });
+  const cab = [['2', 'Cores', 'entra o dourado'], ['3', 'Sequência', 'as mesmas cores, em outra ordem'], ['4', 'Entremeios', 'as peças no meio das contas'], ['5', 'Firma', 'lisa ou com desenho'], ['6', 'Pingentes', 'muda o do meio, e cabe mais'], ['7', 'Número de fios', '']];
+  cab.forEach(([k, a, b], i) => { const t0 = A(k + 'a') - .06, z = i < 5 ? A(cab[i + 1][0] + 'a') - .10 : e.volta; selo(t, t0, z, i + 1); escreve(t, t0 + .10, z, a, 452, 112, { cor: VERM }); escreve(t, A(k + 'b') - .08, z, b, 522, 46, { f: 'n' }); });
+  const z7 = e.volta; escreve(t, A('7b') - .05, e.fios - .06, '1 fio', 540, 66, { cor: TINTA }); escreve(t, e.fios - .05, e.bra, '3 fios', 540, 66); escreve(t, e.bra, z7, '7 fios', 540, 66); escreve(t, e.bra + .05, z7, 'Brajá de Exu 7 Fios', 602, 44, { f: 'n' });
+  escreve(t, e.volta + .1, e.ff - .05, 'Começou assim', 330, 112); escreve(t, e.ff - .04, e.foto + .1, 'Ficou assim', 330, 112, { cor: VERM });
+  escreve(t, e.foto + .12, e.perto, 'Essa guia existe', 330, 112, { cor: VERM }); escreve(t, e.foto + .45, e.perto, 'Guia Premium Exu Tranca Ruas, feita à mão', 404, 44, { f: 'n' });
+  escreve(t, e.perto + .2, e.fim, 'Personalize\na sua guia', 1328, 118, { cor: VERM }); escreve(t, A('9a') + 1.3, e.fim, 'com a orientação da sua casa', 1530, 50, { f: 'n' }); escreve(t, A('9a') + 1.7, e.fim, 'A medida também pode mudar.', 1592, 36, { f: 'n' }); escreve(t, A('9a') + 1.7, e.fim, 'Mudanças podem alterar valor e prazo.', 1636, 36, { f: 'n' });
+  const f = e.fim, D = { fica: 1 }; escreve(t, f + .2, 99, 'O que você\nmudaria primeiro?', 262, 104, { ...D, cor: TINTA });
+  [['1', 'Cores'], ['2', 'Sequência'], ['3', 'Entremeios'], ['4', 'Firma'], ['5', 'Pingentes'], ['6', 'Fios']].forEach(([n, a], i) => { const t0 = f + .5 + i * .13, x = 190 + (i % 2) * 380, y = 1262 + Math.floor(i / 2) * 84; if (t < t0) return; const k = quica((t - t0) / .35); x2.save(); x2.translate(x, y - 17); x2.scale(k, k); x2.fillStyle = VERM; x2.beginPath(); x2.arc(0, 0, 31, 0, 7); x2.fill(); x2.fillStyle = '#fff'; x2.font = F('n', 40); x2.textAlign = 'center'; x2.fillText(n, 0, 14); x2.restore(); escreve(t, t0 + .05, 99, a, y, 50, { f: 'n', al: 'left', x: x + 48, fica: 1 }); });
+  const y = 1522, a = A('10b') - .1; const cta = (l, tam, w) => { if (t < a) return; const k = quica((t - a) / .4); x2.save(); x2.translate(W / 2 - 20, y + 18); x2.scale(k, k); x2.fillStyle = VERM; x2.beginPath(); x2.roundRect(-w / 2, -54, w, 108, 54); x2.fill(); x2.fillStyle = '#fff'; x2.font = F('n', tam); x2.textAlign = 'center'; x2.fillText(l, 0, tam * .34); x2.restore(); };
+  escreve(t, A('10a') + .1, a, 'Comenta o número', y + 38, 92, { cor: VERM });
+  if (VER === 'loja') { cta('Toca no link aqui embaixo', 54, 800); } else { cta('WhatsApp (46) 92000-2084', 54, 800); escreve(t, a + .25, 99, 'contasdeijexa.com.br', 1650, 44, { ...D, f: 'n' }); }
+  if (VER === 'loja') escreve(t, B('10b') - .5, 99, 'Laroyê, Exu!', 1662, 56, D); else escreve(t, B('10b') - .5, 99, 'Laroyê, Exu!', 1722, 52, D);
+}
+
+async function monta() {
+  const q = new URLSearchParams(location.search); VER = q.get('v') || 'loja'; TT = await fetch(`/tempo-${VER}.json`).then(r => r.json());
+  carrega(await fetch(BASE + 'catalogo.json').then(r => r.json())); usaFormas(FORMAS);
+  for (const [n, f] of [['Titulo', 'DMSerifDisplay-Regular.ttf'], ['Texto', 'NunitoSans-800.ttf']]) { const w = new FontFace(n, `url(/fontes/${f})`); await w.load(); document.fonts.add(w); }
+  IMG.inteira = await createImageBitmap(await fetch('/fotos/inteira.webp').then(r => r.blob())); IMG.perto = await createImageBitmap(await fetch('/fotos/perto.webp').then(r => r.blob()));
+  cv = document.createElement('canvas'); cv.width = W; cv.height = H; document.body.append(cv); x2 = cv.getContext('2d', { willReadFrequently: false });
+  gl = document.createElement('canvas'); r = new THREE.WebGLRenderer({ canvas: gl, antialias: true, alpha: true, preserveDrawingBuffer: true, powerPreference: 'high-performance' }); r.setPixelRatio(1); r.setSize(W * SS, H * SS, false); r.toneMapping = THREE.NeutralToneMapping; r.toneMappingExposure = 1.04; r.setClearColor(0xfffdf8, 0);
+  s = new THREE.Scene(); s.environment = estudio(r); cam = new THREE.PerspectiveCamera(20, W / H, 5, 9000); luz = new THREE.DirectionalLight(0xfff4e0, 1.7); s.add(luz); g = new THREE.Group(); s.add(g);
+  for (const i of [MED, 'fir-preta-vermelho']) await pecaFoto(i); for (const i of ['pin-medalhao-tridentes', 'pin-tridente-setas', 'pin-cadeado', 'pin-exu-figura']) await pingente(i);
+  fazWarp(); K = LFIM / FOTO5.L; LA = LFIM; linha = new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(FOTO5.p.filter((_, i) => i % 3 === 0).map(a => V((a[0] - cx0) * K, -(a[1] - cy0) * K, 0)), true), 1200, .5, 8, true), new THREE.MeshStandardMaterial({ color: 0xb98f45, roughness: .5, metalness: .4 })); g.add(linha);
+  // o brajá de 7 fios, montado pelo próprio montador
+  const cb = document.createElement('canvas'), cx = document.createElement('div'); cx.style.cssText = `width:${W}px;height:${H}px;position:absolute;left:0;top:0;visibility:hidden`; cx.append(cb); document.body.append(cx); bra = new Cena(cb, true, a => console.log('braja', a)); bra.leve = false; bra.acorda = () => {}; bra.quadro = () => {}; bra.r.setPixelRatio(1); bra.r.setSize(W * SS, H * SS, false); bra.W = W; bra.H = H;
+  const mo = CATALOGO.entidades.find(x => x.slug === 'exu').modelos.find(m => m.fonte === 'braja-de-exu-7-fios-guardiao-dos-caminhos'), d = vazio(); d.L = mo.L || 120; d.seq = seqDe(mo); d.rep = !mo.esp && !mo.volta; d.esp = !!mo.esp; d.firma = mo.firma; d.fios = mo.fios || 1; d.jeito = mo.jeito || 't'; d.nf = mo.nf || 1; d.corda = mo.corda || null; Object.assign(d.ping, mo.ping); bra.monta(d, { seco: true });
+  for (let k = 0; k < 60; k++) { bra.passo(16, true); await new Promise(r => setTimeout(r, 30)); }
+  eventos(); cameras();
+}
+// trechos rápidos: a imagem é a média de 7 instantes, como numa câmera
+const rapido = t => { const e = E; return [[0, .25], [e.heroSai, e.heroSai + .65], [e.hero - .42, e.hero + 1.6], [e.seq, e.seq + e.seqD + .1], [e.seq + e.seqD + .3, e.med + .1], [e.med, e.medCai + .1], [e.medCai + .75, e.firSai + 1.35], [e.fir + .55, e.mo + 1], [e.pc - .5, e.pd + .3], [e.pd + .45, e.fios + .4], [e.ff, e.ff + e.ffD + .4], [e.foto, e.foto + .9]].some(([a, z]) => t >= a - .02 && t <= z); };
+const manda = (u, b) => fetch(u, { method: 'POST', body: b });
+(async () => {
+  try {
+    await monta(); const q = new URLSearchParams(location.search), i = r.getContext(), dbg = i.getExtension('WEBGL_debug_renderer_info'); await manda('/log', 'placa: ' + (dbg ? i.getParameter(dbg.UNMASKED_RENDERER_WEBGL) : '?') + ' eventos ' + JSON.stringify(E));
+    if (q.get('q')) for (const t of q.get('q').split(',').map(Number)) { desenha(t); desenha(t); const b = await new Promise(r => cv.toBlob(r, 'image/png')); await manda(`/png?n=${VER}-${t.toFixed(2)}`, b); }
+    else { const n = Math.round(E.dur * 30), a = +(q.get('a') || 0), z = Math.min(n, +(q.get('z') || n)); const ac = new OffscreenCanvas(W, H).getContext('2d', { willReadFrequently: true });
+      let fila = Promise.resolve(); for (let f = a; f < z; f++) { const sub = rapido(f / 30) ? 7 : 1; for (let k = 0; k < sub; k++) { desenha(f / 30 + k / sub / 55); ac.globalAlpha = 1 / (k + 1); ac.drawImage(cv, 0, 0); } const dd = ac.getImageData(0, 0, W, H).data; await fila; fila = manda('/quadro', dd); if (f % 60 === 0) manda('/log', `quadro ${f}/${n}`); } await fila; }
+  } catch (e) { await manda('/log', 'ERRO ' + (e.stack || e)); }
+  await manda('/fim', 'x');
+})();
+addEventListener('error', e => manda('/log', 'ERRO ' + e.message));
