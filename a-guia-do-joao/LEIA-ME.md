@@ -1,0 +1,18 @@
+# A guia do João: vídeo inteiro (versão 1)
+
+História em 13 cenas, 100,5 s, vertical. Um boneco 3D feito por código recebe uma guia aberta e a história mostra por que ela chega assim. O personagem é inventado.
+
+## Arquivos
+- `src/historia.js`: o vídeo. Cada quadro depende só do tempo; as mudanças da guia (versão, nas mãos, no corpo, deitada) são eventos com hora marcada.
+- `src/boneco.js`: o boneco, feito pelo revisor de design da equipe.
+- `linha-joao.py`: começo de cada cena, hora de cada frase e legendas de uma a três palavras. Gera `site/tempo-joao.json`.
+- `som-joao.py`: voz, toque, efeitos e as trilhas da cena do terreiro.
+- `grava-joao.sh` e `junta-joao.sh`: gravação em 9 partes (3 por vez) e junção com o som.
+- `audio/falas-joao.json`: a narração. `legenda-do-post.md`: texto do post.
+
+## Para rodar
+Usa o motor do montador e o servidor de gravação da pasta `quem-e-a-sua-pombagira/` (cena.js, formas.js, estado.js, caminho.js, servidor.mjs, voz.py, toques). Precisa também dos arquivos do catálogo do montador, das fontes, da foto do final e dos sons, que não estão no repositório.
+`npx esbuild src/historia.js --bundle --format=esm --outfile=site/historia.js`, depois `node servidor.mjs hj pg=historia.html q=10,40,80` para imagens paradas ou `bash grava-joao.sh` para gravar.
+
+## Limites conhecidos
+O boneco não dobra as pernas, os fios soltos não balançam e vestir a guia é um corte. A mão de luz da cena 11 é desenho em duas dimensões.
