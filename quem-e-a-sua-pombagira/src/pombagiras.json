@@ -104,12 +104,6 @@
   "leg": "peça da nossa loja"
  },
  {
-  "nome": "Maria Navalha",
-  "real": "guia-premium-maria-navalha",
-  "leg": "peça da nossa loja",
-  "extra": 5
- },
- {
   "nome": "Pombagira Cigana",
   "foto": "d-cigana",
   "leg": "foto real · feita à mão"
@@ -298,7 +292,8 @@
   "ping": {
    "c": "pin-cruz-rosa-preta"
   },
-  "leg": "7 firmas · 4 entremeios"
+  "leg": "7 firmas · 4 entremeios",
+  "extra": 5
  },
  {
   "nome": "Maria Farrapo",
