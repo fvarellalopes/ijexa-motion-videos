@@ -1,6 +1,8 @@
 # A guia arrebentou. Descarta ou refaz?
 
-Vídeo de orientação com dois lados (casa do João: descarta; casa da Ana: refaz), 64,6 s, vertical. Roteiro aprovado em `como-fazer/roteiros-aprovados/a-guia-arrebentou.md`. **Estado em 28/12/2026:** versão 2 (62,0 s, sem a cena de abertura) entregue para aprovar; versão 3 (este código, com a cena em que a guia arrebenta) esperando a equipe.
+Vídeo de orientação com dois lados (casa do João: despacha; casa da Ana: refaz), 66,6 s, vertical. Roteiro em `como-fazer/roteiros-aprovados/a-guia-arrebentou.md`. **Estado em 28/12/2026:** versão 2 (62,0 s) entregue para aprovar; este código é a versão 4, esperando a equipe: cena de abertura em que a guia arrebenta e as falas das casas corrigidas a pedido da equipe ("despachada" no João; "descarregada, limpa, refeita e consagrada" na Ana).
+
+**Voz emendada:** quando só uma ou duas frases mudam, gera-se uma leitura inteira nova, cortam-se só essas frases e elas entram na leitura antiga (`audio/vozr/m.wav`, com os cortes novos em `cortes.json`). As outras frases ficam idênticas. Se uma fala crescer, as cenas que se comparam (João e Ana) crescem juntas.
 
 Para gravar, siga [`como-fazer/gravacao.md`](../como-fazer/gravacao.md). Aqui fica só o que é deste vídeo.
 
@@ -18,7 +20,7 @@ Para gravar, siga [`como-fazer/gravacao.md`](../como-fazer/gravacao.md). Aqui fi
 
 ## Como o filme é montado
 - **Cada quadro depende só do tempo.** `filme(t)` escolhe a cena por `TA.T` e desenha; por isso dá para gravar em partes e regravar só uma.
-- **Linha do tempo em dois andares.** `filme(t)` é o vídeo de 62 s. `filme2(t)` põe a cena de abertura (`cena0`, 4,0 s) na frente e chama `filme(t - 2,6)`. Para tirar a abertura, grave com `filme` e `F=1716; N=1860`.
+- **Linha do tempo em dois andares.** `filme(t)` é o vídeo sem a abertura (64 s). `filme2(t)` põe a cena de abertura (`cena0`, 4,0 s) na frente e chama `filme(t - 2,6)`. Para tirar a abertura, grave com `filme` e `F=1776; N=1920`.
 - **Cenas:** 0 guia arrebenta · 1 mesa com as contas · 2 ponta do fio · 3 João e Ana com a mão no peito, luz que desce e volta · 4 mãos juntam as contas, trouxinha · 5 casa do João · 6 casa da Ana, contas no fio novo · 7 tela dividida · 8 e 9 foto real e botão.
 - **Textos:** fala embaixo em pastilha creme (`TA.leg`, y 1500); texto fixo em cima em pastilha vinho (`TA.fixo`, y 215). Nada abaixo de 1.550 px e nada sobre conta, rosto ou foto.
 

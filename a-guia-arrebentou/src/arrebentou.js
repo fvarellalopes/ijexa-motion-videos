@@ -328,7 +328,7 @@ async function peito3(q, roupa) { limpa(); await guiaVelhaEm(q); guias(true); bo
 function terreiro(q, gesto) { limpa(); PL.gente.visible = true; PL.gente.material.opacity = .92; if (gesto) boneco(q, { e: SOLTO(-1), d: PEITO2 }, 'sereno', [.04, 0, .03], 'terreiro'); else { X.trouxa.visible = true; X.trouxa.position.set(0, -246, 196); X.trouxa.rotation.set(-.1, .6, 0); X.trouxa.scale.setScalar(1); boneco(q, { e: SEGURA(-1), d: SEGURA(1) }, 'entrega', [.07, 0, 0], 'terreiro'); } luzCena(TERREIRO); passe3D(CAM5); x2.drawImage(cb, 0, 0, W, H); }
 const ALT = { j: 560, t: 520 };
 function trouxaNaMesa() { MESA(X.trouxa); X.trouxa.position.set(0, X.yT, 400); X.trouxa.rotation.set(0, 3.5, 0); X.trouxa.scale.setScalar(1.15); luzCena({ kK: 2.3, kH: .95 }); deCima(462, ALT.t, 0, .82); }
-const JUNTA = [22.3, 24.0], ENFIA = [41.9, 44.0];
+const JUNTA = [22.3, 24.0], ENFIA = [43.9, 46.0];
 const QUADROS = { // nome: [tempo do quadro, desenho]
   '1': [0, () => { MESA(X.pano, X.c1, X.fio1); maosDeCima(ABERTA(-1), ABERTA(1), 4); luzCena({ kK: 2.2, kH: .95 }); deCima(404, 560); soltaMaos(); }],
   '2': [9.6, () => { MESA(X.pano, X.c1, X.fio1); luzCena({ kK: 2.3, kH: .95 }); deCima(X.ponta.z - 2, 150, X.ponta.x - 1, .3, .6); }],
@@ -341,7 +341,7 @@ const QUADROS = { // nome: [tempo do quadro, desenho]
 function junta(t) { const u = cl((t - JUNTA[0]) / (JUNTA[1] - JUNTA[0])), k = Math.round(su(u) * 16) / 16; MESA(X.pano, X.c4); X.junta(u); maosDeCima(CONCHA(-1, k), CONCHA(1, k), 86); luzCena({ kK: 2.2, kH: .95 }); deCima(409, ALT.j); soltaMaos(); }
 function enfiando(t) { MESA(X.pano, X.c6, X.fio6, X.agulha); X.enfia(cl((t - ENFIA[0]) / (ENFIA[1] - ENFIA[0])) * 2); luzCena({ kK: 2.3, kH: .95 }); deCima(424, 270, -9, .12); }
 // ---------- o filme: cada quadro depende só do tempo (dá para gravar em partes) ----------
-const CORTES_F = [15.3, 24.2, 33.0, 41.9, 44.0];
+const CORTES_F = [15.3, 24.2, 33.5, 43.9, 46.0];
 const mixP = (a, b, u) => { const o = mixB(a, b, u); if (a.longo !== undefined || b.longo !== undefined) o.longo = lerp(a.longo ?? 1, b.longo ?? 1, u); if (a.leque !== undefined || b.leque !== undefined) o.leque = lerp(a.leque ?? 0, b.leque ?? 0, u); if (b.lado !== undefined) o.lado = b.lado; return o; };
 const degrau = (u, n = 16) => Math.round(cl(u) * n) / n, RO = q => (q === AN ? A : J).ROSTOS, caraEntrega = q => ({ ...J.ROSTOS.neutro, ...(q === AN ? ENTREGA.A : ENTREGA.J) });
 let GV = null, ROLA = null;
@@ -360,12 +360,12 @@ async function cena3(t) { const q = t < 15.3 ? JO : AN, t0 = t < 15.3 ? TA.T[2] 
 function cena4(t) { ALT.j = lerp(566, 556, cl((t - 19) / 5.2)); ALT.t = lerp(532, 512, cl((t - 24.2) / 3.8)); if (t < 24.2) junta(t); else trouxaNaMesa(); }
 function cena7(t) { limpa(); luzCena(); const alt = lerp(1436, 1408, cl((t - TA.T[6]) / 5.6)), um = (q, roupa, dx) => { JO.g.visible = AN.g.visible = false; boneco(q, { e: SOLTO(-1), d: PEITO2 }, 'sereno', [.03, 0, .03], roupa); passe3D({ alt, y: -120, yaw: 0 }); x2.drawImage(cb, W * SS / 4, 0, W * SS / 2, H * SS, dx, 0, W / 2, H); }; um(JO, null, 0); um(AN, 'dia', W / 2); x2.fillStyle = '#fffaf0'; x2.fillRect(W / 2 - 4, 0, 8, H); }
 // cenas 5 e 6: a mesma coisa para os dois. Com a trouxinha até "fim"; depois, mão no peito
-function casa(q, t, t0, fim, gesto) { limpa(); PL.gente.visible = true; PL.gente.material.opacity = .92; const alt = lerp(1425, 1400, cl((t - t0) / 9)), cam = { ...CAM5, alt, y: CAM5.y - 700 + alt / 2 };   // a borda de baixo fica parada: sem lasca de sapato no começo, igual para os dois
+function casa(q, t, t0, fim, gesto) { limpa(); PL.gente.visible = true; PL.gente.material.opacity = .92; const alt = lerp(1425, 1400, cl((t - t0) / 10)), cam = { ...CAM5, alt, y: CAM5.y - 700 + alt / 2 };   // a borda de baixo fica parada: sem lasca de sapato no começo, igual para os dois
   if (t < fim) { const dy = lerp(-24, 0, degrau(su((t - t0 - .1) / .9), 10)), s = o => { const p = SEGURA(o); p.mao.y += dy; return p; }; X.trouxa.visible = true; X.trouxa.position.set(0, -246 + dy, 196); X.trouxa.rotation.set(-.1, .6, 0); X.trouxa.scale.setScalar(1); const ce = caraEntrega(q), pis = [2.0, 4.1].map(x => Math.abs(t - t0 - x)).find(x => x < .08); if (pis !== undefined) ce.abre *= pis / .08; boneco(q, { e: s(-1), d: s(1) }, ce, [.07, 0, 0], 'terreiro'); }
   else { const u = t - gesto, k = degrau(su((u - .1) / .8)); boneco(q, { e: SOLTO(-1), d: mixP(SOLTO(1), PEITO2, k) }, mist(caraEntrega(q), RO(q).sereno, su((u - .5) / .35)), [.04, 0, .03], 'terreiro'); }
   luzCena(TERREIRO); passe3D(cam); x2.drawImage(cb, 0, 0, W, H); }
 async function filme(t) { const k = TA.T.findLastIndex(x => x <= t + 1e-6) + 1;
-  if (k === 1) cena1(t); else if (k === 2) cena2(t); else if (k === 3) await cena3(t); else if (k === 4) cena4(t); else if (k === 5) casa(JO, t, TA.T[4], 33.0, 33.0);
+  if (k === 1) cena1(t); else if (k === 2) cena2(t); else if (k === 3) await cena3(t); else if (k === 4) cena4(t); else if (k === 5) casa(JO, t, TA.T[4], 33.5, 33.5);
   else if (k === 6) { if (t >= ENFIA[0] && t < ENFIA[1]) enfiando(t); else casa(AN, t, TA.T[5], ENFIA[0], ENFIA[1]); } else if (k === 7) cena7(t); else fotoReal(true, lerp(1.065, 1.088, cl((t - TA.T[7]) / 10.4)));
   for (const s of [...TA.T.slice(1, 9), ...CORTES_F]) corteClaro(t, s, .0, .16); textos(t); }
 // ---------- cena 0 (pedido da equipe em 28/12): João e Ana com a guia no pescoço; o fio arrebenta e as contas caem e se espalham no chão ----------

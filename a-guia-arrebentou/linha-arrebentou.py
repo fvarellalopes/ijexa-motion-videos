@@ -1,20 +1,20 @@
 """Linha do tempo de "A guia arrebentou. Descarta ou refaz?": começo de cada cena, hora de cada frase e legendas SRT/VTT.
 Grava site/tempo-arrebentou.json e as legendas. python3 linha-arrebentou.py [leitura] [pasta das legendas]"""
 import json,sys,os
-LE=sys.argv[1] if len(sys.argv)>1 else 'c'; SAI=sys.argv[2] if len(sys.argv)>2 else 'provas'
+LE=sys.argv[1] if len(sys.argv)>1 else 'm'; SAI=sys.argv[2] if len(sys.argv)>2 else 'provas'
 C=json.load(open('audio/vozr/cortes.json'))[LE]; F=json.load(open('audio/falas-arrebentou.json'))['falas']; tx=[s for f in F for s in f]
 # começo de cada cena (1 a 9) e fim do vídeo
-T=[0,4.6,11.6,19.0,28.0,37.0,46.0,51.6,57.2,62.0]
+T=[0,4.6,11.6,19.0,28.0,38.0,48.0,53.6,59.2,64.0]
 # quando cada frase começa
-INI=[.50,2.60, 5.00,6.50, 12.60, 19.40,22.80, 28.50,33.00, 37.50,42.30, 46.40,47.90,49.20, 52.20, 57.70]
+INI=[.50,2.60, 5.00,6.50, 12.60, 19.40,22.80, 28.50,33.60, 38.50,44.30, 48.40,49.90,51.20, 54.20, 59.70]
 # trocas dentro das cenas: João para Ana na 3; mãos para trouxinha na 4; Ana para o fio novo na 6
-CORTES={'3':15.3,'4':24.2,'5':33.0,'6':[41.9,44.0]}
+CORTES={'3':15.3,'4':24.2,'5':33.5,'6':[43.9,46.0]}
 # falas na tela, uma a quatro palavras por vez (a cena 1 não tem: o título fixo já é a fala)
 LEG=[[],[],["Primeiro, calma."],["Às vezes","é só o fio","que cansou,","de tempo,","suor e atrito."],["Mas muita casa","ensina:","ela pode ter","segurado","algo ruim","no seu lugar."],
- ["Não dá nó","nem põe de volta","no pescoço."],["Junta as contas","num pano limpo","e leva pra quem","cuida de você","no terreiro."],["Na casa do João,","a guia é","descarregada","e descartada."],["Ela segurou","no lugar dele,","então ninguém","monta de novo."],
- ["Na casa da Ana,","a guia é limpa,","refeita","e consagrada."],["A carga já saiu,","então as contas","voltam a servir."],["Quem tá certo?"],["Os dois."],["Cada um ouviu|a sua casa."],["Se a sua casa","pedir uma guia nova,","a gente monta","do seu jeito."],["E na sua casa:","descarta ou refaz?"]]
+ ["Não dá nó","nem põe de volta","no pescoço."],["Junta as contas","num pano limpo","e leva pra quem","cuida de você","no terreiro."],["Na casa do João,","a guia é","descarregada","e despachada."],["Ela segurou","no lugar dele,","então ninguém","monta de novo."],
+ ["Na casa da Ana,","a guia é","descarregada,","limpa, refeita","e consagrada."],["A carga já saiu,","então as contas","voltam a servir."],["Quem tá certo?"],["Os dois."],["Cada um ouviu|a sua casa."],["Se a sua casa","pedir uma guia nova,","a gente monta","do seu jeito."],["E na sua casa:","descarta ou refaz?"]]
 # textos fixos no alto: entram depois que a fala parecida já passou
-FIXO=[[8.9,11.6,"Pode ser só o fio"],[14.2,19.0,"Na fé de muitas casas, ela protegeu"],[22.2,24.2,"1 Junte"],[24.2,25.5,"2 Guarde"],[25.5,28.0,"3 Pergunte à sua casa"],[31.4,37.0,"Casa do João: descarta"],[40.4,46.0,"Casa da Ana: refaz"]]
+FIXO=[[8.9,11.6,"Pode ser só o fio"],[14.2,19.0,"Na fé de muitas casas, ela protegeu"],[22.2,24.2,"1 Junte"],[24.2,25.5,"2 Guarde"],[25.5,28.0,"3 Pergunte à sua casa"],[32.4,38.0,"Casa do João: despacha"],[42.4,48.0,"Casa da Ana: refaz"]]
 SEGURA={13:T[7],14:T[8],15:T[9]} # a última legenda destas frases fica até o fim da cena
 ks=sorted(C); assert len(ks)==len(INI)==len(tx),(len(ks),len(INI),len(tx)); c={}; V=[]
 for k,t in zip(ks,INI): a,b=C[k]['a'],C[k]['b']; c[k]=dict(a=round(t,3),b=round(t+b-a,3)); V.append((a,b,round(t,3)))

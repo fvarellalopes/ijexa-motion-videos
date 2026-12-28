@@ -12,12 +12,14 @@ def mede(p):
     return float(re.findall(r'I:\s+(-?[\d.]+) LUFS',e)[-1]),float(re.findall(r'Peak:\s+(-?[\d.]+) dBFS',e)[-1])
 # voz
 x=ler(T['arq']); x=sig.sosfiltfilt(sig.butter(2,65/(SR/2),'high',output='sos'),x); e=np.sqrt(np.convolve(x**2,np.ones(2400)/2400,'same')); x*=.13/np.sqrt(np.mean(x[e>.12*e.max()]**2)); e=np.sqrt(np.convolve(x**2,np.ones(2400)/2400,'same'))
+FAT={int(a):float(b) for a,b in (x.split(':') for x in os.environ.get('FATORES','').split(',') if x)}   # acerto de volume por frase: FATORES=7:0.9,9:1.1
 D0=2.6; T0=4.0; T0V=1.3   # cena nova no começo (T0 s): o resto do filme anda D0 s e a mesa entra no segundo 1,4 da linha antiga
 voz=np.zeros(N); trechos=[]
 for iv,(a0,b0,t) in enumerate(T['voz']):
     pre=min(.10,a0-T['voz'][iv-1][1]-.05) if iv else min(.10,a0); pos=min(.32,T['voz'][iv+1][0]-b0-.05) if iv+1<len(T['voz']) else .32
     qq=x[int(a0*SR):int(b0*SR)]; w=e[int(a0*SR):int(b0*SR)]>.12*e.max(); g=float(np.clip((.13/np.sqrt(np.mean(qq[w]**2)))**.6,.85,1.4)) if w.any() else 1.
-    if iv==8: g*=float(os.environ.get('FATOR8','.5'))   # "Ela segurou no lugar dele": estava 4 dB acima das outras frases das casas. Com 0,65 ainda sobrava 1,9 dB (o limitador segura menos); com 0,5 as quatro ficam a menos de 0,5 dB
+    if iv==8: g*=float(os.environ.get('FATOR8','.5'))
+    if iv in FAT: g*=FAT[iv]   # "Ela segurou no lugar dele": estava 4 dB acima das outras frases das casas. Com 0,65 ainda sobrava 1,9 dB (o limitador segura menos); com 0,5 as quatro ficam a menos de 0,5 dB
     if iv==0: t=T0V   # a primeira frase vai para a cena nova
     y=g*x[int(max(0,a0-pre)*SR):int((b0+pos)*SR)].copy(); n=int(.025*SR); m=int(min(.16,pos)*SR); y[:n]*=np.linspace(0,1,n); y[-m:]*=np.cos(np.linspace(0,np.pi/2,m)); s=int(max(0,t-pre)*SR)
     if iv==0: VOZ0=(s,y)
@@ -52,7 +54,7 @@ J0,J1=22.3,24.0; sopro(J0,J1-J0,.8,300,2200)
 for u in np.linspace(0,1,10): conta(J0+.15+(J1-J0-.3)*u,.16+.14*u,.5*np.sin(u*7))
 poe('punhado',J1-.45,.35); sopro(24.2,.5,.7,300,2000)
 # cena 6: duas contas entram no fio novo
-for t in (42.78,43.86): conta(t,.5,.2); conta(t+.09,.28,-.2)
+for t in (44.78,45.86): conta(t,.5,.2); conta(t+.09,.28,-.2)
 # foto: um brilho leve na entrada
 poe('cristal-2',S[8]+.02,.4)
 fx=fx[:N]

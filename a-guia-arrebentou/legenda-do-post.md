@@ -1,6 +1,6 @@
 # Legenda do post: A guia arrebentou. Descarta ou refaz?
 
-Texto da seção 6 do roteiro aprovado, sem mudança.
+Texto da seção 6 do roteiro aprovado. Na legenda do Instagram, a frase das casas acompanha as falas novas do vídeo (despacham; descarregam, limpam, refazem e consagram).
 
 ## TikTok (vídeo `a-guia-arrebentou-tiktok-shop.mp4`)
 
@@ -20,7 +20,7 @@ E na sua casa, como é?
 
 A guia arrebentou. Descarta ou refaz?
 
-Junte as contas, guarde num pano limpo e pergunte a quem cuida de você no terreiro. Há casas que descarregam e descartam. Há casas que limpam, refazem e consagram de novo. Cada casa tem o seu fundamento.
+Junte as contas, guarde num pano limpo e pergunte a quem cuida de você no terreiro. Há casas que descarregam e despacham. Há casas que descarregam, limpam, refazem e consagram de novo. Cada casa tem o seu fundamento.
 
 Vai entregar na natureza? Pergunte como fazer. Vidro e nylon não somem no rio.
 

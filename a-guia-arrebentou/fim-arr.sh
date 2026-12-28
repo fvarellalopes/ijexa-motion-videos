@@ -1,1 +1,1 @@
-python3 som-arrebentou.py loja && cp provas/arr-loja.wav provas/arr-whats.wav && bash junta-arrebentou.sh loja whats && bash checa.sh ../entrega-v11/tiktok-shop/a-guia-arrebentou-tiktok-shop.mp4 ../entrega-v11/whatsapp/a-guia-arrebentou-whatsapp.mp4
+python3 som-arrebentou.py loja && cp provas/arr-loja.wav provas/arr-whats.wav && bash junta-arrebentou.sh loja whats && bash checa.sh ../entrega-v12/tiktok-shop/a-guia-arrebentou-tiktok-shop.mp4 ../entrega-v12/whatsapp/a-guia-arrebentou-whatsapp.mp4
