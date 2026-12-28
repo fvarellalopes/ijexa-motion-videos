@@ -11,6 +11,7 @@ Código dos vídeos 3D feitos em navegador (three.js) e gravados quadro a quadro
 | `quem-e-seu-guardiao-exus/` | 22 guias de exemplo para Exus + personalização | 82 s |
 | `quem-e-a-sua-pombagira/` | 19 guias de Pombagira (8 modelos da loja, 2 fotos reais, 9 exemplos) + personalização | 76 s |
 | `a-guia-do-joao/` | "A guia do João" e "A guia da Ana": história com personagem, os dois no mesmo projeto | 100,5 s e 102,1 s |
+| `a-guia-arrebentou/` | "A guia arrebentou. Descarta ou refaz?": orientação com dois lados, João e Ana, com a guia arrebentando na abertura | 64,6 s |
 | `a-guia-do-joao-teste-10s/` | Teste de estilo: boneco feito por código com a guia do montador vestida | 10 s |
 
 ## Projetos anteriores (novembro e dezembro de 2026)

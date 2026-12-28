@@ -9,13 +9,13 @@ Escrito em 28/12/2026, a partir dos vídeos "A guia do João" (aprovado), "A gui
 | Montar as cenas | [direcao-visual.md](direcao-visual.md) |
 | Conferir antes de entregar | [conferencia.md](conferencia.md) |
 | Entregar | [entrega.md](entrega.md) |
-| Gravar (parte técnica) | O `LEIA-ME.md` da pasta do vídeo mais parecido e os comandos no README da raiz |
+| Gravar (parte técnica) | [gravacao.md](gravacao.md): ordem, comandos, números já acertados e erros a evitar. Depois, o `LEIA-ME.md` da pasta do vídeo mais parecido |
 
 ## De qual vídeo partir
 | O pedido é | Parta de |
 |---|---|
 | História com personagem | `a-guia-do-joao/` (João e Ana saem do mesmo filme) |
-| Dúvida ou orientação, com dois lados | "A guia arrebentou" (roteiro em `roteiros-aprovados/`) |
+| Dúvida ou orientação, com dois lados | `a-guia-arrebentou/` (roteiro em `roteiros-aprovados/`) |
 | Lista de guias de uma linha ("Quem é o seu...?") | `quem-e-seu-guardiao-exus/` ou `quem-e-a-sua-pombagira/` |
 | Mostrar o que dá para personalizar | `personalize-a-sua-guia/v4` |
 | Mãos, ligação com a entidade | `conexao-e-personalizacao/` |
