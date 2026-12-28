@@ -15,7 +15,7 @@ Aprovado em 27/12/2026, versão 3, 100,5 s. Código: `a-guia-do-joao/`. Falas em
 | 9 | 59,0 a 66,5 | Ele aprova a foto no celular; a guia pronta vai para a caixa | João aprovou, e a guia foi pra casa dele. Sem fechar, sem cruzar, sem consagrar. | Mudanças podem alterar valor e prazo |
 | 10 | 66,5 a 73,1 | Ele baixa a guia e o sorriso aparece | E ele amou. Chegou neutra, pra receber o axé do João e do Veludo. | - |
 | 11 | 73,1 a 87,5 | Terreiro. Plano fechado nas mãos e nos fios; o Veludo se acende em vermelho; clarão; João de frente com a guia | E no terreiro, com quem cuida dele... O João fechou a guia, e consagrou ao seu Veludo. | - |
-| 12 | 87,5 a 93,5 | Foto real de uma guia de Exu, corte seco | O João é inventado. A Contas de Ijexá é de verdade. | Contas de Ijexá |
+| 12 | 87,5 a 93,5 | Foto real de uma guia de Exu, corte seco | O João é inventado. A Contas de Ijexá é de verdade. | Contas de Ijexá · Guia de Exu, feita à mão |
 | 13 | 93,5 a 100,5 | A mesma foto, inteira | E a sua, como seria? Conta aqui: quem é seu guardião? | Quem é seu guardião? + botão |
 
 ## Por que funciona
