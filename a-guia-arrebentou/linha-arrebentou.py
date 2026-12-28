@@ -15,7 +15,7 @@ LEG=[[],[],["Primeiro, calma."],["Às vezes","é só o fio","que cansou,","de te
  ["Na casa da Ana,","a guia é","descarregada,","limpa, refeita","e consagrada."],["A carga já saiu,","então as contas","voltam a servir."],["Quem tá certo?"],["Os dois."],["Cada um ouviu|a sua casa."],["Se a sua casa","pedir uma guia nova,","a gente monta","do seu jeito."],["E na sua casa:","descarta ou refaz?"]]
 # textos fixos no alto: entram depois que a fala parecida já passou
 FIXO=[[8.9,11.6,"Pode ser só o fio"],[14.2,19.0,"Na fé de muitas casas, ela protegeu"],[22.2,24.2,"1 Junte"],[24.2,25.5,"2 Guarde"],[25.5,28.0,"3 Pergunte à sua casa"],[32.4,38.0,"Casa do João: despacha"],[42.4,48.0,"Casa da Ana: refaz"]]
-SEGURA={13:T[7],14:T[8],15:T[9]} # a última legenda destas frases fica até o fim da cena
+SEGURA={12:51.1,13:T[7],14:T[8],15:T[9]}   # "Os dois." fica em destaque até a fala seguinte # a última legenda destas frases fica até o fim da cena
 ks=sorted(C); assert len(ks)==len(INI)==len(tx),(len(ks),len(INI),len(tx)); c={}; V=[]
 for k,t in zip(ks,INI): a,b=C[k]['a'],C[k]['b']; c[k]=dict(a=round(t,3),b=round(t+b-a,3)); V.append((a,b,round(t,3)))
 for k,n in zip(ks,ks[1:]):

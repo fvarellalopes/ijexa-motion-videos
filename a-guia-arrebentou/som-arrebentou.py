@@ -55,6 +55,8 @@ for u in np.linspace(0,1,10): conta(J0+.15+(J1-J0-.3)*u,.16+.14*u,.5*np.sin(u*7)
 poe('punhado',J1-.45,.35); sopro(24.2,.5,.7,300,2000)
 # cena 6: duas contas entram no fio novo
 for t in (44.78,45.86): conta(t,.5,.2); conta(t+.09,.28,-.2)
+# "Os dois.": um brilho leve junto com os dois certos
+poe('cristal-1',A(12)+.02,.45,1.06)
 # foto: um brilho leve na entrada
 poe('cristal-2',S[8]+.02,.4)
 fx=fx[:N]
