@@ -1,5 +1,7 @@
 # Vídeos em motion da Contas de Ijexá: código-fonte
 
+**Vai criar um vídeo novo? Comece por [`como-fazer/COMECE-AQUI.md`](como-fazer/COMECE-AQUI.md):** o caminho inteiro, o modelo de roteiro, as regras de imagem e a lista de conferência.
+
 Código dos vídeos 3D feitos em navegador (three.js) e gravados quadro a quadro. Cada quadro depende só do tempo, então o mesmo vídeo pode ser regravado igual.
 
 | Pasta | Vídeo | Duração |
@@ -8,6 +10,7 @@ Código dos vídeos 3D feitos em navegador (three.js) e gravados quadro a quadro
 | `conexao-e-personalizacao/` | Mãos do médium e da entidade + oito guias de exemplo + personalização | 49,5 s |
 | `quem-e-seu-guardiao-exus/` | 22 guias de exemplo para Exus + personalização | 82 s |
 | `quem-e-a-sua-pombagira/` | 19 guias de Pombagira (8 modelos da loja, 2 fotos reais, 9 exemplos) + personalização | 76 s |
+| `a-guia-do-joao/` | "A guia do João" e "A guia da Ana": história com personagem, os dois no mesmo projeto | 100,5 s e 102,1 s |
 | `a-guia-do-joao-teste-10s/` | Teste de estilo: boneco feito por código com a guia do montador vestida | 10 s |
 
 ## Projetos anteriores (novembro e dezembro de 2026)
