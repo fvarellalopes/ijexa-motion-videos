@@ -1,6 +1,6 @@
 # A guia arrebentou. Descarta ou refaz?
 
-Vídeo de orientação com dois lados (casa do João: despacha; casa da Ana: refaz), 66,6 s, vertical. Roteiro em `como-fazer/roteiros-aprovados/a-guia-arrebentou.md`. **Estado em 28/12/2026:** versão 2 (62,0 s) entregue para aprovar; este código é a versão 5, esperando a equipe: "OS DOIS" em destaque com um certo verde de cada lado (`certos` em `src/arrebentou.js`), cena de abertura em que a guia arrebenta e as falas das casas corrigidas a pedido da equipe ("despachada" no João; "descarregada, limpa, refeita e consagrada" na Ana).
+Vídeo de orientação com dois lados (casa do João: despacha; casa da Ana: refaz), 66,6 s, vertical. Roteiro em `como-fazer/roteiros-aprovados/a-guia-arrebentou.md`. **Estado em 28/12/2026:** versão 2 (62,0 s) entregue para aprovar; este código é a versão 6, esperando a equipe: polegar inteiro nos dois bonecos (`pol` com três pontos em `src/boneco.js` e `src/ana.js`), "OS DOIS" em destaque com um certo verde de cada lado (`certos` em `src/arrebentou.js`), cena de abertura em que a guia arrebenta e as falas das casas corrigidas a pedido da equipe ("despachada" no João; "descarregada, limpa, refeita e consagrada" na Ana).
 
 **Voz emendada:** quando só uma ou duas frases mudam, gera-se uma leitura inteira nova, cortam-se só essas frases e elas entram na leitura antiga (`audio/vozr/m.wav`, com os cortes novos em `cortes.json`). As outras frases ficam idênticas. Se uma fala crescer, as cenas que se comparam (João e Ana) crescem juntas.
 

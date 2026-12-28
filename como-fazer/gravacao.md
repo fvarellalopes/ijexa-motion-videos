@@ -71,6 +71,7 @@ bash no-desktop.sh 'python3 bordas-arr.py ../entrega-vN/tiktok-shop/video.mp4'
 | Faixa na borda de baixo nas cenas vistas de cima | O plano que esconde o corpo corta a mesa: com a câmera aberta, subir um pouco o enquadramento (centro 409, não 404) e medir as bordas |
 | Conta atravessando dedo | Conferir todos os quadros do movimento, não três instantes |
 | Boneco de olho arregalado numa cena calma | Começar do rosto calmo (`caraEntrega`) e não do `neutro` |
+| Boneco com toco no lugar do polegar | Usar `boneco.js` e `ana.js` de `a-guia-arrebentou/src/`: o polegar tem duas falanges. Os de `a-guia-do-joao/` são os antigos |
 | Olhar para cima em vez de para baixo | `olhar: [0, +]` é para baixo |
 | Gravação muito lenta | A pose só pode ser refeita quando muda |
 | Frase mais forte que as outras mesmo depois do corte | Medir no som pronto: o limitador muda o resultado |

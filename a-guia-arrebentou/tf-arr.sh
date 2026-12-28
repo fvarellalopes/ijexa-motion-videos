@@ -4,7 +4,7 @@ cd "$(dirname "$0")"; rm -f provas/gf-*.png; nice -n 12 node servidor.mjs tf p=a
 python3 - <<'P'
 import glob
 from PIL import Image
-fs=sorted(glob.glob('provas/gf-*.png'),key=lambda f:float(f.split('gf-')[1][:-4])); c=min(6,len(fs)); S=Image.new('RGB',(c*366,((len(fs)-1)//c+1)*646),'gray')
-for i,f in enumerate(fs): m=Image.open(f).convert('RGB').resize((360,640)); S.paste(m,((i%c)*366,(i//c)*646))
+fs=sorted(glob.glob('provas/gf-*.png'),key=lambda f:float(f.split('gf-')[1][:-4])); c=min(4,len(fs)); S=Image.new('RGB',(c*546,((len(fs)-1)//c+1)*966),'gray')
+for i,f in enumerate(fs): m=Image.open(f).convert("RGB").resize((540,960)); S.paste(m,((i%c)*546,(i//c)*966))
 S.save('provas/tf.jpg',quality=88)
 P
